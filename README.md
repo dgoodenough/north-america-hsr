@@ -5,7 +5,7 @@ A high-speed rail plan for the United States, Canada and Mexico, built from the 
 best value for its cost, given everything built before it. Construction is paid for from a yearly budget
 and runs to 2100.
 
-**Map:** `docs/index.html` (GitHub Pages from `/docs`). It has a year slider, four budgets, a trip
+**Map:** [dgoodenough.github.io/north-america-hsr](https://dgoodenough.github.io/north-america-hsr/) (GitHub Pages, from `docs/`).
 lookup, and every project in the order it is built.
 **Tables:** [`study/results.md`](study/results.md).
 

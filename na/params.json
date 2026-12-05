@@ -2,50 +2,237 @@
   "_doc": "Parameters for the North America high-speed rail model (na/model.py). The mode-choice values are Texas Transit's intercity model (texas/intercity.json in dgoodenough/texas-transit), calibrated there to Brightline's Miami-Orlando riders; the cost rates are its high-speed cost model's (texas/hsr.py) plus a mountain class. Money is 2025 US dollars. Values marked assumption are this study's.",
   "min_km": 80,
   "max_km": 2000,
-  "purposes": {"work": {"vot_per_hour": 45.0, "occupancy": 1.2}, "nonwork": {"vot_per_hour": 22.0, "occupancy": 1.9}},
-  "cost_coef_per_dollar": {"work": -0.012, "nonwork": -0.024},
+  "purposes": {
+    "work": {
+      "vot_per_hour": 45.0,
+      "occupancy": 1.2
+    },
+    "nonwork": {
+      "vot_per_hour": 22.0,
+      "occupancy": 1.9
+    }
+  },
+  "cost_coef_per_dollar": {
+    "work": -0.012,
+    "nonwork": -0.024
+  },
   "out_of_vehicle_weight": 1.5,
   "nest_public_scale": 0.6,
-  "car": {"circuity": 1.1, "speed_kmh": 100, "terminal_min": 15, "cost_per_vehicle_km": 0.12},
+  "car": {
+    "circuity": 1.1,
+    "speed_kmh": 100,
+    "terminal_min": 15,
+    "cost_per_vehicle_km": 0.12
+  },
   "hsr": {
-    "access_min": 10, "egress_min": 10, "terminal_min": 15, "headway_min": 30, "max_wait_min": 30,
-    "fare_fixed": 15, "fare_per_km": 0.2, "asc_vs_car": 0.461, "asc_per_ln_km": 4.363, "asc_ref_km": 300,
+    "access_min": 10,
+    "egress_min": 10,
+    "terminal_min": 15,
+    "headway_min": 30,
+    "max_wait_min": 30,
+    "fare_fixed": 15,
+    "fare_per_km": 0.2,
+    "asc_vs_car": 0.461,
+    "asc_per_ln_km": 2.55,
+    "asc_ref_km": 300,
     "max_ride_min": 300,
     "_max_ride": "Pairs more than 5 hours apart on the train (in-vehicle) are left to car and air: the mode model was calibrated on trips of about 300 km, and stretched to 1,500 km its time coefficients would move nearly every driver onto an 8-hour train. Five hours is about the outer edge of where high-speed rail holds a large share in Europe and China (Beijing-Shanghai 4.5 hours; assumption).",
-    "stop_min": 3, "induced_share": 0.1, "reach_km": 60, "local_kmh": 60,
-    "speed_kmh": {"flat": 260, "rolling": 240, "mountain": 180, "water": 200},
-    "_speed": "Average speed between stops by terrain (Texas's S1 standard, 320 km/h top speed, averages 260 between stops; assumption: curves and grades hold mountain sections to about 180)."
+    "stop_min": 3,
+    "induced_share": 0.1,
+    "reach_km": 60,
+    "local_kmh": 60,
+    "speed_kmh": {
+      "flat": 260,
+      "rolling": 240,
+      "mountain": 180,
+      "water": 200
+    },
+    "_speed": "Average speed between stops by terrain (Texas's S1 standard, 320 km/h top speed, averages 260 between stops; assumption: curves and grades hold mountain sections to about 180).",
+    "today_kmh": 110,
+    "_today": "Today's trains stay in the base (NextGen's rail trips: 33M a year between the Northeast's metros alone). Where they run, the new train is valued as an improvement on them: today's share, plus the time it saves (data/flows/rail_today.csv: Amtrak's timetable between the Northeast's metros; elsewhere the straight line x 1.15 at today_kmh), or Texas's model against the car, whichever is higher. Fares count net of what today's riders already pay.",
+    "_asc": "Rail's constant against the car: asc_vs_car at asc_ref_km (300 km) and longer (Texas Transit's, calibrated to Brightline), falling by asc_per_ln_km per log of distance below it. Texas used 4.363; the main case here uses 2.55, the slope that reproduces today's rail shares between the Northeast's metros (NY-Philadelphia, Baltimore-Washington, NY-Boston ...: 33M riders a year, North America's largest observed intercity rail market) at today's train times and the model's fares and waits. Texas's slope is a sensitivity."
   },
   "gravity": {
-    "fit_km": [150, 1500],
+    "fit_km": [
+      150,
+      1500
+    ],
     "fit_min_pop": 250000,
-    "factor": {"US-US": 1.0, "CA-CA": 1.0, "MX-MX": 0.5, "CA-US": 0.4, "MX-US": 0.3, "CA-MX": 0.2},
-    "border_min": {"CA-US": 30, "MX-US": 60, "CA-MX": 60},
-    "_doc": "Trips on a pair with a Canadian or Mexican end come from a gravity model fitted on today's trips between US metro zones (tools/build_od.py data), times a factor by the countries at its ends: 1 inside Canada (similar travel per person; assumption), 0.5 inside Mexico (fewer cars and long trips per person, more of them by bus, which this model has no mode for; assumption), 0.4 across the Canadian border and 0.3 across the Mexican one (Texas Transit's Monterrey assumption), 0.2 Canada-Mexico. Crossing a border adds minutes to car and rail alike (rail with pre-clearance, as Amtrak Cascades)."
+    "factor": {
+      "US-US": 1.0,
+      "CA-CA": 1.0,
+      "MX-MX": 1.0,
+      "CA-US": 0.1,
+      "MX-US": 0.1,
+      "CA-MX": 0.05
+    },
+    "border_min": {
+      "CA-US": 30,
+      "MX-US": 60,
+      "CA-MX": 60
+    },
+    "_doc": "US pairs are today's trips (NextGen). A Canadian or Mexican city makes the US rate of long trips per resident, times trip_rate, and spreads them over the cities and towns of the three countries the way US cities spread theirs (na/model.fit_destinations), a destination across a border counting at its factor. trip_rate: Canada 1; Mexico 0.4, about Mexico's domestic air trips per person against the US's (some 60M a year for 126M people against some 400M for 333M; buses carry most Mexican long trips, so the total is no lower than air suggests; assumption). Border factors: 0.1, which puts about one Canadian long trip in eight across the US border, as Statistics Canada's travel surveys find (about 37M Canadian trips to the US a year against some 275M domestic ones); the same for Mexico; 0.05 Canada-Mexico (assumptions). A pair across a border gets the foreign city's trips twice (there and back: the US survey has no foreign trips). bus_share_mx: the share of road trips with a Mexican end that go by bus (assumption). Crossing a border adds minutes to car and rail alike (rail with pre-clearance, as Amtrak Cascades).",
+    "trip_rate": {
+      "US": 1.0,
+      "CA": 1.0,
+      "MX": 0.4
+    },
+    "bus_share_mx": 0.5
   },
-  "value_factor": {"US": 1.0, "CA": 1.0, "MX": 0.4,
-    "_doc": "Money weighs more where incomes are lower: on a pair with a Mexican end the cost coefficients are divided by 0.4, so time is worth 40% as many dollars and the travellers' gain in dollars is smaller (Mexico's GDP per person at purchasing power is about a third of the US's; assumption)."},
+  "value_factor": {
+    "US": 1.0,
+    "CA": 1.0,
+    "MX": 1.0,
+    "_doc": "One value of time and money for every traveller on the continent: the budget is a per-resident share across all three countries' people, so every resident's hour counts the same (the first version valued Mexican trips at Mexican incomes, which with no bus mode and US construction costs left Mexico with nothing). Set MX below 1 to value Mexican trips at local incomes."
+  },
   "costs": {
     "case": "high",
-    "rates": {"flat": [32, 50, 62], "rolling": [50, 75, 95], "mountain": [110, 160, 220], "water": [200, 280, 350],
-              "urban": [150, 200, 300], "mid": [90, 120, 160], "town": [70, 90, 110]},
+    "rates": {
+      "flat": [
+        32,
+        50,
+        62
+      ],
+      "rolling": [
+        50,
+        75,
+        95
+      ],
+      "mountain": [
+        110,
+        160,
+        220
+      ],
+      "water": [
+        200,
+        280,
+        350
+      ],
+      "urban": [
+        150,
+        200,
+        300
+      ],
+      "mid": [
+        90,
+        120,
+        160
+      ],
+      "town": [
+        70,
+        90,
+        110
+      ]
+    },
     "_rates": "$M per double-track km, low / central / high. flat, rolling (Texas's 'rugged'), urban, mid and town are Texas Transit's (texas/hsr.py, from study/cabinet/infra.md: Brightline West, Texas Central, California HSR's Central Valley). mountain: tunnels and viaducts on a large share of the route, as California's Tehachapi and Pacheco crossings and Europe's mountain lines (assumption). water: a long bridge or viaduct (assumption).",
-    "circuity": {"flat": 1.04, "rolling": 1.08, "mountain": 1.2, "water": 1.0},
-    "approach_km": {"urban": 12, "town_big": 10, "mid": 6, "town_minor": 3},
-    "station_musd": {"major": 600, "minor": 150},
-    "learning": {"on": false, "per_doubling": 0.9, "from_km": 500, "floor": 0.75},
+    "circuity": {
+      "flat": 1.04,
+      "rolling": 1.08,
+      "mountain": 1.2,
+      "water": 1.0
+    },
+    "approach_km": {
+      "urban": 12,
+      "town_big": 10,
+      "mid": 6,
+      "town_minor": 3
+    },
+    "station_musd": {
+      "major": 600,
+      "minor": 150
+    },
+    "learning": {
+      "on": false,
+      "per_doubling": 0.9,
+      "from_km": 500,
+      "floor": 0.75
+    },
     "_learning": "Off in the main case, as in Texas's best-ratio schedule (business as usual). The sensitivity runs turn it on with central rates: a continental delivery office 10% cheaper per doubling of km built, floored at 75%.",
-    "opex_per_train_km": 40.0, "maintenance_per_km": 0.25, "service_hours": 18,
-    "_opex": "Texas's: $40 a train-km for trains of about 400 seats, $0.25M a track km a year for upkeep, trains over 18 hours."
+    "opex_per_train_km": 40.0,
+    "maintenance_per_km": 0.25,
+    "service_hours": 18,
+    "_opex": "Texas's: $40 a train-km for trains of about 400 seats, $0.25M a track km a year for upkeep, trains over 18 hours.",
+    "country_factor": {
+      "US": {
+        "capital": 1.0,
+        "opex": 1.0
+      },
+      "CA": {
+        "capital": 1.0,
+        "opex": 1.0
+      },
+      "MX": {
+        "capital": 0.5,
+        "opex": 0.7
+      }
+    },
+    "_country_factor": "Building and running costs as a share of US costs. Canada: the same (assumption; Alto's Toronto-Quebec City estimates are in the US range). Mexico: half to build (the 2014 Mexico City-Queretaro high-speed contract, 210 km for about 50.8B pesos, roughly $27M a km in 2025 dollars, against $62M a km on flat ground here) and 70% to run (wages; energy and trains at world prices) (assumptions from that evidence). A border link costs the average of its ends."
   },
   "benefits": {
-    "car_externality_per_vkm": 0.11, "air_externality_per_pkm": 0.03, "car_circuity": 1.2, "car_occupancy": 1.6,
-    "agglomeration_share": 0.1, "pv_factor": 25.73,
+    "car_externality_per_vkm": 0.11,
+    "air_externality_per_pkm": 0.03,
+    "car_circuity": 1.2,
+    "car_occupancy": 1.6,
+    "agglomeration_share": 0.1,
+    "pv_factor": 25.73,
     "_doc": "Texas's (texas/benefits.json): intercity congestion 1 cent, crashes 5, emissions 5 a car-km; 3 cents an air passenger-km; agglomeration 10% of travellers' gain for high-speed rail. 50 years at 3%."
   },
-  "budget": {"per_resident_year": null, "start": 2027, "end": 2100, "build_years": {"base": 6, "per_100km": 0.5, "max": 10},
+  "budget": {
+    "per_resident_year": null,
+    "start": 2027,
+    "end": 2100,
+    "build_years": {
+      "base": 6,
+      "per_100km": 0.5,
+      "max": 10
+    },
     "floor_ratio": 0.25,
-    "population": {"US": 331449281, "CA": 36991981, "MX": 126014024},
+    "population": {
+      "US": 331449281,
+      "CA": 36991981,
+      "MX": 126014024
+    },
     "_population": "Census 2020 (US), 2021 (Canada), 2020 (Mexico, INEGI): the whole of each country, for the budget.",
-    "_doc": "per_resident_year: the yearly capital per resident (null: Texas Transit's high-speed rate, from its plan data). A project takes 6 years plus half a year per 100 km of new track, at most 10. floor_ratio: a candidate is never built if its ratio, given what's built before it, is below this (Texas's main plan built its branches down to 0.22)."}
+    "_doc": "per_resident_year: the yearly capital per resident (null: Texas Transit's high-speed rate, from its plan data). A project takes 6 years plus half a year per 100 km of new track, at most 10. floor_ratio: a candidate is never built if its ratio, given what's built before it, is below this (Texas's main plan built its branches down to 0.22)."
+  },
+  "growth": {
+    "national_m": {
+      "US": {
+        "2020": 331.45,
+        "2022": 333.29,
+        "2030": 345.07,
+        "2040": 355.31,
+        "2050": 360.64,
+        "2060": 364.29,
+        "2070": 367.91,
+        "2080": 369.36,
+        "2090": 368.12,
+        "2100": 365.56
+      },
+      "CA": {
+        "2020": 38.0,
+        "2050": 45.6,
+        "2100": 53.6
+      },
+      "MX": {
+        "2020": 126.0,
+        "2050": 148.9,
+        "2074": 146.6,
+        "2100": 130.2
+      }
+    },
+    "_national": "People, millions. US: Census 2020, then the Census Bureau's 2023 National Population Projections, main series (np2023_d1_mid.csv). Canada and Mexico: 2020 estimates, then the UN World Population Prospects 2024 medium variant (as reported by its mirrors; the UN site was not reachable from the build).",
+    "us_trend_2010_2019": 0.0066,
+    "fade_years": 30,
+    "_trend": "A US metro area grows at the national rate plus its own 2010-2019 lead or lag on the nation (0.66% a year), the lead fading by e every 30 years: Austin's 2.9% a year becomes 1.9% by 2040 and close to the nation's by 2100. Canadian and Mexican cities grow with their country (assumption).",
+    "appraise_after_opening": 20,
+    "_appraise": "A project is valued at the travel of 20 years after it opens: the middle, in present-value terms, of 50 years at 3%. Travel grows with the product of the two ends' people, at the gravity model's elasticity. Nothing grows after 2100.",
+    "end": 2100
+  },
+  "plan": {
+    "hub_pop": 2000000,
+    "hub_reach_km": 350,
+    "_doc": "Hubs: cities of 2 million people or more (2020) take turns, biggest first, each building its best line leaving from its own network within 350 km of it, if that clears the floor ratio. After every 10 hub turns, the rest of the continent (lines with no station within 350 km of a hub) gets a turn for its best line (na/plan.py). So each big city starts early, its lines radiate outward, and places far from any big city are not left to the end.",
+    "rest_every": 10
+  }
 }

@@ -80,9 +80,9 @@ tr.p.later td{color:var(--muted)}
 <aside id="panel">
   <button id="toggle" type="button" aria-expanded="true">Hide controls</button>
   <h1>North America High-Speed Rail</h1>
-  <p class="sub">A high-speed network for the US, Canada and Mexico, built best value first at a yearly budget, year by year to 2100.</p>
+  <p class="sub">A high-speed network for the US, Canada and Mexico, built out from the biggest cities at a yearly budget, year by year to 2100.</p>
   <div class="body">
-  <div class="year"><output id="yo" for="yr">2050</output><span class="small" id="ys"></span><button id="play" type="button">Play</button></div>
+  <div class="year"><output id="yo" for="yr">2050</output><button id="play" type="button">Play</button></div>
   <input id="yr" type="range" min="2027" max="2100" value="2050" aria-label="Year">
   <h2>Budget a year</h2>
   <div class="seg" id="budget" role="group" aria-label="Budget"></div>
@@ -95,8 +95,8 @@ tr.p.later td{color:var(--muted)}
   <select id="from" aria-label="From"></select>
   <select id="to" aria-label="To"></select>
   <div id="trip" aria-live="polite"></div>
-  <h2>Projects, best value first</h2>
-  <p class="note">Each project is the best benefit-cost ratio left, given everything built before it. Click one to see it.</p>
+  <h2>Projects, in the order they start</h2>
+  <p class="note">The biggest cities take turns, biggest first, each building its best-value line out from its own network. Click a project to see it.</p>
   <div class="list"><table><thead><tr><th class="n">#</th><th>Project</th><th class="n">Opens</th><th class="n">Ratio</th><th class="n">$B</th></tr></thead><tbody id="plist"></tbody></table></div>
   <h2>About</h2>
   <p class="note" id="about"></p>
@@ -112,7 +112,8 @@ const DECADES = [[2040, "--d0", "Open by 2040"], [2050, "--d1", "2040s"], [2060,
 const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
 const fmt = (x, d = 0) => x.toLocaleString("en-US", {maximumFractionDigits: d, minimumFractionDigits: d});
 const hm = m => `${Math.floor(m / 60)} h ${String(Math.round(m % 60)).padStart(2, "0")} min`;
-let D, budget = "texas", year = 2050, sel = null;
+const esc = t => String(t).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+let D, P, budget = "texas", year = 2050, sel = null;
 
 const panel = $("panel");
 $("toggle").addEventListener("click", e => {
@@ -128,8 +129,8 @@ const esri = n => `https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/$
 const ESRI = "Tiles &copy; Esri &mdash; Esri, HERE, Garmin, &copy; OpenStreetMap contributors";
 let base = null;
 function setBase() {
-  const dark = matchMedia("(prefers-color-scheme: dark)").matches && document.documentElement.dataset.theme !== "light"
-    || document.documentElement.dataset.theme === "dark";
+  const t = document.documentElement.dataset.theme;
+  const dark = t === "dark" || (t !== "light" && matchMedia("(prefers-color-scheme: dark)").matches);
   if (base) map.removeLayer(base);
   const b = dark ? ["World_Dark_Gray_Base", "World_Dark_Gray_Reference"] : ["World_Light_Gray_Base", "World_Light_Gray_Reference"];
   base = L.layerGroup([L.tileLayer(esri(b[0]), {attribution: ESRI, maxNativeZoom: 16}), L.tileLayer(esri(b[1]), {maxNativeZoom: 16, opacity: .7})]).addTo(map);
@@ -137,27 +138,31 @@ function setBase() {
 setBase();
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { setBase(); draw(); });
 
-const linkLayers = [], stLayers = {};
-function openYear(p) { return D.projects[p - 1].open[budget]; }
+const linkLayers = [], stLayers = {}, ST = {};
+const lrow = l => P.links[l.i];
+const openYear = l => { const r = lrow(l); return r ? P.projects[r.p - 1].open : null; };
 function colour(y) { for (const [lim, v] of DECADES) if (y < lim) return css(v); return css("--d4"); }
 
 function draw() {
   const later = $("later").checked;
   for (const {l, line} of linkLayers) {
-    const y = openYear(l.p), on = y != null && y <= year, hl = sel && sel === l.p;
-    if (on) line.setStyle({color: hl ? css("--hl") : colour(y), weight: hl ? 6 : 4, opacity: 1, dashArray: null});
+    const r = lrow(l), y = openYear(l), on = y != null && y <= year, hl = sel && r && sel === r.p;
+    if (!r) line.setStyle({opacity: 0});
+    else if (on) line.setStyle({color: hl ? css("--hl") : colour(y), weight: hl ? 6 : 4, opacity: 1, dashArray: null});
     else if (later || hl) line.setStyle({color: hl ? css("--hl") : css("--later"), weight: hl ? 5 : 2, opacity: hl ? 1 : .9, dashArray: "4 5"});
     else line.setStyle({opacity: 0});
   }
-  const stOpen = {};
+  const stOpen = {}, inPlan = new Set();
   for (const l of D.links) {
-    const y = openYear(l.p);
-    for (const s of [l.a, l.b]) if (y != null && (stOpen[s] == null || y < stOpen[s])) stOpen[s] = y;
+    const y = openYear(l);
+    if (y == null) continue;
+    for (const s of [l.a, l.b]) { inPlan.add(s); if (stOpen[s] == null || y < stOpen[s]) stOpen[s] = y; }
   }
   const z = map.getZoom(), placed = [];
   for (const s of [...D.stations].sort((a, b) => b.pop - a.pop)) {
     const m = stLayers[s.id], y = stOpen[s.id], on = y != null && y <= year;
-    m.setStyle({opacity: on ? 1 : later ? .5 : 0, fillOpacity: on ? 1 : later ? .4 : 0, radius: s.major ? 4.5 : 3});
+    const vis = on ? 1 : (later && inPlan.has(s.id)) ? .5 : 0;
+    m.setStyle({opacity: vis, fillOpacity: on ? 1 : vis * .8, radius: s.major ? 4.5 : 3});
     const pt = map.latLngToContainerPoint([s.lat, s.lon]);
     const free = !placed.some(q => Math.abs(q.x - pt.x) < 70 && Math.abs(q.y - pt.y) < 15);
     const show = on && free && (s.pop >= 2.5e6 || (z >= 5 && s.major) || z >= 6.5);
@@ -169,28 +174,30 @@ function draw() {
 }
 
 function stats() {
-  const r = D.years[budget].find(r => r.year === year);
+  const r = P.years.find(r => r.year === year), S = P.summary;
   $("yo").textContent = year;
   $("stats").innerHTML = `<dt>Track open</dt><dd>${fmt(r.km)} km</dd><dt>Stations</dt><dd>${r.stations}</dd>
-    <dt>Riders a year</dt><dd>${fmt(r.riders, 0)}M</dd><dt>Spent so far</dt><dd>$${fmt(r.spent, 0)}B</dd>`;
-  const S = D.summary, done = S.done[budget], all = S.built_by_2100[budget] === S.projects;
-  $("bnote").textContent = `$${S.budgets[budget]}B a year. ` + (all ? `Network finished ${done}.` :
-    `By 2100, ${S.built_by_2100[budget]} of ${S.projects} projects are open.`);
+    <dt>Riders a year (${year} travel)</dt><dd>${fmt(r.riders, 0)}M</dd><dt>Spent so far</dt><dd>$${fmt(r.spent, 0)}B</dd>`;
+  $("bnote").textContent = `$${D.meta.budgets[budget]}B a year: ${S.projects} projects, ${fmt(S.km)} km, $${fmt(S.capital)}B. The last opens in ${S.done}.`;
 }
 
 function table() {
   $("plist").querySelectorAll("tr").forEach(tr => {
-    const p = D.projects[+tr.dataset.p - 1], y = p.open[budget];
-    tr.children[2].textContent = y ?? "after 2100";
-    tr.classList.toggle("later", !(y && y <= year));
+    const p = P.projects[+tr.dataset.p - 1];
+    tr.classList.toggle("later", p.open > year);
     tr.classList.toggle("on", sel === p.n);
   });
+}
+function fillTable() {
+  $("plist").innerHTML = P.projects.map(p => `<tr class="p" data-p="${p.n}" tabindex="0"><td class="n">${p.n}</td>
+    <td>${esc(p.name)}${p.hub ? `<br><span class="small">${esc(p.hub)}'s turn</span>` : ""}</td><td class="n">${p.open}</td>
+    <td class="n">${p.ratio.toFixed(2)}</td><td class="n">${fmt(p.capital, 0)}</td></tr>`).join("");
 }
 
 function graph() {
   const g = {};
   for (const l of D.links) {
-    const y = openYear(l.p);
+    const y = openYear(l);
     if (y == null || y > year) continue;
     const w = l.min + D.hsr.stop_min;
     (g[l.a] ??= []).push([l.b, w]); (g[l.b] ??= []).push([l.a, w]);
@@ -210,7 +217,6 @@ function shortest(g, a, b) {
   const path = [b]; while (path[0] !== a) path.unshift(prev[path[0]]);
   return {min: dist[b] - D.hsr.stop_min, path};
 }
-const ST = {};
 function km(a, b) {
   const r = Math.PI / 180, dl = (b.lat - a.lat) * r, dn = (b.lon - a.lon) * r;
   const h = Math.sin(dl / 2) ** 2 + Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin(dn / 2) ** 2;
@@ -222,30 +228,36 @@ function trip() {
   const A = ST[a], B = ST[b], d = km(A, B), drive = d * 1.1 / 100 * 60 + 15;
   const r = shortest(graph(), a, b);
   if (!r) { out.innerHTML = `<span class="small">Not connected by train in ${year}. Driving takes about ${hm(drive)}.</span>`; return; }
-  const fare = D.hsr.fare_fixed + D.hsr.fare_per_km * d * 1.15;
-  const stops = r.path.length - 2;
+  const fare = D.hsr.fare_fixed + D.hsr.fare_per_km * d * 1.15, stops = r.path.length - 2;
   out.innerHTML = `<div class="big">${hm(r.min)}</div><div>by train, station to station${stops ? `, ${stops} stop${stops > 1 ? "s" : ""} on the way` : ", nonstop"}.
     About ${hm(drive)} by car. Fare about $${Math.round(fare / 5) * 5}.${r.min > 300 ? " <i>Over 5 hours: the model leaves trips this long to car and air.</i>" : ""}</div>`;
 }
 
 function popLink(l) {
-  const p = D.projects[l.p - 1], y = p.open[budget], A = ST[l.a], B = ST[l.b];
+  const r = lrow(l); if (!r) return "";
+  const p = P.projects[r.p - 1], A = ST[l.a], B = ST[l.b];
   const ter = Object.entries(l.terrain).map(([k, v]) => `${k} ${fmt(v)}`).join(", ");
-  return `<div class="pop"><b>${A.name} &ndash; ${B.name}</b><br><span class="m">Part of project ${p.n}, ${p.name}</span><br>
-    Opens ${y ?? "after 2100"} &middot; ${fmt(l.km)} km &middot; ${hm(l.min)}<br>Terrain (km): ${ter}<br>
-    $${fmt(l.capital, 1)}B &middot; ${fmt(l.load)} riders a day in the finished network &middot; trains every ${l.headway} min${l.double ? ", double-length" : ""}${l.border ? `<br><span class="m">Includes a ${l.border}-minute border check.</span>` : ""}</div>`;
+  return `<div class="pop"><b>${esc(A.name)} &ndash; ${esc(B.name)}</b><br><span class="m">Project ${p.n}, ${esc(p.name)}${p.hub ? ` (${esc(p.hub)}'s turn)` : ""}</span><br>
+    Built ${p.start}&ndash;${p.open} &middot; ${fmt(l.km)} km &middot; ${hm(l.min)}<br>Terrain (km): ${ter}<br>
+    $${fmt(l.capital, 1)}B &middot; ${fmt(r.load)} riders a day in ${D.meta.load_year} &middot; trains every ${r.headway} min${r.double ? ", double-length" : ""}
+    ${l.border ? `<br><span class="m">Includes a ${l.border}-minute border check.</span>` : ""}</div>`;
 }
 function popSt(s) {
-  return `<div class="pop"><b>${s.name}</b> <span class="m">${s.country}</span><br>${fmt(s.pop / 1e6, 1)}M people</div>`;
+  return `<div class="pop"><b>${esc(s.name)}</b> <span class="m">${esc(s.state)}, ${s.country}</span><br>${fmt(s.pop / 1e6, 1)}M people (2020)</div>`;
 }
 
 function select(n) {
   sel = sel === n ? null : n;
   draw();
   if (sel) {
-    const ls = linkLayers.filter(x => x.l.p === sel).map(x => x.line);
-    map.fitBounds(L.featureGroup(ls).getBounds(), {padding: [40, 40], maxZoom: 7});
+    const ls = linkLayers.filter(x => lrow(x.l) && lrow(x.l).p === sel).map(x => x.line);
+    if (ls.length) map.fitBounds(L.featureGroup(ls).getBounds(), {padding: [40, 40], maxZoom: 7});
   }
+}
+function setPlan(b) {
+  budget = b; P = D.plans[b]; sel = null;
+  $("budget").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", String(x.dataset.b === b)));
+  fillTable(); draw();
 }
 
 fetch("data/plan.json").then(r => r.json()).then(data => {
@@ -260,30 +272,24 @@ fetch("data/plan.json").then(r => r.json()).then(data => {
     stLayers[s.id] = L.circleMarker([s.lat, s.lon], {renderer, radius: 3, color: css("--ink"), weight: 1.5, fillColor: css("--surface")})
       .bindPopup(() => popSt(s)).addTo(map);
   }
-  $("budget").innerHTML = BUDGETS.map(([k, n]) => `<button type="button" data-b="${k}" aria-pressed="${k === budget}">${n}<small>$${D.summary.budgets[k]}B</small></button>`).join("");
-  $("budget").addEventListener("click", e => {
-    const b = e.target.closest("button"); if (!b) return;
-    budget = b.dataset.b;
-    $("budget").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
-    draw();
-  });
+  $("budget").innerHTML = BUDGETS.map(([k, n]) => `<button type="button" data-b="${k}" aria-pressed="${k === budget}">${n}<small>$${D.meta.budgets[k]}B</small></button>`).join("");
+  $("budget").addEventListener("click", e => { const b = e.target.closest("button"); if (b) setPlan(b.dataset.b); });
   $("legend").innerHTML = DECADES.map(([, v, n]) => `<span><i class="sw" style="border-color:var(${v})"></i>${n}</span>`).join("")
     + `<span><i class="sw d" style="border-color:var(--later)"></i>Not open yet</span>`;
-  const opts = [...D.stations].sort((a, b) => a.name.localeCompare(b.name)).map(s => `<option value="${s.id}">${s.name}${s.country !== "US" ? ` (${s.country})` : ""}</option>`).join("");
+  const opts = [...D.stations].sort((a, b) => a.name.localeCompare(b.name)).map(s => `<option value="${s.id}">${esc(s.name)}${s.country !== "US" ? ` (${s.country})` : ""}</option>`).join("");
   $("from").innerHTML = opts; $("to").innerHTML = opts;
   const byName = n => D.stations.find(s => s.name === n)?.id;
   $("from").value = byName("New York") || D.stations[0].id; $("to").value = byName("Washington") || D.stations[1].id;
-  $("plist").innerHTML = D.projects.map(p => `<tr class="p" data-p="${p.n}" tabindex="0"><td class="n">${p.n}</td><td>${p.name}</td><td class="n"></td><td class="n">${p.ratio.toFixed(2)}</td><td class="n">${fmt(p.capital, 0)}</td></tr>`).join("");
   $("plist").addEventListener("click", e => { const tr = e.target.closest("tr"); if (tr) select(+tr.dataset.p); });
   $("plist").addEventListener("keydown", e => { if (e.key === "Enter") { const tr = e.target.closest("tr"); if (tr) select(+tr.dataset.p); } });
-  const S = D.summary;
-  $("about").innerHTML = `The finished network: ${S.projects} projects, ${fmt(S.km)} km, ${S.stations} stations, $${fmt(S.capital)}B at high costs,
-    ${S.riders}M riders a year at today's travel. Its ratio, all of it together and with the trains its loads need: ${S.ratio}.
-    The budget is Texas Transit's high-speed spend, $${S.rate} a resident a year, across the three countries' ${Math.round(Object.values(S.people).reduce((a, b) => a + b) / 1e6)}M people.
-    Mode choice is Texas Transit's intercity model; trips come from the US Department of Transportation's NextGen travel survey, with a gravity model for Canada and Mexico.
+  const M = D.meta;
+  $("about").innerHTML = `Cities of ${M.hub_pop / 1e6} million people or more take turns, biggest first; at its turn a city builds its best line out from its own network,
+    if that line returns at least ${M.floor} in benefits for each dollar. Lines are valued at the travel of their own working life, as each metro area grows on its trend.
+    The budget is Texas Transit's high-speed spend, $${M.rate} a resident a year, across the three countries' ${Math.round(Object.values(M.people).reduce((a, b) => a + b) / 1e6)}M people.
+    Trips: the US Department of Transportation's NextGen travel survey, with today's trains kept as a mode the new ones improve on; Canadian and Mexican trips from a destination model fitted on US cities.
     Mountain and water add cost and slow the trains. <a href="https://github.com/dgoodenough/north-america-hsr#readme">Method and caveats</a>.`;
-  map.fitBounds(L.featureGroup(linkLayers.map(x => x.line)).getBounds(), {padding: [24, 24]});
-  draw();
+  setPlan(budget);
+  map.fitBounds(L.featureGroup(linkLayers.filter(x => lrow(x.l)).map(x => x.line)).getBounds(), {padding: [24, 24]});
 });
 $("yr").addEventListener("input", e => { year = +e.target.value; draw(); });
 $("later").addEventListener("change", draw);

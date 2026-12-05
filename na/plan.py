@@ -1,13 +1,26 @@
-"""The plan: which links to build, in what order, and when the money allows.
+"""The plan: which lines to build, in what order, and when the money allows.
 
-Candidates are every single link (data/network/links.json) and, for every pair of major stations
-(a million people or more) up to PATH_KM apart, the fastest path between them over the candidate links,
-as one project. Greedy, best ratio first: each round values every candidate on top of what's already
-chosen (its new links and stations only), takes the best, and stops when the best is under the floor.
-The queue is then timed under a yearly budget (schedule): each project starts as early as the money
-allows, never before the one ahead of it, and takes build_years.
+Candidates. Every single link (data/network/links.json), except a link between two cities of under a
+million people in different states, provinces or countries: a smaller city joins the network through its
+own state's (Roanoke through Richmond, not Greensboro). And, for every pair of cities of a million or more
+up to PATH_KM apart, the fastest path between them over the candidate links, as one project (a big-city
+corridor crosses state lines wherever it runs).
+
+Value. A candidate is valued on top of everything already started, at the travel of its own working life
+(appraisal year: opening + growth.appraise_after_opening), as (gain + wider + any operating surplus) x 50
+years at 3% over capital plus any operating deficit x the same.
+
+Order: radiating out from the biggest places. The hubs (cities of hub_pop or more) take turns, biggest
+first: at its turn a hub builds its best-valued candidate that leaves from its own network (the hub, or any
+station already joined to it within hub_reach_km of it), if that clears the floor ratio; a hub
+with nothing above the floor passes. After every rest_every hub turns, the rest of the continent has a turn:
+the best candidate with no station within any hub's reach (Alberta, the Gulf Coast, the Mountain West,
+southern Mexico ...). When every hub passes, the best candidate anywhere above the floor is built. So every big city starts its first line early, and each grows outward from there.
+
+Money. Year by year from budget.start: a project spends its capital evenly over its build years and starts
+in the first year the budget has room for it all; while the project whose turn it is waits for money,
+nothing jumps ahead of it. A project must open by budget.end.
 """
-import math
 from multiprocessing import Pool
 
 import numpy as np
@@ -19,15 +32,17 @@ from na.model import Model
 PATH_KM = 900
 
 _M = None
-
-
-def _init(case, p):
-    global _M
-    _M = Model(p=p, case=case)
+_C = None
 
 
 def candidates(M):
-    out = {frozenset([i]) for i in range(len(M.links))}
+    """[{"links": frozenset, "stations": frozenset}] for the singles (under the state rule) and big-city paths."""
+    out = set()
+    for i, l in enumerate(M.links):
+        a, b = M.st[l["a"]], M.st[l["b"]]
+        if a["kind"] != "major" and b["kind"] != "major" and (a["country"], a["state"]) != (b["country"], b["state"]):
+            continue
+        out.add(frozenset([i]))
     n = M.n_st
     w = M.mins + M.p["hsr"]["stop_min"]
     g = csr_matrix((np.concatenate([w, w]), (np.concatenate([M.la, M.lb]), np.concatenate([M.lb, M.la]))), shape=(n, n))
@@ -46,60 +61,146 @@ def candidates(M):
                 path.append(lk[(q, c)])
                 c = q
             out.add(frozenset(path))
-    return sorted(out, key=lambda c: (len(c), sorted(c)))
+    cands = sorted(out, key=lambda c: (len(c), sorted(c)))
+    return [{"links": c, "stations": frozenset(int(s) for i in c for s in (M.la[i], M.lb[i]))} for c in cands]
 
 
-def value(M, cur, built, new):
-    """(ratio, capital $M, gain+wider $M a year, fares - opex $M a year, evaluation) of adding `new`."""
-    p = M.p
-    pv = p["benefits"]["pv_factor"]
+def build_years(M, links):
+    b = M.p["budget"]["build_years"]
+    return int(min(b["max"], round(b["base"] + b["per_100km"] * float(M.track[list(links)].sum()) / 100)))
+
+
+def value(M, built, new, year, cache):
+    """(ratio, capital $M, gain+wider $M a year, fares - opex $M a year, more rail trips a day) of adding
+    `new` to `built`, at `year`'s travel. cache: {year: evaluation of built}."""
+    pv = M.p["benefits"]["pv_factor"]
+    if year not in cache:
+        cache[year] = M.evaluate(built, year=year)
+    cur = cache[year]
     km_before = float(M.track[list(built)].sum()) if built else 0.0
     cap = M.capital_of(new, built, km_before)
-    ev = M.evaluate(built | new)
+    ev = M.evaluate(built | new, year=year)
     gain = (ev["gain"] + ev["wider"] - cur["gain"] - cur["wider"]) * 365 / 1e6
     margin = (ev["fares"] - cur["fares"]) * 365 / 1e6 - M.opex_year(new)
     ratio = (gain + max(margin, 0.0)) * pv / (cap + max(-margin, 0.0) * pv)
-    return ratio, cap, gain, margin, ev
+    return ratio, cap, gain, margin, ev["rail"] - cur["rail"]
+
+
+def appraisal_year(M, t, by):
+    g = M.p["growth"]
+    return min(t + by + g["appraise_after_opening"], g["end"])
+
+
+def _init(case, p):
+    global _M, _C
+    _M = Model(p=p, case=case)
+    _C = candidates(_M)
 
 
 def _score(args):
-    built, cur, cands = args
-    out = []
-    for c in cands:
-        new = set(c) - built
-        if new:
-            r, cap, g, m, _ = value(_M, cur, built, new)
-            out.append((r, cap, g, m, c))
+    built, t, idx = args
+    cache, out = {}, []
+    for k in idx:
+        new = set(_C[k]["links"]) - built
+        if not new:
+            continue
+        by = build_years(_M, new)
+        r, cap, g, m, rail = value(_M, built, new, appraisal_year(_M, t, by), cache)
+        out.append((k, r, cap, g, m, rail, by))
     return out
 
 
-def greedy(case=None, p=None, floor=None, workers=4, log=print):
-    """The queue: [{links, ratio, capital, gain, margin, ...}] best ratio first, each valued on top of
-    those before it."""
+def components(M, built):
+    """Station -> component id over the built links."""
+    parent = list(range(M.n_st))
+
+    def find(x):
+        while parent[x] != x:
+            parent[x] = parent[parent[x]]
+            x = parent[x]
+        return x
+    for i in built:
+        a, b = find(M.la[i]), find(M.lb[i])
+        if a != b:
+            parent[a] = b
+    return [find(x) for x in range(M.n_st)]
+
+
+def simulate(per_year, case=None, p=None, workers=4, log=print):
+    """Build year by year under `per_year` ($M a year). Returns (Model, [project dicts])."""
     M = Model(p=p, case=case)
-    floor = M.p["budget"]["floor_ratio"] if floor is None else floor
-    cands = candidates(M)
-    log(f"{len(cands)} candidates ({len(M.links)} links, {len(cands) - len(M.links)} major-city paths)")
-    built, cur = set(), M.evaluate(set())
-    queue = []
-    chunks = [cands[i::workers * 4] for i in range(workers * 4)]
+    C = candidates(M)
+    b, pl = M.p["budget"], M.p["plan"]
+    floor = b["floor_ratio"]
+    start, end = b["start"], b["end"]
+    hubs = sorted((i for i, s in enumerate(M.sid) if M.st[s]["pop"] >= pl["hub_pop"]), key=lambda i: -M.st[M.sid[i]]["pop"])
+    near = {h: {s for s in range(M.n_st) if M.st_km[h, s] <= pl["hub_reach_km"]} for h in hubs}
+    log(f"{len(C)} candidates; {len(hubs)} hubs: " + ", ".join(M.st[M.sid[h]]["name"] for h in hubs))
+    spent = {y: 0.0 for y in range(start, end + 1)}
+    built, projects, ptr = set(), [], 0
+    rounds = {h: 0 for h in hubs}
+    reach = set().union(*near.values())
+    rest_turn, since_rest = 0, 0       # the rest of the continent's turn comes after every rest_every hub turns
+    chunks = [list(range(k, len(C), workers * 4)) for k in range(workers * 4)]
     with Pool(workers, initializer=_init, initargs=(case, M.p)) as pool:
-        while True:
-            res = [x for part in pool.map(_score, [(built, cur, ch) for ch in chunks]) for x in part]
-            if not res:
-                break
-            r, cap, g, m, c = max(res, key=lambda x: x[0])
-            if r < floor:
-                break
-            new = set(c) - built
-            _, _, _, _, ev = value(M, cur, built, new)
-            built |= new
-            queue.append({"links": sorted(int(i) for i in new), "ratio": r, "capital": cap, "gain": g, "margin": m,
-                          "rail_day": ev["rail"] - cur["rail"]})
-            cur = ev
-            log(f"  {len(queue):3d}. {name(M, new)}: ratio {r:.2f}, ${cap / 1000:.1f}B, "
-                f"{(queue[-1]['rail_day']) * 365 / 1e6:.1f}M more riders a year")
-    return M, queue
+        for t in range(start, end + 1):
+            while True:
+                res = [x for part in pool.map(_score, [(built, t, ch) for ch in chunks]) for x in part]
+                if not res:
+                    break
+                comp = components(M, built)
+                pick = None
+                if since_rest >= pl["rest_every"]:
+                    far = [x for x in res if not C[x[0]]["stations"] & reach]
+                    best = max(far, key=lambda x: x[1]) if far else None
+                    if best and best[1] >= floor:
+                        pick = ("rest", ptr, best)
+                    else:
+                        since_rest = 0
+                for j in range(len(hubs) if pick is None else 0):
+                    h = hubs[(ptr + j) % len(hubs)]
+                    # where its lines can leave from: its own network's stations within reach of it
+                    mine = ({s for s in range(M.n_st) if comp[s] == comp[h]} | {h}) & near[h]
+                    ok = [x for x in res if C[x[0]]["stations"] & mine]
+                    if ok:
+                        best = max(ok, key=lambda x: x[1])
+                        if best[1] >= floor:
+                            pick = (h, (ptr + j) % len(hubs), best)
+                            break
+                if pick is None:
+                    best = max(res, key=lambda x: x[1])
+                    if best[1] >= floor:
+                        pick = (None, ptr, best)
+                if pick is None:
+                    break
+                h, hi, (k, r, cap, g, m, rail, by) = pick
+                rest = h == "rest"
+                if rest:
+                    h = None
+                per = cap / by
+                if t + by > end or any(spent[y] + per > per_year + 1e-6 for y in range(t, t + by)):
+                    ptr = hi            # its turn holds until the money is there
+                    break
+                for y in range(t, t + by):
+                    spent[y] += per
+                new = set(C[k]["links"]) - built
+                built |= new
+                if rest:
+                    rest_turn += 1
+                    since_rest = 0
+                elif h is not None:
+                    rounds[h] += 1
+                    since_rest += 1
+                ptr = (hi + 1) % len(hubs) if h is not None else ptr
+                projects.append({"links": sorted(int(i) for i in new), "ratio": r, "capital": cap, "gain": g, "margin": m,
+                                 "rail_day": rail, "start": t, "open": t + by, "years": by,
+                                 "appraise": appraisal_year(M, t, by),
+                                 "hub": M.st[M.sid[h]]["name"] if h is not None else ("rest of the continent" if rest else None),
+                                 "round": rounds[h] if h is not None else (rest_turn if rest else None)})
+                log(f"  {len(projects):3d}. {t}-{t + by} {name(M, new)}"
+                    f"{' (' + M.st[M.sid[h]]['name'] + ' ' + str(rounds[h]) + ')' if h is not None else (' (rest)' if rest else '')}: "
+                    f"ratio {r:.2f}, ${cap / 1000:.1f}B")
+    return M, projects
 
 
 def name(M, links):
@@ -112,37 +213,6 @@ def name(M, links):
     ends = sorted(ends, key=lambda s: -M.st[M.sid[s]]["pop"])[:2]
     ends = sorted(ends, key=lambda s: (M.st[M.sid[s]]["lon"]))
     return " - ".join(M.st[M.sid[s]]["name"] for s in ends)
-
-
-def build_years(M, links):
-    b = M.p["budget"]["build_years"]
-    return int(min(b["max"], round(b["base"] + b["per_100km"] * float(M.track[list(links)].sum()) / 100)))
-
-
-def schedule(M, queue, per_year_musd, start=None, end=None):
-    """Opening years for the queue under a yearly budget: each project spends its capital evenly over its
-    build years, starting as early as the year's unspent money allows and never before the project ahead
-    of it. Returns ([{start, open} or None per project], spend by year)."""
-    b = M.p["budget"]
-    start, end = start or b["start"], end or b["end"]
-    years = list(range(start, end + 1))
-    spent = {y: 0.0 for y in years}
-    out, earliest = [], start
-    for q in queue:
-        by = build_years(M, q["links"])
-        per = q["capital"] / by
-        s = earliest
-        while s + by - 1 <= end and any(spent[y] + per > per_year_musd + 1e-6 for y in range(s, s + by)):
-            s += 1
-        if s + by - 1 > end or per > per_year_musd:
-            out.append(None)
-            earliest = end + 1
-            continue
-        for y in range(s, s + by):
-            spent[y] += per
-        out.append({"start": s, "open": s + by})
-        earliest = s
-    return out, spent
 
 
 def per_resident_budget(M):

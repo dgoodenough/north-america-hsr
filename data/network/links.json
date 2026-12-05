@@ -1,0 +1,9665 @@
+{
+"links": [
+{
+"a": "US35620",
+"b": "US14860",
+"via": [
+[
+40.941,
+-73.8478
+]
+],
+"km": {
+"flat": 27.6,
+"rolling": 44.9,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US35620",
+"b": "US10580",
+"via": [
+[
+41.3589,
+-73.7352
+]
+],
+"km": {
+"flat": 54.8,
+"rolling": 174.3,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US35620",
+"b": "US10900",
+"via": [],
+"km": {
+"flat": 34.0,
+"rolling": 87.4,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US35620",
+"b": "US42540",
+"via": [],
+"km": {
+"flat": 29.6,
+"rolling": 123.3,
+"mountain": 14.8,
+"water": 0.0
+}
+},
+{
+"a": "US35620",
+"b": "US45940",
+"via": [
+[
+40.7068,
+-74.2974
+]
+],
+"km": {
+"flat": 61.3,
+"rolling": 28.6,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US35620",
+"b": "US46540",
+"via": [],
+"km": {
+"flat": 19.7,
+"rolling": 197.3,
+"mountain": 69.0,
+"water": 0.0
+}
+},
+{
+"a": "US35620",
+"b": "US12100",
+"via": [
+[
+40.5401,
+-74.814
+]
+],
+"km": {
+"flat": 153.6,
+"rolling": 47.8,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US35620",
+"b": "US13780",
+"via": [],
+"km": {
+"flat": 14.9,
+"rolling": 184.0,
+"mountain": 29.8,
+"water": 0.0
+}
+},
+{
+"a": "MX_Mexico_City",
+"b": "MX_Puebla",
+"via": [],
+"km": {
+"flat": 19.5,
+"rolling": 34.1,
+"mountain": 53.5,
+"water": 0.0
+}
+},
+{
+"a": "MX_Mexico_City",
+"b": "MX_Toluca",
+"via": [],
+"km": {
+"flat": 19.3,
+"rolling": 19.3,
+"mountain": 19.3,
+"water": 0.0
+}
+},
+{
+"a": "MX_Mexico_City",
+"b": "MX_Cuernavaca",
+"via": [],
+"km": {
+"flat": 9.9,
+"rolling": 9.9,
+"mountain": 39.5,
+"water": 0.0
+}
+},
+{
+"a": "MX_Mexico_City",
+"b": "MX_Zumpango",
+"via": [],
+"km": {
+"flat": 22.6,
+"rolling": 4.5,
+"mountain": 13.6,
+"water": 0.0
+}
+},
+{
+"a": "US31080",
+"b": "US40140",
+"via": [],
+"km": {
+"flat": 24.1,
+"rolling": 48.2,
+"mountain": 14.5,
+"water": 0.0
+}
+},
+{
+"a": "US31080",
+"b": "US41740",
+"via": [
+[
+33.4813,
+-117.5613
+]
+],
+"km": {
+"flat": 49.0,
+"rolling": 98.0,
+"mountain": 9.8,
+"water": 0.0
+}
+},
+{
+"a": "US31080",
+"b": "US12540",
+"via": [],
+"km": {
+"flat": 25.0,
+"rolling": 35.0,
+"mountain": 109.9,
+"water": 0.0
+}
+},
+{
+"a": "US31080",
+"b": "US37100",
+"via": [],
+"km": {
+"flat": 23.7,
+"rolling": 47.4,
+"mountain": 14.2,
+"water": 0.0
+}
+},
+{
+"a": "US16980",
+"b": "US33340",
+"via": [],
+"km": {
+"flat": 134.7,
+"rolling": 0.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US16980",
+"b": "US19340",
+"via": [],
+"km": {
+"flat": 216.9,
+"rolling": 4.9,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US16980",
+"b": "US37900",
+"via": [],
+"km": {
+"flat": 156.8,
+"rolling": 34.3,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US16980",
+"b": "US40420",
+"via": [],
+"km": {
+"flat": 107.1,
+"rolling": 0.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US16980",
+"b": "US28020",
+"via": [
+[
+41.2077,
+-86.9587
+]
+],
+"km": {
+"flat": 259.1,
+"rolling": 4.9,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US16980",
+"b": "US43780",
+"via": [
+[
+41.6039,
+-87.4038
+]
+],
+"km": {
+"flat": 135.3,
+"rolling": 14.4,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US16980",
+"b": "US16580",
+"via": [],
+"km": {
+"flat": 177.9,
+"rolling": 9.9,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US16980",
+"b": "US29200",
+"via": [],
+"km": {
+"flat": 164.7,
+"rolling": 15.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US19100",
+"b": "US36420",
+"via": [],
+"km": {
+"flat": 238.6,
+"rolling": 54.7,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US19100",
+"b": "US46140",
+"via": [],
+"km": {
+"flat": 308.7,
+"rolling": 64.7,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US19100",
+"b": "US30780",
+"via": [],
+"km": {
+"flat": 318.4,
+"rolling": 154.2,
+"mountain": 5.0,
+"water": 0.0
+}
+},
+{
+"a": "US19100",
+"b": "US31180",
+"via": [],
+"km": {
+"flat": 321.6,
+"rolling": 143.5,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US19100",
+"b": "US47380",
+"via": [],
+"km": {
+"flat": 99.9,
+"rolling": 49.9,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US19100",
+"b": "US22900",
+"via": [],
+"km": {
+"flat": 229.6,
+"rolling": 109.8,
+"mountain": 20.0,
+"water": 0.0
+}
+},
+{
+"a": "US19100",
+"b": "US11100",
+"via": [],
+"km": {
+"flat": 444.9,
+"rolling": 75.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US19100",
+"b": "US46340",
+"via": [],
+"km": {
+"flat": 156.0,
+"rolling": 9.7,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US26420",
+"b": "US41700",
+"via": [],
+"km": {
+"flat": 287.6,
+"rolling": 9.9,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US26420",
+"b": "US12420",
+"via": [],
+"km": {
+"flat": 215.3,
+"rolling": 14.7,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US26420",
+"b": "US18580",
+"via": [
+[
+28.908,
+-97.5244
+]
+],
+"km": {
+"flat": 351.5,
+"rolling": 0.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US26420",
+"b": "US43340",
+"via": [],
+"km": {
+"flat": 327.1,
+"rolling": 14.9,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US26420",
+"b": "US13140",
+"via": [],
+"km": {
+"flat": 138.1,
+"rolling": 0.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US26420",
+"b": "US17780",
+"via": [],
+"km": {
+"flat": 129.5,
+"rolling": 0.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US26420",
+"b": "US46340",
+"via": [],
+"km": {
+"flat": 252.3,
+"rolling": 29.7,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US47900",
+"b": "US12580",
+"via": [],
+"km": {
+"flat": 14.3,
+"rolling": 52.6,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US47900",
+"b": "US40060",
+"via": [
+[
+38.4537,
+-77.1184
+]
+],
+"km": {
+"flat": 149.7,
+"rolling": 9.6,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US47900",
+"b": "US49620",
+"via": [],
+"km": {
+"flat": 44.3,
+"rolling": 78.7,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US47900",
+"b": "US25180",
+"via": [],
+"km": {
+"flat": 39.1,
+"rolling": 44.0,
+"mountain": 9.8,
+"water": 0.0
+}
+},
+{
+"a": "US47900",
+"b": "US16820",
+"via": [],
+"km": {
+"flat": 87.4,
+"rolling": 48.5,
+"mountain": 14.6,
+"water": 0.0
+}
+},
+{
+"a": "US37980",
+"b": "US12580",
+"via": [],
+"km": {
+"flat": 14.5,
+"rolling": 125.9,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US37980",
+"b": "US10900",
+"via": [],
+"km": {
+"flat": 29.7,
+"rolling": 49.5,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US37980",
+"b": "US29540",
+"via": [],
+"km": {
+"flat": 44.9,
+"rolling": 44.9,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US37980",
+"b": "US39740",
+"via": [],
+"km": {
+"flat": 4.7,
+"rolling": 66.2,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US37980",
+"b": "US41540",
+"via": [
+[
+39.568,
+-75.7603
+]
+],
+"km": {
+"flat": 155.1,
+"rolling": 29.2,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US37980",
+"b": "US45940",
+"via": [],
+"km": {
+"flat": 41.9,
+"rolling": 14.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US37980",
+"b": "US12100",
+"via": [],
+"km": {
+"flat": 83.2,
+"rolling": 0.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US33100",
+"b": "US15980",
+"via": [],
+"km": {
+"flat": 169.5,
+"rolling": 0.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US33100",
+"b": "US29460",
+"via": [
+[
+26.549,
+-80.9037
+]
+],
+"km": {
+"flat": 271.1,
+"rolling": 0.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US33100",
+"b": "US38940",
+"via": [],
+"km": {
+"flat": 131.6,
+"rolling": 0.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US33100",
+"b": "US34940",
+"via": [],
+"km": {
+"flat": 145.6,
+"rolling": 0.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US12060",
+"b": "US13820",
+"via": [],
+"km": {
+"flat": 54.7,
+"rolling": 159.1,
+"mountain": 14.9,
+"water": 0.0
+}
+},
+{
+"a": "US12060",
+"b": "US16860",
+"via": [],
+"km": {
+"flat": 69.5,
+"rolling": 89.4,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US12060",
+"b": "US26620",
+"via": [],
+"km": {
+"flat": 39.7,
+"rolling": 168.9,
+"mountain": 29.8,
+"water": 0.0
+}
+},
+{
+"a": "US12060",
+"b": "US33860",
+"via": [],
+"km": {
+"flat": 149.6,
+"rolling": 89.8,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US12060",
+"b": "US17980",
+"via": [],
+"km": {
+"flat": 128.4,
+"rolling": 29.6,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US12060",
+"b": "US31420",
+"via": [],
+"km": {
+"flat": 97.9,
+"rolling": 24.5,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US12060",
+"b": "US12020",
+"via": [],
+"km": {
+"flat": 86.7,
+"rolling": 4.8,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US12060",
+"b": "US23580",
+"via": [],
+"km": {
+"flat": 47.9,
+"rolling": 19.2,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "CA_Toronto",
+"b": "CA_Hamilton",
+"via": [
+[
+43.6404,
+-79.7009
+]
+],
+"km": {
+"flat": 48.5,
+"rolling": 19.6,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "CA_Toronto",
+"b": "CA_Oshawa",
+"via": [
+[
+43.8216,
+-79.2904
+]
+],
+"km": {
+"flat": 39.4,
+"rolling": 13.5,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "CA_Toronto",
+"b": "CA_Kitchener",
+"via": [],
+"km": {
+"flat": 76.8,
+"rolling": 14.4,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US14460",
+"b": "US39300",
+"via": [],
+"km": {
+"flat": 66.3,
+"rolling": 9.5,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US14460",
+"b": "US49340",
+"via": [],
+"km": {
+"flat": 14.4,
+"rolling": 48.1,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US14460",
+"b": "US38860",
+"via": [],
+"km": {
+"flat": 121.5,
+"rolling": 24.3,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US14460",
+"b": "US31700",
+"via": [],
+"km": {
+"flat": 28.1,
+"rolling": 32.8,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US14460",
+"b": "US12700",
+"via": [
+[
+41.8698,
+-70.6363
+]
+],
+"km": {
+"flat": 95.8,
+"rolling": 9.8,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US38060",
+"b": "US46060",
+"via": [],
+"km": {
+"flat": 94.3,
+"rolling": 64.5,
+"mountain": 9.9,
+"water": 0.0
+}
+},
+{
+"a": "US38060",
+"b": "US10740",
+"via": [],
+"km": {
+"flat": 79.8,
+"rolling": 289.3,
+"mountain": 159.6,
+"water": 0.0
+}
+},
+{
+"a": "US38060",
+"b": "US39140",
+"via": [],
+"km": {
+"flat": 4.9,
+"rolling": 83.8,
+"mountain": 44.3,
+"water": 0.0
+}
+},
+{
+"a": "US38060",
+"b": "US49740",
+"via": [],
+"km": {
+"flat": 93.9,
+"rolling": 148.3,
+"mountain": 9.9,
+"water": 0.0
+}
+},
+{
+"a": "US38060",
+"b": "US29740",
+"via": [],
+"km": {
+"flat": 69.4,
+"rolling": 233.0,
+"mountain": 208.2,
+"water": 0.0
+}
+},
+{
+"a": "US38060",
+"b": "US29420",
+"via": [],
+"km": {
+"flat": 39.6,
+"rolling": 133.5,
+"mountain": 98.9,
+"water": 0.0
+}
+},
+{
+"a": "US41860",
+"b": "US41940",
+"via": [],
+"km": {
+"flat": 58.5,
+"rolling": 0.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US41860",
+"b": "US44700",
+"via": [],
+"km": {
+"flat": 28.7,
+"rolling": 14.4,
+"mountain": 38.3,
+"water": 0.0
+}
+},
+{
+"a": "US41860",
+"b": "US33700",
+"via": [],
+"km": {
+"flat": 43.5,
+"rolling": 33.9,
+"mountain": 33.9,
+"water": 0.0
+}
+},
+{
+"a": "US41860",
+"b": "US42220",
+"via": [
+[
+38.0781,
+-122.1172
+]
+],
+"km": {
+"flat": 14.9,
+"rolling": 42.6,
+"mountain": 42.6,
+"water": 0.0
+}
+},
+{
+"a": "US41860",
+"b": "US46700",
+"via": [],
+"km": {
+"flat": 14.7,
+"rolling": 4.9,
+"mountain": 34.2,
+"water": 0.0
+}
+},
+{
+"a": "US40140",
+"b": "US41740",
+"via": [],
+"km": {
+"flat": 4.9,
+"rolling": 73.6,
+"mountain": 44.2,
+"water": 0.0
+}
+},
+{
+"a": "US40140",
+"b": "US29820",
+"via": [],
+"km": {
+"flat": 10.0,
+"rolling": 109.7,
+"mountain": 184.5,
+"water": 0.0
+}
+},
+{
+"a": "US40140",
+"b": "US12540",
+"via": [],
+"km": {
+"flat": 44.2,
+"rolling": 68.7,
+"mountain": 107.9,
+"water": 0.0
+}
+},
+{
+"a": "US40140",
+"b": "MX_Mexicali",
+"via": [],
+"km": {
+"flat": 69.6,
+"rolling": 59.6,
+"mountain": 89.4,
+"water": 0.0
+}
+},
+{
+"a": "US40140",
+"b": "US29420",
+"via": [],
+"km": {
+"flat": 15.0,
+"rolling": 129.7,
+"mountain": 149.6,
+"water": 0.0
+}
+},
+{
+"a": "US19820",
+"b": "US45780",
+"via": [],
+"km": {
+"flat": 106.7,
+"rolling": 0.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US19820",
+"b": "US29620",
+"via": [],
+"km": {
+"flat": 113.2,
+"rolling": 0.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US19820",
+"b": "US22420",
+"via": [],
+"km": {
+"flat": 68.5,
+"rolling": 0.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US19820",
+"b": "US11460",
+"via": [],
+"km": {
+"flat": 51.0,
+"rolling": 0.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US19820",
+"b": "CA_London",
+"via": [
+[
+42.8689,
+-82.2867
+]
+],
+"km": {
+"flat": 165.6,
+"rolling": 4.7,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US19820",
+"b": "CA_Windsor",
+"via": [],
+"km": {
+"flat": 24.9,
+"rolling": 0.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "MX_Guadalajara",
+"b": "MX_Leon",
+"via": [],
+"km": {
+"flat": 9.9,
+"rolling": 118.3,
+"mountain": 49.3,
+"water": 0.0
+}
+},
+{
+"a": "MX_Guadalajara",
+"b": "MX_Aguascalientes",
+"via": [],
+"km": {
+"flat": 9.8,
+"rolling": 142.8,
+"mountain": 19.7,
+"water": 0.0
+}
+},
+{
+"a": "MX_Guadalajara",
+"b": "MX_Morelia",
+"via": [],
+"km": {
+"flat": 34.5,
+"rolling": 103.6,
+"mountain": 108.6,
+"water": 0.0
+}
+},
+{
+"a": "MX_Guadalajara",
+"b": "MX_Durango",
+"via": [],
+"km": {
+"flat": 10.0,
+"rolling": 44.8,
+"mountain": 343.3,
+"water": 0.0
+}
+},
+{
+"a": "MX_Guadalajara",
+"b": "MX_Irapuato",
+"via": [],
+"km": {
+"flat": 19.5,
+"rolling": 127.1,
+"mountain": 44.0,
+"water": 0.0
+}
+},
+{
+"a": "MX_Guadalajara",
+"b": "MX_Tepic",
+"via": [],
+"km": {
+"flat": 0.0,
+"rolling": 34.2,
+"mountain": 151.3,
+"water": 0.0
+}
+},
+{
+"a": "MX_Guadalajara",
+"b": "MX_Uruapan",
+"via": [
+[
+20.2945,
+-102.42
+]
+],
+"km": {
+"flat": 39.6,
+"rolling": 69.2,
+"mountain": 98.9,
+"water": 0.0
+}
+},
+{
+"a": "US42660",
+"b": "US44060",
+"via": [],
+"km": {
+"flat": 40.0,
+"rolling": 174.9,
+"mountain": 150.0,
+"water": 0.0
+}
+},
+{
+"a": "US42660",
+"b": "US36500",
+"via": [
+[
+47.1933,
+-122.3898
+]
+],
+"km": {
+"flat": 26.7,
+"rolling": 53.4,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US42660",
+"b": "US14740",
+"via": [
+[
+47.6469,
+-122.4189
+]
+],
+"km": {
+"flat": 4.1,
+"rolling": 28.9,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US42660",
+"b": "US49420",
+"via": [],
+"km": {
+"flat": 0.0,
+"rolling": 63.3,
+"mountain": 116.8,
+"water": 0.0
+}
+},
+{
+"a": "US42660",
+"b": "US13380",
+"via": [
+[
+47.9352,
+-122.2221
+]
+],
+"km": {
+"flat": 19.2,
+"rolling": 106.0,
+"mountain": 19.2,
+"water": 0.0
+}
+},
+{
+"a": "MX_Monterrey",
+"b": "MX_Saltillo",
+"via": [],
+"km": {
+"flat": 0.0,
+"rolling": 19.5,
+"mountain": 53.7,
+"water": 0.0
+}
+},
+{
+"a": "MX_Monterrey",
+"b": "MX_Reynosa",
+"via": [],
+"km": {
+"flat": 178.5,
+"rolling": 19.8,
+"mountain": 9.9,
+"water": 0.0
+}
+},
+{
+"a": "MX_Monterrey",
+"b": "US18580",
+"via": [],
+"km": {
+"flat": 303.7,
+"rolling": 49.8,
+"mountain": 19.9,
+"water": 0.0
+}
+},
+{
+"a": "MX_Monterrey",
+"b": "MX_Ciudad_Victoria",
+"via": [],
+"km": {
+"flat": 34.8,
+"rolling": 49.7,
+"mountain": 164.1,
+"water": 0.0
+}
+},
+{
+"a": "US33460",
+"b": "US36540",
+"via": [],
+"km": {
+"flat": 369.3,
+"rolling": 104.8,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US33460",
+"b": "US19780",
+"via": [],
+"km": {
+"flat": 358.2,
+"rolling": 19.9,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US33460",
+"b": "CA_Winnipeg",
+"via": [],
+"km": {
+"flat": 592.6,
+"rolling": 24.9,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US33460",
+"b": "US20260",
+"via": [],
+"km": {
+"flat": 214.8,
+"rolling": 20.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US33460",
+"b": "US43620",
+"via": [],
+"km": {
+"flat": 297.5,
+"rolling": 24.8,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US33460",
+"b": "US40340",
+"via": [],
+"km": {
+"flat": 88.0,
+"rolling": 44.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US33460",
+"b": "US22020",
+"via": [],
+"km": {
+"flat": 323.6,
+"rolling": 19.9,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US33460",
+"b": "US11540",
+"via": [],
+"km": {
+"flat": 291.8,
+"rolling": 103.8,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "CA_Montreal",
+"b": "CA_Ottawa",
+"via": [],
+"km": {
+"flat": 131.3,
+"rolling": 34.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "CA_Montreal",
+"b": "CA_Quebec_City",
+"via": [
+[
+46.3879,
+-71.8935
+]
+],
+"km": {
+"flat": 201.1,
+"rolling": 33.2,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "CA_Montreal",
+"b": "US46540",
+"via": [],
+"km": {
+"flat": 59.2,
+"rolling": 222.1,
+"mountain": 14.8,
+"water": 0.0
+}
+},
+{
+"a": "CA_Montreal",
+"b": "US15540",
+"via": [
+[
+45.1101,
+-73.0506
+]
+],
+"km": {
+"flat": 65.0,
+"rolling": 51.1,
+"mountain": 4.6,
+"water": 0.0
+}
+},
+{
+"a": "US41740",
+"b": "MX_Tijuana",
+"via": [],
+"km": {
+"flat": 9.5,
+"rolling": 33.1,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US41740",
+"b": "MX_Mexicali",
+"via": [],
+"km": {
+"flat": 29.9,
+"rolling": 49.9,
+"mountain": 74.8,
+"water": 0.0
+}
+},
+{
+"a": "US41740",
+"b": "US29420",
+"via": [],
+"km": {
+"flat": 9.9,
+"rolling": 133.2,
+"mountain": 212.2,
+"water": 0.0
+}
+},
+{
+"a": "US45300",
+"b": "US36740",
+"via": [],
+"km": {
+"flat": 121.7,
+"rolling": 0.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US45300",
+"b": "US35840",
+"via": [
+[
+27.8319,
+-82.3541
+]
+],
+"km": {
+"flat": 84.2,
+"rolling": 0.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US45300",
+"b": "US29460",
+"via": [],
+"km": {
+"flat": 72.3,
+"rolling": 0.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US45300",
+"b": "US45220",
+"via": [
+[
+29.0492,
+-82.5248
+]
+],
+"km": {
+"flat": 345.0,
+"rolling": 0.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US45300",
+"b": "US36100",
+"via": [],
+"km": {
+"flat": 128.8,
+"rolling": 0.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US19740",
+"b": "US17820",
+"via": [],
+"km": {
+"flat": 0.0,
+"rolling": 88.3,
+"mountain": 4.9,
+"water": 0.0
+}
+},
+{
+"a": "US19740",
+"b": "US14500",
+"via": [],
+"km": {
+"flat": 4.9,
+"rolling": 39.4,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US19740",
+"b": "US24540",
+"via": [],
+"km": {
+"flat": 49.8,
+"rolling": 19.9,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US12580",
+"b": "US29540",
+"via": [],
+"km": {
+"flat": 19.2,
+"rolling": 72.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US12580",
+"b": "US49620",
+"via": [],
+"km": {
+"flat": 4.8,
+"rolling": 67.9,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US12580",
+"b": "US25180",
+"via": [],
+"km": {
+"flat": 28.7,
+"rolling": 71.8,
+"mountain": 9.6,
+"water": 0.0
+}
+},
+{
+"a": "US12580",
+"b": "US12100",
+"via": [
+[
+39.6973,
+-76.0557
+]
+],
+"km": {
+"flat": 129.1,
+"rolling": 66.8,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US41180",
+"b": "US28140",
+"via": [],
+"km": {
+"flat": 208.3,
+"rolling": 158.7,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US41180",
+"b": "US26900",
+"via": [],
+"km": {
+"flat": 386.8,
+"rolling": 0.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US41180",
+"b": "US32820",
+"via": [],
+"km": {
+"flat": 233.6,
+"rolling": 164.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US41180",
+"b": "US36540",
+"via": [],
+"km": {
+"flat": 507.9,
+"rolling": 54.8,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US41180",
+"b": "US30780",
+"via": [],
+"km": {
+"flat": 74.6,
+"rolling": 383.1,
+"mountain": 5.0,
+"water": 0.0
+}
+},
+{
+"a": "US41180",
+"b": "US19780",
+"via": [],
+"km": {
+"flat": 338.9,
+"rolling": 94.7,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US41180",
+"b": "US44180",
+"via": [],
+"km": {
+"flat": 88.8,
+"rolling": 212.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US41180",
+"b": "US21780",
+"via": [],
+"km": {
+"flat": 258.2,
+"rolling": 0.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US41180",
+"b": "US17300",
+"via": [],
+"km": {
+"flat": 269.7,
+"rolling": 74.9,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US41180",
+"b": "US44100",
+"via": [],
+"km": {
+"flat": 134.5,
+"rolling": 5.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "MX_Puebla",
+"b": "MX_Cuernavaca",
+"via": [],
+"km": {
+"flat": 14.4,
+"rolling": 23.9,
+"mountain": 71.8,
+"water": 0.0
+}
+},
+{
+"a": "MX_Puebla",
+"b": "MX_Acapulco",
+"via": [],
+"km": {
+"flat": 5.0,
+"rolling": 64.9,
+"mountain": 234.7,
+"water": 0.0
+}
+},
+{
+"a": "MX_Puebla",
+"b": "MX_Oaxaca",
+"via": [],
+"km": {
+"flat": 0.0,
+"rolling": 39.6,
+"mountain": 232.7,
+"water": 0.0
+}
+},
+{
+"a": "MX_Puebla",
+"b": "MX_Xalapa",
+"via": [],
+"km": {
+"flat": 24.9,
+"rolling": 49.9,
+"mountain": 69.8,
+"water": 0.0
+}
+},
+{
+"a": "MX_Puebla",
+"b": "MX_Orizaba",
+"via": [],
+"km": {
+"flat": 0.0,
+"rolling": 65.0,
+"mountain": 50.0,
+"water": 0.0
+}
+},
+{
+"a": "MX_Puebla",
+"b": "MX_Pachuca",
+"via": [],
+"km": {
+"flat": 14.6,
+"rolling": 72.9,
+"mountain": 48.6,
+"water": 0.0
+}
+},
+{
+"a": "MX_Puebla",
+"b": "MX_Poza_Rica_de_Hidalgo",
+"via": [],
+"km": {
+"flat": 0.0,
+"rolling": 69.4,
+"mountain": 114.0,
+"water": 0.0
+}
+},
+{
+"a": "MX_Puebla",
+"b": "MX_Zumpango",
+"via": [],
+"km": {
+"flat": 24.5,
+"rolling": 68.5,
+"mountain": 34.2,
+"water": 0.0
+}
+},
+{
+"a": "US16740",
+"b": "US17900",
+"via": [],
+"km": {
+"flat": 104.3,
+"rolling": 29.8,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US16740",
+"b": "US24660",
+"via": [],
+"km": {
+"flat": 104.2,
+"rolling": 24.8,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US16740",
+"b": "US49180",
+"via": [],
+"km": {
+"flat": 89.2,
+"rolling": 14.9,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US16740",
+"b": "US34820",
+"via": [],
+"km": {
+"flat": 247.9,
+"rolling": 0.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US16740",
+"b": "US11700",
+"via": [],
+"km": {
+"flat": 58.3,
+"rolling": 77.7,
+"mountain": 24.3,
+"water": 0.0
+}
+},
+{
+"a": "US16740",
+"b": "US22180",
+"via": [],
+"km": {
+"flat": 118.6,
+"rolling": 54.4,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US16740",
+"b": "US25860",
+"via": [],
+"km": {
+"flat": 52.1,
+"rolling": 23.7,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US16740",
+"b": "US43900",
+"via": [],
+"km": {
+"flat": 73.1,
+"rolling": 34.1,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US36740",
+"b": "US29460",
+"via": [],
+"km": {
+"flat": 66.2,
+"rolling": 0.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US36740",
+"b": "US19660",
+"via": [],
+"km": {
+"flat": 72.6,
+"rolling": 0.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US36740",
+"b": "US37340",
+"via": [],
+"km": {
+"flat": 80.4,
+"rolling": 0.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US36740",
+"b": "US36100",
+"via": [],
+"km": {
+"flat": 94.5,
+"rolling": 0.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US41700",
+"b": "US12420",
+"via": [],
+"km": {
+"flat": 19.6,
+"rolling": 97.8,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US41700",
+"b": "US32580",
+"via": [],
+"km": {
+"flat": 359.4,
+"rolling": 5.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US41700",
+"b": "US18580",
+"via": [],
+"km": {
+"flat": 219.2,
+"rolling": 0.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US41700",
+"b": "US31180",
+"via": [],
+"km": {
+"flat": 338.7,
+"rolling": 214.2,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US38900",
+"b": "US14260",
+"via": [],
+"km": {
+"flat": 44.9,
+"rolling": 169.6,
+"mountain": 324.3,
+"water": 0.0
+}
+},
+{
+"a": "US38900",
+"b": "US41420",
+"via": [],
+"km": {
+"flat": 33.8,
+"rolling": 29.0,
+"mountain": 4.8,
+"water": 0.0
+}
+},
+{
+"a": "US38900",
+"b": "US36500",
+"via": [],
+"km": {
+"flat": 4.9,
+"rolling": 121.9,
+"mountain": 39.0,
+"water": 0.0
+}
+},
+{
+"a": "US38900",
+"b": "US49420",
+"via": [],
+"km": {
+"flat": 19.7,
+"rolling": 44.3,
+"mountain": 142.9,
+"water": 0.0
+}
+},
+{
+"a": "US38300",
+"b": "US18140",
+"via": [],
+"km": {
+"flat": 24.8,
+"rolling": 233.1,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US38300",
+"b": "US15380",
+"via": [],
+"km": {
+"flat": 44.6,
+"rolling": 247.5,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US38300",
+"b": "US40380",
+"via": [],
+"km": {
+"flat": 20.0,
+"rolling": 334.9,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US38300",
+"b": "US25420",
+"via": [],
+"km": {
+"flat": 5.0,
+"rolling": 119.6,
+"mountain": 129.5,
+"water": 0.0
+}
+},
+{
+"a": "US38300",
+"b": "US42540",
+"via": [],
+"km": {
+"flat": 5.0,
+"rolling": 294.7,
+"mountain": 59.9,
+"water": 0.0
+}
+},
+{
+"a": "US38300",
+"b": "US49660",
+"via": [],
+"km": {
+"flat": 0.0,
+"rolling": 99.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US38300",
+"b": "US15940",
+"via": [],
+"km": {
+"flat": 34.3,
+"rolling": 93.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US38300",
+"b": "US26580",
+"via": [],
+"km": {
+"flat": 0.0,
+"rolling": 308.3,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US38300",
+"b": "US40220",
+"via": [],
+"km": {
+"flat": 9.9,
+"rolling": 187.6,
+"mountain": 158.0,
+"water": 0.0
+}
+},
+{
+"a": "US38300",
+"b": "US25180",
+"via": [],
+"km": {
+"flat": 14.9,
+"rolling": 129.1,
+"mountain": 59.6,
+"water": 0.0
+}
+},
+{
+"a": "US38300",
+"b": "US21500",
+"via": [],
+"km": {
+"flat": 9.7,
+"rolling": 170.5,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US38300",
+"b": "US31340",
+"via": [],
+"km": {
+"flat": 5.0,
+"rolling": 139.8,
+"mountain": 204.6,
+"water": 0.0
+}
+},
+{
+"a": "US38300",
+"b": "US13780",
+"via": [],
+"km": {
+"flat": 0.0,
+"rolling": 298.2,
+"mountain": 79.5,
+"water": 0.0
+}
+},
+{
+"a": "US38300",
+"b": "US16820",
+"via": [],
+"km": {
+"flat": 10.0,
+"rolling": 169.8,
+"mountain": 119.9,
+"water": 0.0
+}
+},
+{
+"a": "US38300",
+"b": "US16620",
+"via": [],
+"km": {
+"flat": 9.9,
+"rolling": 267.1,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US40900",
+"b": "US44700",
+"via": [],
+"km": {
+"flat": 78.6,
+"rolling": 0.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US40900",
+"b": "US39900",
+"via": [],
+"km": {
+"flat": 14.7,
+"rolling": 39.2,
+"mountain": 112.6,
+"water": 0.0
+}
+},
+{
+"a": "US40900",
+"b": "US42220",
+"via": [],
+"km": {
+"flat": 59.2,
+"rolling": 9.9,
+"mountain": 54.2,
+"water": 0.0
+}
+},
+{
+"a": "US40900",
+"b": "US46700",
+"via": [],
+"km": {
+"flat": 68.0,
+"rolling": 9.7,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US40900",
+"b": "US17020",
+"via": [],
+"km": {
+"flat": 114.3,
+"rolling": 5.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "CA_Vancouver",
+"b": "US13380",
+"via": [],
+"km": {
+"flat": 9.8,
+"rolling": 58.6,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US12420",
+"b": "US28660",
+"via": [],
+"km": {
+"flat": 53.1,
+"rolling": 33.8,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US12420",
+"b": "US18580",
+"via": [],
+"km": {
+"flat": 280.9,
+"rolling": 4.9,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US12420",
+"b": "US17780",
+"via": [],
+"km": {
+"flat": 136.3,
+"rolling": 0.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US29820",
+"b": "US12540",
+"via": [],
+"km": {
+"flat": 24.8,
+"rolling": 99.3,
+"mountain": 228.4,
+"water": 0.0
+}
+},
+{
+"a": "US29820",
+"b": "MX_Mexicali",
+"via": [],
+"km": {
+"flat": 74.8,
+"rolling": 164.6,
+"mountain": 149.7,
+"water": 0.0
+}
+},
+{
+"a": "US29820",
+"b": "US39900",
+"via": [],
+"km": {
+"flat": 24.8,
+"rolling": 163.5,
+"mountain": 366.7,
+"water": 0.0
+}
+},
+{
+"a": "US29820",
+"b": "US47300",
+"via": [],
+"km": {
+"flat": 24.8,
+"rolling": 59.4,
+"mountain": 282.3,
+"water": 0.0
+}
+},
+{
+"a": "US29820",
+"b": "US29420",
+"via": [],
+"km": {
+"flat": 0.0,
+"rolling": 53.9,
+"mountain": 93.1,
+"water": 0.0
+}
+},
+{
+"a": "US17140",
+"b": "US18140",
+"via": [],
+"km": {
+"flat": 119.7,
+"rolling": 39.9,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US17140",
+"b": "US26900",
+"via": [],
+"km": {
+"flat": 94.3,
+"rolling": 64.5,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US17140",
+"b": "US31140",
+"via": [],
+"km": {
+"flat": 39.8,
+"rolling": 109.5,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US17140",
+"b": "US19380",
+"via": [],
+"km": {
+"flat": 15.0,
+"rolling": 55.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US17140",
+"b": "US30460",
+"via": [],
+"km": {
+"flat": 74.2,
+"rolling": 54.4,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US17140",
+"b": "US26580",
+"via": [],
+"km": {
+"flat": 49.5,
+"rolling": 148.5,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US28140",
+"b": "US46140",
+"via": [],
+"km": {
+"flat": 335.7,
+"rolling": 9.9,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US28140",
+"b": "US36540",
+"via": [],
+"km": {
+"flat": 123.1,
+"rolling": 152.7,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US28140",
+"b": "US19780",
+"via": [],
+"km": {
+"flat": 261.8,
+"rolling": 34.6,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US28140",
+"b": "US22220",
+"via": [],
+"km": {
+"flat": 242.8,
+"rolling": 69.4,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US28140",
+"b": "US44180",
+"via": [],
+"km": {
+"flat": 158.1,
+"rolling": 74.1,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US28140",
+"b": "US19340",
+"via": [],
+"km": {
+"flat": 352.6,
+"rolling": 89.4,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US28140",
+"b": "US37900",
+"via": [],
+"km": {
+"flat": 427.6,
+"rolling": 39.8,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US28140",
+"b": "US30700",
+"via": [],
+"km": {
+"flat": 173.5,
+"rolling": 94.2,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US28140",
+"b": "US16300",
+"via": [],
+"km": {
+"flat": 399.9,
+"rolling": 15.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US28140",
+"b": "US45820",
+"via": [],
+"km": {
+"flat": 53.4,
+"rolling": 43.7,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US28140",
+"b": "US44100",
+"via": [],
+"km": {
+"flat": 370.9,
+"rolling": 59.3,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US18140",
+"b": "US17460",
+"via": [],
+"km": {
+"flat": 83.0,
+"rolling": 107.4,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US18140",
+"b": "US19380",
+"via": [],
+"km": {
+"flat": 103.8,
+"rolling": 4.9,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US18140",
+"b": "US10420",
+"via": [],
+"km": {
+"flat": 97.9,
+"rolling": 78.3,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US18140",
+"b": "US45780",
+"via": [],
+"km": {
+"flat": 187.7,
+"rolling": 0.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US18140",
+"b": "US30460",
+"via": [],
+"km": {
+"flat": 198.0,
+"rolling": 59.4,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US18140",
+"b": "US23060",
+"via": [],
+"km": {
+"flat": 198.5,
+"rolling": 24.8,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US18140",
+"b": "US15940",
+"via": [],
+"km": {
+"flat": 90.0,
+"rolling": 70.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US18140",
+"b": "US26580",
+"via": [],
+"km": {
+"flat": 78.5,
+"rolling": 103.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US18140",
+"b": "US16820",
+"via": [],
+"km": {
+"flat": 79.6,
+"rolling": 263.7,
+"mountain": 99.5,
+"water": 0.0
+}
+},
+{
+"a": "US18140",
+"b": "US16620",
+"via": [],
+"km": {
+"flat": 39.3,
+"rolling": 176.7,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US26900",
+"b": "US31140",
+"via": [],
+"km": {
+"flat": 173.6,
+"rolling": 5.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US26900",
+"b": "US19380",
+"via": [],
+"km": {
+"flat": 157.9,
+"rolling": 9.9,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US26900",
+"b": "US30460",
+"via": [],
+"km": {
+"flat": 173.5,
+"rolling": 69.4,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US26900",
+"b": "US23060",
+"via": [],
+"km": {
+"flat": 163.8,
+"rolling": 0.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US26900",
+"b": "US21780",
+"via": [],
+"km": {
+"flat": 168.3,
+"rolling": 69.3,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US26900",
+"b": "US16580",
+"via": [],
+"km": {
+"flat": 183.1,
+"rolling": 0.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US26900",
+"b": "US29200",
+"via": [],
+"km": {
+"flat": 94.5,
+"rolling": 0.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US26900",
+"b": "US21140",
+"via": [],
+"km": {
+"flat": 203.9,
+"rolling": 0.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US17460",
+"b": "US10420",
+"via": [],
+"km": {
+"flat": 10.0,
+"rolling": 29.9,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US17460",
+"b": "US45780",
+"via": [
+[
+41.2702,
+-82.3152
+]
+],
+"km": {
+"flat": 172.4,
+"rolling": 0.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US17460",
+"b": "US49660",
+"via": [],
+"km": {
+"flat": 58.7,
+"rolling": 34.2,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US17460",
+"b": "US21500",
+"via": [],
+"km": {
+"flat": 39.1,
+"rolling": 112.5,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US34980",
+"b": "US32820",
+"via": [],
+"km": {
+"flat": 184.4,
+"rolling": 124.6,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US34980",
+"b": "US31140",
+"via": [],
+"km": {
+"flat": 142.6,
+"rolling": 113.1,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US34980",
+"b": "US28940",
+"via": [],
+"km": {
+"flat": 49.3,
+"rolling": 162.8,
+"mountain": 24.7,
+"water": 0.0
+}
+},
+{
+"a": "US34980",
+"b": "US16860",
+"via": [],
+"km": {
+"flat": 69.8,
+"rolling": 69.8,
+"mountain": 34.9,
+"water": 0.0
+}
+},
+{
+"a": "US34980",
+"b": "US30460",
+"via": [],
+"km": {
+"flat": 143.1,
+"rolling": 148.1,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US34980",
+"b": "US26620",
+"via": [],
+"km": {
+"flat": 74.1,
+"rolling": 74.1,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US34980",
+"b": "US17300",
+"via": [],
+"km": {
+"flat": 48.8,
+"rolling": 39.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US41940",
+"b": "US44700",
+"via": [],
+"km": {
+"flat": 38.6,
+"rolling": 0.0,
+"mountain": 48.2,
+"water": 0.0
+}
+},
+{
+"a": "US41940",
+"b": "US33700",
+"via": [],
+"km": {
+"flat": 33.2,
+"rolling": 4.7,
+"mountain": 52.2,
+"water": 0.0
+}
+},
+{
+"a": "US41940",
+"b": "US32900",
+"via": [],
+"km": {
+"flat": 43.8,
+"rolling": 14.6,
+"mountain": 53.6,
+"water": 0.0
+}
+},
+{
+"a": "US41940",
+"b": "US42100",
+"via": [],
+"km": {
+"flat": 4.4,
+"rolling": 8.8,
+"mountain": 22.0,
+"water": 0.0
+}
+},
+{
+"a": "US47260",
+"b": "US39580",
+"via": [],
+"km": {
+"flat": 241.9,
+"rolling": 0.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US47260",
+"b": "US40060",
+"via": [
+[
+36.6399,
+-77.0358
+]
+],
+"km": {
+"flat": 169.9,
+"rolling": 5.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US47260",
+"b": "US27340",
+"via": [
+[
+35.8533,
+-76.9553
+]
+],
+"km": {
+"flat": 261.9,
+"rolling": 0.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US39300",
+"b": "US25540",
+"via": [],
+"km": {
+"flat": 19.3,
+"rolling": 96.4,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US39300",
+"b": "US49340",
+"via": [],
+"km": {
+"flat": 19.1,
+"rolling": 47.6,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US39300",
+"b": "US44140",
+"via": [],
+"km": {
+"flat": 19.8,
+"rolling": 94.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US39300",
+"b": "US35980",
+"via": [],
+"km": {
+"flat": 14.6,
+"rolling": 58.5,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US39300",
+"b": "US12700",
+"via": [],
+"km": {
+"flat": 69.0,
+"rolling": 14.8,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US27260",
+"b": "US19660",
+"via": [],
+"km": {
+"flat": 129.3,
+"rolling": 0.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US27260",
+"b": "US42340",
+"via": [
+[
+31.1684,
+-81.4899
+]
+],
+"km": {
+"flat": 209.2,
+"rolling": 0.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US27260",
+"b": "US45220",
+"via": [],
+"km": {
+"flat": 257.5,
+"rolling": 0.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US27260",
+"b": "US36100",
+"via": [],
+"km": {
+"flat": 131.5,
+"rolling": 0.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US27260",
+"b": "US23540",
+"via": [],
+"km": {
+"flat": 99.1,
+"rolling": 0.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US27260",
+"b": "US47580",
+"via": [],
+"km": {
+"flat": 313.3,
+"rolling": 9.9,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US33340",
+"b": "US31540",
+"via": [],
+"km": {
+"flat": 106.8,
+"rolling": 4.9,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US33340",
+"b": "US40420",
+"via": [],
+"km": {
+"flat": 112.1,
+"rolling": 4.9,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US33340",
+"b": "US11540",
+"via": [
+[
+43.9292,
+-88.1765
+]
+],
+"km": {
+"flat": 108.7,
+"rolling": 28.1,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "MX_Tijuana",
+"b": "MX_Mexicali",
+"via": [],
+"km": {
+"flat": 19.5,
+"rolling": 73.0,
+"mountain": 58.4,
+"water": 0.0
+}
+},
+{
+"a": "MX_Tijuana",
+"b": "MX_Ensenada",
+"via": [],
+"km": {
+"flat": 0.0,
+"rolling": 38.9,
+"mountain": 43.7,
+"water": 0.0
+}
+},
+{
+"a": "MX_Torreon",
+"b": "MX_San_Luis_Potosi",
+"via": [],
+"km": {
+"flat": 173.5,
+"rolling": 228.0,
+"mountain": 49.6,
+"water": 0.0
+}
+},
+{
+"a": "MX_Torreon",
+"b": "MX_Aguascalientes",
+"via": [],
+"km": {
+"flat": 69.4,
+"rolling": 232.9,
+"mountain": 123.9,
+"water": 0.0
+}
+},
+{
+"a": "MX_Torreon",
+"b": "MX_Culiacan",
+"via": [],
+"km": {
+"flat": 14.9,
+"rolling": 109.1,
+"mountain": 282.8,
+"water": 0.0
+}
+},
+{
+"a": "MX_Torreon",
+"b": "MX_Chihuahua",
+"via": [],
+"km": {
+"flat": 203.5,
+"rolling": 203.5,
+"mountain": 24.8,
+"water": 0.0
+}
+},
+{
+"a": "MX_Torreon",
+"b": "MX_Saltillo",
+"via": [],
+"km": {
+"flat": 34.7,
+"rolling": 124.0,
+"mountain": 84.3,
+"water": 0.0
+}
+},
+{
+"a": "MX_Torreon",
+"b": "MX_Durango",
+"via": [],
+"km": {
+"flat": 29.7,
+"rolling": 94.0,
+"mountain": 89.0,
+"water": 0.0
+}
+},
+{
+"a": "MX_Toluca",
+"b": "MX_Queretaro",
+"via": [],
+"km": {
+"flat": 39.4,
+"rolling": 68.9,
+"mountain": 54.2,
+"water": 0.0
+}
+},
+{
+"a": "MX_Toluca",
+"b": "MX_Cuernavaca",
+"via": [],
+"km": {
+"flat": 9.9,
+"rolling": 24.8,
+"mountain": 29.7,
+"water": 0.0
+}
+},
+{
+"a": "MX_Toluca",
+"b": "MX_Acapulco",
+"via": [],
+"km": {
+"flat": 0.0,
+"rolling": 29.7,
+"mountain": 247.5,
+"water": 0.0
+}
+},
+{
+"a": "MX_Toluca",
+"b": "MX_Morelia",
+"via": [],
+"km": {
+"flat": 0.0,
+"rolling": 68.0,
+"mountain": 97.2,
+"water": 0.0
+}
+},
+{
+"a": "MX_Toluca",
+"b": "MX_Celaya",
+"via": [],
+"km": {
+"flat": 14.8,
+"rolling": 64.2,
+"mountain": 98.8,
+"water": 0.0
+}
+},
+{
+"a": "MX_Toluca",
+"b": "MX_Zumpango",
+"via": [],
+"km": {
+"flat": 24.8,
+"rolling": 34.7,
+"mountain": 19.8,
+"water": 0.0
+}
+},
+{
+"a": "MX_Leon",
+"b": "MX_San_Luis_Potosi",
+"via": [],
+"km": {
+"flat": 0.0,
+"rolling": 79.7,
+"mountain": 54.8,
+"water": 0.0
+}
+},
+{
+"a": "MX_Leon",
+"b": "MX_Aguascalientes",
+"via": [],
+"km": {
+"flat": 0.0,
+"rolling": 91.9,
+"mountain": 9.7,
+"water": 0.0
+}
+},
+{
+"a": "MX_Leon",
+"b": "MX_Celaya",
+"via": [],
+"km": {
+"flat": 29.1,
+"rolling": 77.7,
+"mountain": 9.7,
+"water": 0.0
+}
+},
+{
+"a": "MX_Leon",
+"b": "MX_Irapuato",
+"via": [],
+"km": {
+"flat": 19.2,
+"rolling": 28.8,
+"mountain": 9.6,
+"water": 0.0
+}
+},
+{
+"a": "US36420",
+"b": "US46140",
+"via": [],
+"km": {
+"flat": 137.8,
+"rolling": 24.6,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US36420",
+"b": "US48620",
+"via": [],
+"km": {
+"flat": 239.3,
+"rolling": 10.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US36420",
+"b": "US31180",
+"via": [],
+"km": {
+"flat": 347.9,
+"rolling": 104.4,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US36420",
+"b": "US22900",
+"via": [],
+"km": {
+"flat": 209.6,
+"rolling": 69.9,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US36420",
+"b": "US11100",
+"via": [],
+"km": {
+"flat": 309.5,
+"rolling": 84.9,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US36420",
+"b": "US46340",
+"via": [],
+"km": {
+"flat": 383.8,
+"rolling": 19.9,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US39580",
+"b": "US40060",
+"via": [],
+"km": {
+"flat": 212.8,
+"rolling": 4.9,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US39580",
+"b": "US20500",
+"via": [],
+"km": {
+"flat": 35.8,
+"rolling": 4.5,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US39580",
+"b": "US22180",
+"via": [],
+"km": {
+"flat": 86.6,
+"rolling": 0.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US39580",
+"b": "US48900",
+"via": [],
+"km": {
+"flat": 176.9,
+"rolling": 4.9,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US39580",
+"b": "US27340",
+"via": [],
+"km": {
+"flat": 155.0,
+"rolling": 5.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US25540",
+"b": "US49340",
+"via": [],
+"km": {
+"flat": 24.7,
+"rolling": 69.1,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US25540",
+"b": "US10580",
+"via": [],
+"km": {
+"flat": 0.0,
+"rolling": 118.4,
+"mountain": 29.6,
+"water": 0.0
+}
+},
+{
+"a": "US25540",
+"b": "US35300",
+"via": [],
+"km": {
+"flat": 4.6,
+"rolling": 36.8,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US25540",
+"b": "US44140",
+"via": [],
+"km": {
+"flat": 55.2,
+"rolling": 0.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US25540",
+"b": "US35980",
+"via": [],
+"km": {
+"flat": 4.7,
+"rolling": 56.7,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US25540",
+"b": "US13780",
+"via": [],
+"km": {
+"flat": 0.0,
+"rolling": 159.9,
+"mountain": 114.9,
+"water": 0.0
+}
+},
+{
+"a": "US32820",
+"b": "US13820",
+"via": [],
+"km": {
+"flat": 192.9,
+"rolling": 143.4,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US32820",
+"b": "US30780",
+"via": [],
+"km": {
+"flat": 207.1,
+"rolling": 19.7,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US32820",
+"b": "US27140",
+"via": [],
+"km": {
+"flat": 284.8,
+"rolling": 25.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US32820",
+"b": "US22220",
+"via": [],
+"km": {
+"flat": 143.3,
+"rolling": 207.5,
+"mountain": 59.3,
+"water": 0.0
+}
+},
+{
+"a": "US32820",
+"b": "US26620",
+"via": [],
+"km": {
+"flat": 224.4,
+"rolling": 64.8,
+"mountain": 5.0,
+"water": 0.0
+}
+},
+{
+"a": "US32820",
+"b": "US44180",
+"via": [],
+"km": {
+"flat": 219.4,
+"rolling": 164.6,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US32820",
+"b": "US43340",
+"via": [],
+"km": {
+"flat": 447.8,
+"rolling": 10.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US32820",
+"b": "US33660",
+"via": [],
+"km": {
+"flat": 451.6,
+"rolling": 64.5,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US32820",
+"b": "US21780",
+"via": [],
+"km": {
+"flat": 362.5,
+"rolling": 19.9,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US32820",
+"b": "US17300",
+"via": [],
+"km": {
+"flat": 236.6,
+"rolling": 44.4,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US32820",
+"b": "US46220",
+"via": [],
+"km": {
+"flat": 265.9,
+"rolling": 34.5,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "MX_Ciudad_Juarez",
+"b": "US21340",
+"via": [],
+"km": {
+"flat": 7.9,
+"rolling": 7.9,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "MX_Ciudad_Juarez",
+"b": "US29740",
+"via": [],
+"km": {
+"flat": 23.5,
+"rolling": 37.6,
+"mountain": 4.7,
+"water": 0.0
+}
+},
+{
+"a": "US40060",
+"b": "US24660",
+"via": [],
+"km": {
+"flat": 244.4,
+"rolling": 19.9,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US40060",
+"b": "US20500",
+"via": [],
+"km": {
+"flat": 186.7,
+"rolling": 29.5,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US40060",
+"b": "US31340",
+"via": [],
+"km": {
+"flat": 102.2,
+"rolling": 53.5,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US40060",
+"b": "US16820",
+"via": [],
+"km": {
+"flat": 49.6,
+"rolling": 49.6,
+"mountain": 5.0,
+"water": 0.0
+}
+},
+{
+"a": "US40060",
+"b": "US27340",
+"via": [],
+"km": {
+"flat": 308.4,
+"rolling": 0.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US31140",
+"b": "US28940",
+"via": [],
+"km": {
+"flat": 64.2,
+"rolling": 182.8,
+"mountain": 44.5,
+"water": 0.0
+}
+},
+{
+"a": "US31140",
+"b": "US16860",
+"via": [],
+"km": {
+"flat": 54.7,
+"rolling": 248.5,
+"mountain": 54.7,
+"water": 0.0
+}
+},
+{
+"a": "US31140",
+"b": "US30460",
+"via": [],
+"km": {
+"flat": 87.1,
+"rolling": 19.3,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US31140",
+"b": "US21780",
+"via": [],
+"km": {
+"flat": 95.0,
+"rolling": 70.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US31140",
+"b": "US17300",
+"via": [],
+"km": {
+"flat": 102.9,
+"rolling": 132.2,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US31140",
+"b": "US16580",
+"via": [],
+"km": {
+"flat": 209.1,
+"rolling": 99.6,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US31140",
+"b": "US44100",
+"via": [],
+"km": {
+"flat": 309.5,
+"rolling": 74.9,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US35380",
+"b": "US12940",
+"via": [
+[
+29.8463,
+-90.5694
+]
+],
+"km": {
+"flat": 132.1,
+"rolling": 0.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US35380",
+"b": "US26380",
+"via": [],
+"km": {
+"flat": 76.4,
+"rolling": 4.8,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US41620",
+"b": "US36260",
+"via": [
+[
+40.7911,
+-111.866
+]
+],
+"km": {
+"flat": 18.5,
+"rolling": 27.3,
+"mountain": 13.8,
+"water": 0.0
+}
+},
+{
+"a": "US41620",
+"b": "US39340",
+"via": [
+[
+40.4063,
+-111.7249
+]
+],
+"km": {
+"flat": 0.0,
+"rolling": 21.4,
+"mountain": 25.9,
+"water": 0.0
+}
+},
+{
+"a": "US24340",
+"b": "US29620",
+"via": [],
+"km": {
+"flat": 96.5,
+"rolling": 0.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US24340",
+"b": "US28020",
+"via": [],
+"km": {
+"flat": 72.5,
+"rolling": 0.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US13820",
+"b": "US16860",
+"via": [],
+"km": {
+"flat": 64.4,
+"rolling": 128.9,
+"mountain": 29.7,
+"water": 0.0
+}
+},
+{
+"a": "US13820",
+"b": "US26620",
+"via": [],
+"km": {
+"flat": 58.3,
+"rolling": 82.6,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US13820",
+"b": "US33860",
+"via": [],
+"km": {
+"flat": 64.3,
+"rolling": 64.3,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US13820",
+"b": "US17980",
+"via": [],
+"km": {
+"flat": 99.7,
+"rolling": 104.6,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US13820",
+"b": "US46220",
+"via": [],
+"km": {
+"flat": 14.1,
+"rolling": 66.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US13820",
+"b": "US31420",
+"via": [],
+"km": {
+"flat": 164.8,
+"rolling": 124.9,
+"mountain": 5.0,
+"water": 0.0
+}
+},
+{
+"a": "US13820",
+"b": "US19300",
+"via": [],
+"km": {
+"flat": 207.7,
+"rolling": 133.5,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US15380",
+"b": "US40380",
+"via": [],
+"km": {
+"flat": 97.9,
+"rolling": 4.9,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US15380",
+"b": "CA_Hamilton",
+"via": [],
+"km": {
+"flat": 38.1,
+"rolling": 52.3,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US15380",
+"b": "US25420",
+"via": [],
+"km": {
+"flat": 15.0,
+"rolling": 189.4,
+"mountain": 129.6,
+"water": 0.0
+}
+},
+{
+"a": "US15380",
+"b": "US42540",
+"via": [],
+"km": {
+"flat": 24.7,
+"rolling": 197.3,
+"mountain": 83.8,
+"water": 0.0
+}
+},
+{
+"a": "US15380",
+"b": "US25180",
+"via": [],
+"km": {
+"flat": 30.0,
+"rolling": 259.7,
+"mountain": 94.9,
+"water": 0.0
+}
+},
+{
+"a": "US15380",
+"b": "US21500",
+"via": [
+[
+42.5113,
+-78.9813
+]
+],
+"km": {
+"flat": 24.7,
+"rolling": 122.2,
+"mountain": 4.9,
+"water": 0.0
+}
+},
+{
+"a": "CA_Ottawa",
+"b": "US10580",
+"via": [],
+"km": {
+"flat": 119.5,
+"rolling": 164.3,
+"mountain": 44.8,
+"water": 0.0
+}
+},
+{
+"a": "CA_Ottawa",
+"b": "US45060",
+"via": [
+[
+43.8175,
+-76.1159
+]
+],
+"km": {
+"flat": 219.9,
+"rolling": 39.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "CA_Ottawa",
+"b": "CA_Oshawa",
+"via": [],
+"km": {
+"flat": 217.9,
+"rolling": 84.2,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "CA_Ottawa",
+"b": "US46540",
+"via": [],
+"km": {
+"flat": 167.8,
+"rolling": 83.9,
+"mountain": 4.9,
+"water": 0.0
+}
+},
+{
+"a": "CA_Calgary",
+"b": "CA_Edmonton",
+"via": [],
+"km": {
+"flat": 217.8,
+"rolling": 59.4,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "CA_Calgary",
+"b": "US44060",
+"via": [],
+"km": {
+"flat": 0.0,
+"rolling": 89.5,
+"mountain": 353.1,
+"water": 0.0
+}
+},
+{
+"a": "US40380",
+"b": "US45060",
+"via": [],
+"km": {
+"flat": 89.8,
+"rolling": 24.9,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US40380",
+"b": "US25420",
+"via": [],
+"km": {
+"flat": 10.0,
+"rolling": 219.2,
+"mountain": 89.7,
+"water": 0.0
+}
+},
+{
+"a": "US40380",
+"b": "US13780",
+"via": [
+[
+42.9806,
+-76.8897
+]
+],
+"km": {
+"flat": 57.1,
+"rolling": 118.9,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US46060",
+"b": "US10740",
+"via": [],
+"km": {
+"flat": 14.9,
+"rolling": 218.2,
+"mountain": 282.7,
+"water": 0.0
+}
+},
+{
+"a": "US46060",
+"b": "MX_Chihuahua",
+"via": [],
+"km": {
+"flat": 44.8,
+"rolling": 229.2,
+"mountain": 338.8,
+"water": 0.0
+}
+},
+{
+"a": "US46060",
+"b": "MX_Hermosillo",
+"via": [],
+"km": {
+"flat": 89.1,
+"rolling": 153.5,
+"mountain": 104.0,
+"water": 0.0
+}
+},
+{
+"a": "US46060",
+"b": "MX_Mazatlan",
+"via": [],
+"km": {
+"flat": 20.0,
+"rolling": 99.8,
+"mountain": 244.6,
+"water": 0.0
+}
+},
+{
+"a": "US46060",
+"b": "US49740",
+"via": [],
+"km": {
+"flat": 139.6,
+"rolling": 119.7,
+"mountain": 84.8,
+"water": 0.0
+}
+},
+{
+"a": "US46060",
+"b": "US29740",
+"via": [],
+"km": {
+"flat": 179.0,
+"rolling": 139.2,
+"mountain": 79.6,
+"water": 0.0
+}
+},
+{
+"a": "US46140",
+"b": "US48620",
+"via": [],
+"km": {
+"flat": 172.0,
+"rolling": 44.2,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US46140",
+"b": "US22220",
+"via": [],
+"km": {
+"flat": 99.7,
+"rolling": 54.8,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US46140",
+"b": "US22900",
+"via": [],
+"km": {
+"flat": 84.0,
+"rolling": 74.1,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US46140",
+"b": "US45820",
+"via": [],
+"km": {
+"flat": 322.4,
+"rolling": 5.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US46140",
+"b": "US30980",
+"via": [],
+"km": {
+"flat": 253.4,
+"rolling": 149.0,
+"mountain": 14.9,
+"water": 0.0
+}
+},
+{
+"a": "US23420",
+"b": "US39900",
+"via": [],
+"km": {
+"flat": 44.3,
+"rolling": 54.2,
+"mountain": 211.7,
+"water": 0.0
+}
+},
+{
+"a": "US23420",
+"b": "US47300",
+"via": [],
+"km": {
+"flat": 72.2,
+"rolling": 0.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US23420",
+"b": "US42200",
+"via": [],
+"km": {
+"flat": 107.9,
+"rolling": 63.7,
+"mountain": 63.7,
+"water": 0.0
+}
+},
+{
+"a": "US23420",
+"b": "US41500",
+"via": [],
+"km": {
+"flat": 84.2,
+"rolling": 19.8,
+"mountain": 64.4,
+"water": 0.0
+}
+},
+{
+"a": "US23420",
+"b": "US42020",
+"via": [],
+"km": {
+"flat": 78.1,
+"rolling": 63.4,
+"mountain": 34.2,
+"water": 0.0
+}
+},
+{
+"a": "US23420",
+"b": "US32900",
+"via": [],
+"km": {
+"flat": 96.8,
+"rolling": 0.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US23420",
+"b": "US42100",
+"via": [],
+"km": {
+"flat": 97.6,
+"rolling": 39.0,
+"mountain": 58.6,
+"water": 0.0
+}
+},
+{
+"a": "US24860",
+"b": "US28940",
+"via": [],
+"km": {
+"flat": 24.7,
+"rolling": 59.3,
+"mountain": 113.6,
+"water": 0.0
+}
+},
+{
+"a": "US24860",
+"b": "US17900",
+"via": [],
+"km": {
+"flat": 126.8,
+"rolling": 24.4,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US24860",
+"b": "US12260",
+"via": [],
+"km": {
+"flat": 122.2,
+"rolling": 24.4,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US24860",
+"b": "US16860",
+"via": [],
+"km": {
+"flat": 58.9,
+"rolling": 132.5,
+"mountain": 63.8,
+"water": 0.0
+}
+},
+{
+"a": "US24860",
+"b": "US11700",
+"via": [],
+"km": {
+"flat": 19.4,
+"rolling": 48.4,
+"mountain": 19.4,
+"water": 0.0
+}
+},
+{
+"a": "US24860",
+"b": "US43900",
+"via": [],
+"km": {
+"flat": 39.8,
+"rolling": 9.9,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US24860",
+"b": "US12020",
+"via": [],
+"km": {
+"flat": 106.1,
+"rolling": 14.5,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US24860",
+"b": "US23580",
+"via": [],
+"km": {
+"flat": 53.9,
+"rolling": 83.3,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "MX_San_Luis_Potosi",
+"b": "MX_Queretaro",
+"via": [],
+"km": {
+"flat": 34.6,
+"rolling": 59.3,
+"mountain": 89.0,
+"water": 0.0
+}
+},
+{
+"a": "MX_San_Luis_Potosi",
+"b": "MX_Aguascalientes",
+"via": [],
+"km": {
+"flat": 39.1,
+"rolling": 73.3,
+"mountain": 24.4,
+"water": 0.0
+}
+},
+{
+"a": "MX_San_Luis_Potosi",
+"b": "MX_Tampico",
+"via": [],
+"km": {
+"flat": 139.0,
+"rolling": 74.5,
+"mountain": 109.2,
+"water": 0.0
+}
+},
+{
+"a": "MX_San_Luis_Potosi",
+"b": "MX_Saltillo",
+"via": [],
+"km": {
+"flat": 69.3,
+"rolling": 203.0,
+"mountain": 89.1,
+"water": 0.0
+}
+},
+{
+"a": "MX_San_Luis_Potosi",
+"b": "MX_Durango",
+"via": [],
+"km": {
+"flat": 74.7,
+"rolling": 239.1,
+"mountain": 114.6,
+"water": 0.0
+}
+},
+{
+"a": "MX_San_Luis_Potosi",
+"b": "MX_Celaya",
+"via": [],
+"km": {
+"flat": 24.8,
+"rolling": 109.3,
+"mountain": 49.7,
+"water": 0.0
+}
+},
+{
+"a": "MX_San_Luis_Potosi",
+"b": "MX_Pachuca",
+"via": [],
+"km": {
+"flat": 15.0,
+"rolling": 39.9,
+"mountain": 269.2,
+"water": 0.0
+}
+},
+{
+"a": "MX_San_Luis_Potosi",
+"b": "MX_Ciudad_Victoria",
+"via": [],
+"km": {
+"flat": 29.7,
+"rolling": 69.4,
+"mountain": 158.5,
+"water": 0.0
+}
+},
+{
+"a": "MX_San_Luis_Potosi",
+"b": "MX_Poza_Rica_de_Hidalgo",
+"via": [],
+"km": {
+"flat": 24.9,
+"rolling": 99.5,
+"mountain": 283.4,
+"water": 0.0
+}
+},
+{
+"a": "US49340",
+"b": "US44140",
+"via": [],
+"km": {
+"flat": 4.7,
+"rolling": 56.8,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US49340",
+"b": "US31700",
+"via": [],
+"km": {
+"flat": 24.9,
+"rolling": 49.8,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US49340",
+"b": "US35980",
+"via": [],
+"km": {
+"flat": 4.8,
+"rolling": 87.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US36540",
+"b": "US19780",
+"via": [],
+"km": {
+"flat": 174.8,
+"rolling": 25.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US36540",
+"b": "US30700",
+"via": [],
+"km": {
+"flat": 68.3,
+"rolling": 4.9,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US36540",
+"b": "US43620",
+"via": [],
+"km": {
+"flat": 147.6,
+"rolling": 113.2,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US36540",
+"b": "US40340",
+"via": [],
+"km": {
+"flat": 389.2,
+"rolling": 44.9,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US36540",
+"b": "US45820",
+"via": [],
+"km": {
+"flat": 221.2,
+"rolling": 24.6,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "MX_Merida",
+"b": "MX_Cancun",
+"via": [],
+"km": {
+"flat": 290.2,
+"rolling": 0.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "MX_Merida",
+"b": "MX_Villahermosa",
+"via": [
+[
+18.314,
+-91.3353
+]
+],
+"km": {
+"flat": 450.4,
+"rolling": 64.2,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "MX_Queretaro",
+"b": "MX_Tampico",
+"via": [],
+"km": {
+"flat": 104.8,
+"rolling": 59.9,
+"mountain": 154.7,
+"water": 0.0
+}
+},
+{
+"a": "MX_Queretaro",
+"b": "MX_Celaya",
+"via": [],
+"km": {
+"flat": 10.0,
+"rolling": 35.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "MX_Queretaro",
+"b": "MX_Pachuca",
+"via": [],
+"km": {
+"flat": 5.0,
+"rolling": 79.8,
+"mountain": 94.8,
+"water": 0.0
+}
+},
+{
+"a": "MX_Queretaro",
+"b": "MX_Ciudad_Victoria",
+"via": [],
+"km": {
+"flat": 0.0,
+"rolling": 44.6,
+"mountain": 322.2,
+"water": 0.0
+}
+},
+{
+"a": "MX_Queretaro",
+"b": "MX_Zumpango",
+"via": [],
+"km": {
+"flat": 29.3,
+"rolling": 92.8,
+"mountain": 39.1,
+"water": 0.0
+}
+},
+{
+"a": "US14860",
+"b": "US10580",
+"via": [],
+"km": {
+"flat": 19.5,
+"rolling": 146.0,
+"mountain": 14.6,
+"water": 0.0
+}
+},
+{
+"a": "US14860",
+"b": "US35300",
+"via": [],
+"km": {
+"flat": 0.0,
+"rolling": 41.3,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US14860",
+"b": "US42540",
+"via": [],
+"km": {
+"flat": 0.0,
+"rolling": 190.5,
+"mountain": 14.7,
+"water": 0.0
+}
+},
+{
+"a": "US14860",
+"b": "US46540",
+"via": [],
+"km": {
+"flat": 4.9,
+"rolling": 192.0,
+"mountain": 68.9,
+"water": 0.0
+}
+},
+{
+"a": "US14860",
+"b": "US13780",
+"via": [],
+"km": {
+"flat": 19.7,
+"rolling": 212.1,
+"mountain": 9.9,
+"water": 0.0
+}
+},
+{
+"a": "US10740",
+"b": "US17820",
+"via": [],
+"km": {
+"flat": 44.9,
+"rolling": 219.3,
+"mountain": 184.4,
+"water": 0.0
+}
+},
+{
+"a": "US10740",
+"b": "US31180",
+"via": [],
+"km": {
+"flat": 264.1,
+"rolling": 189.4,
+"mountain": 15.0,
+"water": 0.0
+}
+},
+{
+"a": "US10740",
+"b": "US11100",
+"via": [],
+"km": {
+"flat": 169.1,
+"rolling": 243.7,
+"mountain": 19.9,
+"water": 0.0
+}
+},
+{
+"a": "US10740",
+"b": "US39140",
+"via": [],
+"km": {
+"flat": 39.9,
+"rolling": 419.2,
+"mountain": 59.9,
+"water": 0.0
+}
+},
+{
+"a": "US10740",
+"b": "US29740",
+"via": [],
+"km": {
+"flat": 113.3,
+"rolling": 152.7,
+"mountain": 54.2,
+"water": 0.0
+}
+},
+{
+"a": "US12540",
+"b": "US37100",
+"via": [],
+"km": {
+"flat": 29.0,
+"rolling": 19.3,
+"mountain": 77.3,
+"water": 0.0
+}
+},
+{
+"a": "US12540",
+"b": "US47300",
+"via": [],
+"km": {
+"flat": 58.2,
+"rolling": 43.6,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US12540",
+"b": "US42200",
+"via": [],
+"km": {
+"flat": 34.5,
+"rolling": 39.4,
+"mountain": 59.1,
+"water": 0.0
+}
+},
+{
+"a": "US12540",
+"b": "US41500",
+"via": [],
+"km": {
+"flat": 90.0,
+"rolling": 80.0,
+"mountain": 110.0,
+"water": 0.0
+}
+},
+{
+"a": "US12540",
+"b": "US42020",
+"via": [],
+"km": {
+"flat": 44.0,
+"rolling": 63.5,
+"mountain": 48.9,
+"water": 0.0
+}
+},
+{
+"a": "US12540",
+"b": "US29420",
+"via": [],
+"km": {
+"flat": 9.9,
+"rolling": 183.6,
+"mountain": 233.2,
+"water": 0.0
+}
+},
+{
+"a": "US28940",
+"b": "US16860",
+"via": [],
+"km": {
+"flat": 9.9,
+"rolling": 138.4,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US28940",
+"b": "US30460",
+"via": [],
+"km": {
+"flat": 29.8,
+"rolling": 173.9,
+"mountain": 29.8,
+"water": 0.0
+}
+},
+{
+"a": "US28940",
+"b": "US11700",
+"via": [],
+"km": {
+"flat": 0.0,
+"rolling": 68.2,
+"mountain": 73.1,
+"water": 0.0
+}
+},
+{
+"a": "US28940",
+"b": "US26580",
+"via": [],
+"km": {
+"flat": 0.0,
+"rolling": 256.4,
+"mountain": 54.2,
+"water": 0.0
+}
+},
+{
+"a": "US28940",
+"b": "US21780",
+"via": [],
+"km": {
+"flat": 143.6,
+"rolling": 198.1,
+"mountain": 39.6,
+"water": 0.0
+}
+},
+{
+"a": "US28940",
+"b": "US28700",
+"via": [],
+"km": {
+"flat": 0.0,
+"rolling": 142.2,
+"mountain": 19.6,
+"water": 0.0
+}
+},
+{
+"a": "US28940",
+"b": "US27740",
+"via": [],
+"km": {
+"flat": 19.6,
+"rolling": 136.9,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US28940",
+"b": "US23580",
+"via": [],
+"km": {
+"flat": 15.0,
+"rolling": 79.8,
+"mountain": 94.7,
+"water": 0.0
+}
+},
+{
+"a": "US10580",
+"b": "US35300",
+"via": [],
+"km": {
+"flat": 4.9,
+"rolling": 131.9,
+"mountain": 34.2,
+"water": 0.0
+}
+},
+{
+"a": "US10580",
+"b": "US10900",
+"via": [],
+"km": {
+"flat": 10.0,
+"rolling": 169.2,
+"mountain": 89.6,
+"water": 0.0
+}
+},
+{
+"a": "US10580",
+"b": "US44140",
+"via": [],
+"km": {
+"flat": 4.8,
+"rolling": 81.9,
+"mountain": 33.7,
+"water": 0.0
+}
+},
+{
+"a": "US10580",
+"b": "US42540",
+"via": [],
+"km": {
+"flat": 9.9,
+"rolling": 99.5,
+"mountain": 124.3,
+"water": 0.0
+}
+},
+{
+"a": "US10580",
+"b": "US31700",
+"via": [],
+"km": {
+"flat": 4.9,
+"rolling": 112.9,
+"mountain": 68.7,
+"water": 0.0
+}
+},
+{
+"a": "US10580",
+"b": "US46540",
+"via": [],
+"km": {
+"flat": 9.6,
+"rolling": 105.8,
+"mountain": 9.6,
+"water": 0.0
+}
+},
+{
+"a": "US10580",
+"b": "US13780",
+"via": [],
+"km": {
+"flat": 10.0,
+"rolling": 139.7,
+"mountain": 44.9,
+"water": 0.0
+}
+},
+{
+"a": "US10580",
+"b": "US15540",
+"via": [],
+"km": {
+"flat": 63.6,
+"rolling": 107.6,
+"mountain": 34.2,
+"water": 0.0
+}
+},
+{
+"a": "MX_Mexicali",
+"b": "MX_Ensenada",
+"via": [],
+"km": {
+"flat": 29.5,
+"rolling": 39.4,
+"mountain": 68.9,
+"water": 0.0
+}
+},
+{
+"a": "MX_Mexicali",
+"b": "US49740",
+"via": [],
+"km": {
+"flat": 80.8,
+"rolling": 4.8,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "MX_Mexicali",
+"b": "US29420",
+"via": [],
+"km": {
+"flat": 89.3,
+"rolling": 139.0,
+"mountain": 59.6,
+"water": 0.0
+}
+},
+{
+"a": "US32580",
+"b": "MX_Reynosa",
+"via": [],
+"km": {
+"flat": 20.8,
+"rolling": 0.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US32580",
+"b": "US18580",
+"via": [
+[
+27.2859,
+-97.5663
+]
+],
+"km": {
+"flat": 188.9,
+"rolling": 0.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US32580",
+"b": "US15180",
+"via": [],
+"km": {
+"flat": 65.7,
+"rolling": 0.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "MX_Aguascalientes",
+"b": "MX_Saltillo",
+"via": [],
+"km": {
+"flat": 35.0,
+"rolling": 299.9,
+"mountain": 80.0,
+"water": 0.0
+}
+},
+{
+"a": "MX_Aguascalientes",
+"b": "MX_Durango",
+"via": [],
+"km": {
+"flat": 14.8,
+"rolling": 128.6,
+"mountain": 197.8,
+"water": 0.0
+}
+},
+{
+"a": "MX_Aguascalientes",
+"b": "MX_Tepic",
+"via": [],
+"km": {
+"flat": 4.9,
+"rolling": 78.7,
+"mountain": 187.0,
+"water": 0.0
+}
+},
+{
+"a": "US21340",
+"b": "US29740",
+"via": [],
+"km": {
+"flat": 9.6,
+"rolling": 28.8,
+"mountain": 24.0,
+"water": 0.0
+}
+},
+{
+"a": "US35300",
+"b": "US35980",
+"via": [],
+"km": {
+"flat": 4.7,
+"rolling": 65.9,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US10900",
+"b": "US42540",
+"via": [],
+"km": {
+"flat": 0.0,
+"rolling": 68.3,
+"mountain": 9.8,
+"water": 0.0
+}
+},
+{
+"a": "US10900",
+"b": "US39740",
+"via": [],
+"km": {
+"flat": 18.7,
+"rolling": 37.5,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US10900",
+"b": "US45940",
+"via": [],
+"km": {
+"flat": 23.5,
+"rolling": 51.8,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "MX_Tampico",
+"b": "MX_Pachuca",
+"via": [],
+"km": {
+"flat": 74.4,
+"rolling": 69.5,
+"mountain": 109.1,
+"water": 0.0
+}
+},
+{
+"a": "MX_Tampico",
+"b": "MX_Ciudad_Victoria",
+"via": [],
+"km": {
+"flat": 79.6,
+"rolling": 99.4,
+"mountain": 24.9,
+"water": 0.0
+}
+},
+{
+"a": "MX_Tampico",
+"b": "MX_Poza_Rica_de_Hidalgo",
+"via": [],
+"km": {
+"flat": 84.5,
+"rolling": 114.4,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US12940",
+"b": "US30780",
+"via": [],
+"km": {
+"flat": 459.2,
+"rolling": 39.9,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US12940",
+"b": "US27140",
+"via": [],
+"km": {
+"flat": 224.8,
+"rolling": 0.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US12940",
+"b": "US29180",
+"via": [],
+"km": {
+"flat": 100.0,
+"rolling": 0.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US12940",
+"b": "US43340",
+"via": [],
+"km": {
+"flat": 339.7,
+"rolling": 0.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US12940",
+"b": "US26380",
+"via": [],
+"km": {
+"flat": 88.5,
+"rolling": 0.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US37100",
+"b": "US42200",
+"via": [],
+"km": {
+"flat": 0.0,
+"rolling": 39.4,
+"mountain": 69.0,
+"water": 0.0
+}
+},
+{
+"a": "MX_Cuernavaca",
+"b": "MX_Acapulco",
+"via": [],
+"km": {
+"flat": 0.0,
+"rolling": 49.2,
+"mountain": 191.9,
+"water": 0.0
+}
+},
+{
+"a": "MX_Cuernavaca",
+"b": "MX_Oaxaca",
+"via": [],
+"km": {
+"flat": 0.0,
+"rolling": 123.2,
+"mountain": 216.9,
+"water": 0.0
+}
+},
+{
+"a": "US35840",
+"b": "US15980",
+"via": [
+[
+26.8825,
+-81.9125
+]
+],
+"km": {
+"flat": 108.9,
+"rolling": 0.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US35840",
+"b": "US29460",
+"via": [],
+"km": {
+"flat": 98.4,
+"rolling": 4.9,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US35840",
+"b": "US38940",
+"via": [],
+"km": {
+"flat": 212.1,
+"rolling": 0.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US17900",
+"b": "US16700",
+"via": [],
+"km": {
+"flat": 141.4,
+"rolling": 14.6,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US17900",
+"b": "US12260",
+"via": [],
+"km": {
+"flat": 64.1,
+"rolling": 44.4,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US17900",
+"b": "US20500",
+"via": [],
+"km": {
+"flat": 226.8,
+"rolling": 59.2,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US17900",
+"b": "US34820",
+"via": [],
+"km": {
+"flat": 195.8,
+"rolling": 19.6,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US17900",
+"b": "US22180",
+"via": [],
+"km": {
+"flat": 206.7,
+"rolling": 14.8,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US17900",
+"b": "US43900",
+"via": [],
+"km": {
+"flat": 121.3,
+"rolling": 9.7,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US17900",
+"b": "US25940",
+"via": [],
+"km": {
+"flat": 172.3,
+"rolling": 19.7,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US17900",
+"b": "US12020",
+"via": [],
+"km": {
+"flat": 187.8,
+"rolling": 24.7,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US19380",
+"b": "US45780",
+"via": [],
+"km": {
+"flat": 192.6,
+"rolling": 14.8,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US19380",
+"b": "US23060",
+"via": [],
+"km": {
+"flat": 157.7,
+"rolling": 9.9,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US19380",
+"b": "US26580",
+"via": [],
+"km": {
+"flat": 84.7,
+"rolling": 129.6,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "MX_Culiacan",
+"b": "MX_Chihuahua",
+"via": [],
+"km": {
+"flat": 0.0,
+"rolling": 114.6,
+"mountain": 328.7,
+"water": 0.0
+}
+},
+{
+"a": "MX_Culiacan",
+"b": "MX_Durango",
+"via": [],
+"km": {
+"flat": 5.0,
+"rolling": 119.4,
+"mountain": 164.2,
+"water": 0.0
+}
+},
+{
+"a": "MX_Culiacan",
+"b": "MX_Tepic",
+"via": [],
+"km": {
+"flat": 144.9,
+"rolling": 189.9,
+"mountain": 114.9,
+"water": 0.0
+}
+},
+{
+"a": "MX_Culiacan",
+"b": "MX_Ciudad_Obregon",
+"via": [],
+"km": {
+"flat": 223.6,
+"rolling": 114.3,
+"mountain": 49.7,
+"water": 0.0
+}
+},
+{
+"a": "US16700",
+"b": "US24660",
+"via": [],
+"km": {
+"flat": 268.3,
+"rolling": 79.5,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US16700",
+"b": "US12260",
+"via": [],
+"km": {
+"flat": 184.1,
+"rolling": 10.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US16700",
+"b": "US34820",
+"via": [],
+"km": {
+"flat": 159.1,
+"rolling": 0.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US16700",
+"b": "US22180",
+"via": [],
+"km": {
+"flat": 255.5,
+"rolling": 0.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US16700",
+"b": "US25940",
+"via": [
+[
+32.675,
+-80.7654
+]
+],
+"km": {
+"flat": 111.9,
+"rolling": 0.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "MX_Chihuahua",
+"b": "MX_Mazatlan",
+"via": [],
+"km": {
+"flat": 29.7,
+"rolling": 84.2,
+"mountain": 282.4,
+"water": 0.0
+}
+},
+{
+"a": "MX_Chihuahua",
+"b": "MX_Durango",
+"via": [],
+"km": {
+"flat": 39.8,
+"rolling": 313.4,
+"mountain": 179.1,
+"water": 0.0
+}
+},
+{
+"a": "MX_Chihuahua",
+"b": "MX_Ciudad_Obregon",
+"via": [],
+"km": {
+"flat": 15.0,
+"rolling": 139.6,
+"mountain": 244.3,
+"water": 0.0
+}
+},
+{
+"a": "US44700",
+"b": "US33700",
+"via": [],
+"km": {
+"flat": 45.7,
+"rolling": 0.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US44700",
+"b": "US39900",
+"via": [],
+"km": {
+"flat": 54.2,
+"rolling": 39.4,
+"mountain": 128.1,
+"water": 0.0
+}
+},
+{
+"a": "US44700",
+"b": "US46700",
+"via": [
+[
+38.1449,
+-121.6419
+]
+],
+"km": {
+"flat": 72.3,
+"rolling": 4.8,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US44700",
+"b": "US41500",
+"via": [],
+"km": {
+"flat": 34.7,
+"rolling": 49.6,
+"mountain": 64.5,
+"water": 0.0
+}
+},
+{
+"a": "US24660",
+"b": "US49180",
+"via": [],
+"km": {
+"flat": 31.4,
+"rolling": 9.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US24660",
+"b": "US20500",
+"via": [],
+"km": {
+"flat": 66.7,
+"rolling": 9.5,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US24660",
+"b": "US22180",
+"via": [],
+"km": {
+"flat": 112.1,
+"rolling": 24.4,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US24660",
+"b": "US40220",
+"via": [],
+"km": {
+"flat": 29.8,
+"rolling": 99.4,
+"mountain": 5.0,
+"water": 0.0
+}
+},
+{
+"a": "US24660",
+"b": "US31340",
+"via": [],
+"km": {
+"flat": 64.8,
+"rolling": 89.7,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US14260",
+"b": "US44060",
+"via": [],
+"km": {
+"flat": 50.0,
+"rolling": 184.9,
+"mountain": 229.8,
+"water": 0.0
+}
+},
+{
+"a": "US14260",
+"b": "US39900",
+"via": [
+[
+40.6521,
+-118.5698
+]
+],
+"km": {
+"flat": 129.6,
+"rolling": 179.2,
+"mountain": 228.0,
+"water": 0.0
+}
+},
+{
+"a": "US14260",
+"b": "US41420",
+"via": [],
+"km": {
+"flat": 64.4,
+"rolling": 183.3,
+"mountain": 297.3,
+"water": 0.0
+}
+},
+{
+"a": "US14260",
+"b": "US21660",
+"via": [],
+"km": {
+"flat": 25.0,
+"rolling": 219.9,
+"mountain": 294.8,
+"water": 0.0
+}
+},
+{
+"a": "US14260",
+"b": "US28420",
+"via": [],
+"km": {
+"flat": 9.9,
+"rolling": 208.4,
+"mountain": 148.9,
+"water": 0.0
+}
+},
+{
+"a": "US14260",
+"b": "US32780",
+"via": [],
+"km": {
+"flat": 64.7,
+"rolling": 263.9,
+"mountain": 214.1,
+"water": 0.0
+}
+},
+{
+"a": "US14260",
+"b": "US17020",
+"via": [],
+"km": {
+"flat": 84.8,
+"rolling": 249.3,
+"mountain": 289.2,
+"water": 0.0
+}
+},
+{
+"a": "US15980",
+"b": "US29460",
+"via": [],
+"km": {
+"flat": 163.2,
+"rolling": 0.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US15980",
+"b": "US37340",
+"via": [],
+"km": {
+"flat": 216.2,
+"rolling": 0.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US15980",
+"b": "US38940",
+"via": [
+[
+27.1856,
+-80.8508
+]
+],
+"km": {
+"flat": 173.5,
+"rolling": 0.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US15980",
+"b": "US34940",
+"via": [],
+"km": {
+"flat": 44.3,
+"rolling": 0.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US17820",
+"b": "US11100",
+"via": [],
+"km": {
+"flat": 263.1,
+"rolling": 213.4,
+"mountain": 9.9,
+"water": 0.0
+}
+},
+{
+"a": "MX_Saltillo",
+"b": "MX_Durango",
+"via": [],
+"km": {
+"flat": 39.6,
+"rolling": 198.0,
+"mountain": 163.4,
+"water": 0.0
+}
+},
+{
+"a": "MX_Saltillo",
+"b": "MX_Tepic",
+"via": [],
+"km": {
+"flat": 34.9,
+"rolling": 224.2,
+"mountain": 328.8,
+"water": 0.0
+}
+},
+{
+"a": "MX_Saltillo",
+"b": "MX_Ciudad_Victoria",
+"via": [],
+"km": {
+"flat": 39.7,
+"rolling": 59.6,
+"mountain": 168.8,
+"water": 0.0
+}
+},
+{
+"a": "US30780",
+"b": "US27140",
+"via": [],
+"km": {
+"flat": 327.3,
+"rolling": 14.9,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US30780",
+"b": "US22220",
+"via": [],
+"km": {
+"flat": 39.4,
+"rolling": 167.2,
+"mountain": 24.6,
+"water": 0.0
+}
+},
+{
+"a": "US30780",
+"b": "US29180",
+"via": [],
+"km": {
+"flat": 507.7,
+"rolling": 10.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US30780",
+"b": "US44180",
+"via": [],
+"km": {
+"flat": 45.0,
+"rolling": 224.9,
+"mountain": 10.0,
+"water": 0.0
+}
+},
+{
+"a": "US30780",
+"b": "US43340",
+"via": [],
+"km": {
+"flat": 262.0,
+"rolling": 24.7,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US30780",
+"b": "US22900",
+"via": [],
+"km": {
+"flat": 20.0,
+"rolling": 164.9,
+"mountain": 15.0,
+"water": 0.0
+}
+},
+{
+"a": "US30780",
+"b": "US46220",
+"via": [],
+"km": {
+"flat": 435.8,
+"rolling": 39.6,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US30780",
+"b": "US30980",
+"via": [],
+"km": {
+"flat": 307.2,
+"rolling": 39.6,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US29460",
+"b": "US37340",
+"via": [],
+"km": {
+"flat": 109.4,
+"rolling": 0.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US29460",
+"b": "US38940",
+"via": [],
+"km": {
+"flat": 167.9,
+"rolling": 0.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US29460",
+"b": "US36100",
+"via": [],
+"km": {
+"flat": 126.0,
+"rolling": 0.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "CA_Hamilton",
+"b": "CA_Kitchener",
+"via": [],
+"km": {
+"flat": 43.9,
+"rolling": 14.6,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "CA_Hamilton",
+"b": "CA_London",
+"via": [],
+"km": {
+"flat": 94.5,
+"rolling": 24.9,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "MX_Acapulco",
+"b": "MX_Morelia",
+"via": [],
+"km": {
+"flat": 5.0,
+"rolling": 44.7,
+"mountain": 298.0,
+"water": 0.0
+}
+},
+{
+"a": "MX_Acapulco",
+"b": "MX_Oaxaca",
+"via": [],
+"km": {
+"flat": 0.0,
+"rolling": 84.1,
+"mountain": 262.1,
+"water": 0.0
+}
+},
+{
+"a": "MX_Acapulco",
+"b": "MX_Orizaba",
+"via": [],
+"km": {
+"flat": 0.0,
+"rolling": 39.9,
+"mountain": 329.4,
+"water": 0.0
+}
+},
+{
+"a": "MX_Acapulco",
+"b": "MX_Uruapan",
+"via": [],
+"km": {
+"flat": 4.9,
+"rolling": 19.7,
+"mountain": 340.7,
+"water": 0.0
+}
+},
+{
+"a": "US10420",
+"b": "US49660",
+"via": [],
+"km": {
+"flat": 58.3,
+"rolling": 9.7,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US10420",
+"b": "US15940",
+"via": [],
+"km": {
+"flat": 35.1,
+"rolling": 0.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US10420",
+"b": "US21500",
+"via": [],
+"km": {
+"flat": 92.2,
+"rolling": 63.1,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US44140",
+"b": "US42540",
+"via": [],
+"km": {
+"flat": 5.0,
+"rolling": 213.2,
+"mountain": 69.4,
+"water": 0.0
+}
+},
+{
+"a": "US44140",
+"b": "US31700",
+"via": [],
+"km": {
+"flat": 9.8,
+"rolling": 98.1,
+"mountain": 4.9,
+"water": 0.0
+}
+},
+{
+"a": "US44140",
+"b": "US35980",
+"via": [],
+"km": {
+"flat": 19.9,
+"rolling": 74.5,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US44140",
+"b": "US13780",
+"via": [],
+"km": {
+"flat": 5.0,
+"rolling": 144.1,
+"mountain": 134.2,
+"water": 0.0
+}
+},
+{
+"a": "US44140",
+"b": "US15540",
+"via": [],
+"km": {
+"flat": 4.9,
+"rolling": 98.3,
+"mountain": 162.3,
+"water": 0.0
+}
+},
+{
+"a": "US31540",
+"b": "US19340",
+"via": [],
+"km": {
+"flat": 103.5,
+"rolling": 93.6,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US31540",
+"b": "US40420",
+"via": [],
+"km": {
+"flat": 87.6,
+"rolling": 4.9,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US31540",
+"b": "US20260",
+"via": [
+[
+45.6496,
+-91.8037
+]
+],
+"km": {
+"flat": 389.6,
+"rolling": 103.5,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US31540",
+"b": "US16300",
+"via": [],
+"km": {
+"flat": 157.6,
+"rolling": 59.1,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US31540",
+"b": "US40340",
+"via": [],
+"km": {
+"flat": 80.0,
+"rolling": 174.9,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US31540",
+"b": "US11540",
+"via": [],
+"km": {
+"flat": 157.4,
+"rolling": 0.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US49180",
+"b": "US25860",
+"via": [],
+"km": {
+"flat": 89.8,
+"rolling": 15.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US49180",
+"b": "US40220",
+"via": [],
+"km": {
+"flat": 29.3,
+"rolling": 92.9,
+"mountain": 14.7,
+"water": 0.0
+}
+},
+{
+"a": "US49180",
+"b": "US31340",
+"via": [],
+"km": {
+"flat": 44.3,
+"rolling": 113.2,
+"mountain": 14.8,
+"water": 0.0
+}
+},
+{
+"a": "US49180",
+"b": "US16620",
+"via": [],
+"km": {
+"flat": 29.6,
+"rolling": 157.9,
+"mountain": 93.7,
+"water": 0.0
+}
+},
+{
+"a": "US49180",
+"b": "US27740",
+"via": [],
+"km": {
+"flat": 39.8,
+"rolling": 69.7,
+"mountain": 79.6,
+"water": 0.0
+}
+},
+{
+"a": "US19780",
+"b": "US43620",
+"via": [],
+"km": {
+"flat": 314.2,
+"rolling": 15.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US19780",
+"b": "US16300",
+"via": [],
+"km": {
+"flat": 175.9,
+"rolling": 0.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US19780",
+"b": "US40340",
+"via": [],
+"km": {
+"flat": 291.1,
+"rolling": 0.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US19780",
+"b": "US22020",
+"via": [],
+"km": {
+"flat": 589.1,
+"rolling": 44.9,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US19780",
+"b": "US45820",
+"via": [],
+"km": {
+"flat": 282.1,
+"rolling": 49.5,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US19780",
+"b": "US44100",
+"via": [],
+"km": {
+"flat": 371.0,
+"rolling": 24.7,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US19660",
+"b": "US37340",
+"via": [],
+"km": {
+"flat": 111.9,
+"rolling": 0.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US19660",
+"b": "US36100",
+"via": [],
+"km": {
+"flat": 95.5,
+"rolling": 0.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US19660",
+"b": "US23540",
+"via": [],
+"km": {
+"flat": 136.1,
+"rolling": 0.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US45060",
+"b": "US46540",
+"via": [],
+"km": {
+"flat": 56.2,
+"rolling": 14.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US45060",
+"b": "US13780",
+"via": [],
+"km": {
+"flat": 4.8,
+"rolling": 82.3,
+"mountain": 24.2,
+"water": 0.0
+}
+},
+{
+"a": "US48620",
+"b": "US22220",
+"via": [],
+"km": {
+"flat": 271.8,
+"rolling": 49.4,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US48620",
+"b": "US44180",
+"via": [],
+"km": {
+"flat": 327.3,
+"rolling": 34.7,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US48620",
+"b": "US30700",
+"via": [],
+"km": {
+"flat": 345.4,
+"rolling": 4.9,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US48620",
+"b": "US11100",
+"via": [],
+"km": {
+"flat": 318.6,
+"rolling": 174.3,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US48620",
+"b": "US45820",
+"via": [],
+"km": {
+"flat": 182.1,
+"rolling": 24.6,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "MX_Morelia",
+"b": "MX_Celaya",
+"via": [],
+"km": {
+"flat": 14.6,
+"rolling": 43.9,
+"mountain": 39.0,
+"water": 0.0
+}
+},
+{
+"a": "MX_Morelia",
+"b": "MX_Irapuato",
+"via": [],
+"km": {
+"flat": 9.9,
+"rolling": 49.6,
+"mountain": 49.6,
+"water": 0.0
+}
+},
+{
+"a": "MX_Morelia",
+"b": "MX_Uruapan",
+"via": [],
+"km": {
+"flat": 4.9,
+"rolling": 19.7,
+"mountain": 73.9,
+"water": 0.0
+}
+},
+{
+"a": "MX_Morelia",
+"b": "MX_Zumpango",
+"via": [],
+"km": {
+"flat": 0.0,
+"rolling": 64.3,
+"mountain": 153.4,
+"water": 0.0
+}
+},
+{
+"a": "CA_Winnipeg",
+"b": "US20260",
+"via": [],
+"km": {
+"flat": 477.0,
+"rolling": 9.9,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "CA_Winnipeg",
+"b": "US22020",
+"via": [],
+"km": {
+"flat": 337.8,
+"rolling": 0.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "CA_Quebec_City",
+"b": "US38860",
+"via": [],
+"km": {
+"flat": 49.6,
+"rolling": 188.6,
+"mountain": 124.1,
+"water": 0.0
+}
+},
+{
+"a": "CA_Quebec_City",
+"b": "US31700",
+"via": [],
+"km": {
+"flat": 29.7,
+"rolling": 277.5,
+"mountain": 133.8,
+"water": 0.0
+}
+},
+{
+"a": "CA_Quebec_City",
+"b": "US15540",
+"via": [],
+"km": {
+"flat": 84.0,
+"rolling": 197.6,
+"mountain": 9.9,
+"water": 0.0
+}
+},
+{
+"a": "US12260",
+"b": "US42340",
+"via": [],
+"km": {
+"flat": 165.4,
+"rolling": 9.7,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US12260",
+"b": "US43900",
+"via": [],
+"km": {
+"flat": 147.8,
+"rolling": 14.8,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US12260",
+"b": "US31420",
+"via": [],
+"km": {
+"flat": 117.4,
+"rolling": 53.8,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US12260",
+"b": "US25940",
+"via": [],
+"km": {
+"flat": 160.8,
+"rolling": 9.7,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US12260",
+"b": "US12020",
+"via": [],
+"km": {
+"flat": 129.8,
+"rolling": 5.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US12260",
+"b": "US47580",
+"via": [],
+"km": {
+"flat": 97.9,
+"rolling": 88.1,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US37340",
+"b": "US38940",
+"via": [],
+"km": {
+"flat": 112.0,
+"rolling": 0.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US45780",
+"b": "US23060",
+"via": [],
+"km": {
+"flat": 138.3,
+"rolling": 0.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US45780",
+"b": "US11460",
+"via": [],
+"km": {
+"flat": 73.0,
+"rolling": 0.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US45780",
+"b": "US28020",
+"via": [],
+"km": {
+"flat": 183.1,
+"rolling": 0.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US45780",
+"b": "CA_Windsor",
+"via": [
+[
+42.175,
+-83.3754
+]
+],
+"km": {
+"flat": 99.4,
+"rolling": 0.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US45780",
+"b": "US21140",
+"via": [],
+"km": {
+"flat": 187.5,
+"rolling": 0.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US44060",
+"b": "US28420",
+"via": [],
+"km": {
+"flat": 107.9,
+"rolling": 107.9,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US44060",
+"b": "US49420",
+"via": [],
+"km": {
+"flat": 54.1,
+"rolling": 152.6,
+"mountain": 59.1,
+"water": 0.0
+}
+},
+{
+"a": "US44060",
+"b": "US13380",
+"via": [],
+"km": {
+"flat": 4.9,
+"rolling": 29.6,
+"mountain": 360.6,
+"water": 0.0
+}
+},
+{
+"a": "MX_Hermosillo",
+"b": "MX_Mazatlan",
+"via": [],
+"km": {
+"flat": 28.3,
+"rolling": 47.2,
+"mountain": 4.7,
+"water": 0.0
+}
+},
+{
+"a": "MX_Hermosillo",
+"b": "MX_Ciudad_Obregon",
+"via": [],
+"km": {
+"flat": 84.0,
+"rolling": 79.1,
+"mountain": 44.5,
+"water": 0.0
+}
+},
+{
+"a": "MX_Hermosillo",
+"b": "US49740",
+"via": [],
+"km": {
+"flat": 169.1,
+"rolling": 293.4,
+"mountain": 69.6,
+"water": 0.0
+}
+},
+{
+"a": "US25420",
+"b": "US42540",
+"via": [],
+"km": {
+"flat": 0.0,
+"rolling": 84.8,
+"mountain": 64.9,
+"water": 0.0
+}
+},
+{
+"a": "US25420",
+"b": "US29540",
+"via": [],
+"km": {
+"flat": 32.5,
+"rolling": 27.8,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US25420",
+"b": "US49620",
+"via": [],
+"km": {
+"flat": 17.9,
+"rolling": 22.3,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US25420",
+"b": "US39740",
+"via": [],
+"km": {
+"flat": 54.5,
+"rolling": 29.7,
+"mountain": 5.0,
+"water": 0.0
+}
+},
+{
+"a": "US25420",
+"b": "US25180",
+"via": [],
+"km": {
+"flat": 33.9,
+"rolling": 72.7,
+"mountain": 4.8,
+"water": 0.0
+}
+},
+{
+"a": "US25420",
+"b": "US21500",
+"via": [],
+"km": {
+"flat": 5.0,
+"rolling": 264.1,
+"mountain": 59.8,
+"water": 0.0
+}
+},
+{
+"a": "US20500",
+"b": "US22180",
+"via": [],
+"km": {
+"flat": 84.1,
+"rolling": 19.8,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US20500",
+"b": "US40220",
+"via": [],
+"km": {
+"flat": 73.0,
+"rolling": 92.4,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US20500",
+"b": "US31340",
+"via": [],
+"km": {
+"flat": 84.8,
+"rolling": 69.8,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "MX_Veracruz",
+"b": "MX_Oaxaca",
+"via": [],
+"km": {
+"flat": 99.6,
+"rolling": 34.9,
+"mountain": 104.6,
+"water": 0.0
+}
+},
+{
+"a": "MX_Veracruz",
+"b": "MX_Xalapa",
+"via": [],
+"km": {
+"flat": 14.8,
+"rolling": 54.3,
+"mountain": 19.7,
+"water": 0.0
+}
+},
+{
+"a": "MX_Veracruz",
+"b": "MX_Orizaba",
+"via": [],
+"km": {
+"flat": 24.6,
+"rolling": 49.2,
+"mountain": 34.5,
+"water": 0.0
+}
+},
+{
+"a": "MX_Veracruz",
+"b": "MX_Coatzacoalcos",
+"via": [
+[
+18.1964,
+-95.5939
+]
+],
+"km": {
+"flat": 203.9,
+"rolling": 44.8,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US27140",
+"b": "US43340",
+"via": [],
+"km": {
+"flat": 319.4,
+"rolling": 15.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US27140",
+"b": "US33660",
+"via": [],
+"km": {
+"flat": 252.1,
+"rolling": 9.9,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US27140",
+"b": "US25060",
+"via": [],
+"km": {
+"flat": 239.2,
+"rolling": 0.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US27140",
+"b": "US33860",
+"via": [],
+"km": {
+"flat": 339.5,
+"rolling": 25.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US27140",
+"b": "US46220",
+"via": [],
+"km": {
+"flat": 251.4,
+"rolling": 9.9,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US27140",
+"b": "US29340",
+"via": [],
+"km": {
+"flat": 331.5,
+"rolling": 44.5,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US22220",
+"b": "US44180",
+"via": [],
+"km": {
+"flat": 43.9,
+"rolling": 92.7,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US22220",
+"b": "US22900",
+"via": [],
+"km": {
+"flat": 9.8,
+"rolling": 92.9,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US22220",
+"b": "US45820",
+"via": [],
+"km": {
+"flat": 274.4,
+"rolling": 64.9,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US42540",
+"b": "US49660",
+"via": [],
+"km": {
+"flat": 24.9,
+"rolling": 254.4,
+"mountain": 124.7,
+"water": 0.0
+}
+},
+{
+"a": "US42540",
+"b": "US39740",
+"via": [],
+"km": {
+"flat": 4.8,
+"rolling": 76.4,
+"mountain": 23.9,
+"water": 0.0
+}
+},
+{
+"a": "US42540",
+"b": "US21500",
+"via": [],
+"km": {
+"flat": 10.0,
+"rolling": 278.7,
+"mountain": 74.7,
+"water": 0.0
+}
+},
+{
+"a": "US42540",
+"b": "US13780",
+"via": [],
+"km": {
+"flat": 0.0,
+"rolling": 77.6,
+"mountain": 14.5,
+"water": 0.0
+}
+},
+{
+"a": "US16860",
+"b": "US30460",
+"via": [],
+"km": {
+"flat": 79.8,
+"rolling": 204.6,
+"mountain": 54.9,
+"water": 0.0
+}
+},
+{
+"a": "US16860",
+"b": "US26620",
+"via": [],
+"km": {
+"flat": 5.0,
+"rolling": 40.0,
+"mountain": 89.9,
+"water": 0.0
+}
+},
+{
+"a": "US16860",
+"b": "US11700",
+"via": [],
+"km": {
+"flat": 14.8,
+"rolling": 84.0,
+"mountain": 148.2,
+"water": 0.0
+}
+},
+{
+"a": "US16860",
+"b": "US33860",
+"via": [],
+"km": {
+"flat": 104.3,
+"rolling": 163.9,
+"mountain": 39.7,
+"water": 0.0
+}
+},
+{
+"a": "US16860",
+"b": "US17980",
+"via": [],
+"km": {
+"flat": 120.0,
+"rolling": 165.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US16860",
+"b": "US23580",
+"via": [],
+"km": {
+"flat": 29.8,
+"rolling": 89.5,
+"mountain": 34.8,
+"water": 0.0
+}
+},
+{
+"a": "US29540",
+"b": "US49620",
+"via": [],
+"km": {
+"flat": 4.7,
+"rolling": 37.3,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US29540",
+"b": "US39740",
+"via": [],
+"km": {
+"flat": 13.7,
+"rolling": 32.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US29540",
+"b": "US41540",
+"via": [],
+"km": {
+"flat": 149.5,
+"rolling": 39.9,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US33700",
+"b": "US39900",
+"via": [
+[
+38.2897,
+-120.8723
+]
+],
+"km": {
+"flat": 46.9,
+"rolling": 67.4,
+"mountain": 127.6,
+"water": 0.0
+}
+},
+{
+"a": "US33700",
+"b": "US41500",
+"via": [],
+"km": {
+"flat": 44.1,
+"rolling": 24.5,
+"mountain": 58.8,
+"water": 0.0
+}
+},
+{
+"a": "US33700",
+"b": "US32900",
+"via": [],
+"km": {
+"flat": 47.9,
+"rolling": 0.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US33700",
+"b": "US42100",
+"via": [],
+"km": {
+"flat": 24.3,
+"rolling": 9.7,
+"mountain": 77.8,
+"water": 0.0
+}
+},
+{
+"a": "US38860",
+"b": "US31700",
+"via": [],
+"km": {
+"flat": 49.6,
+"rolling": 74.5,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US38860",
+"b": "US12700",
+"via": [
+[
+42.247,
+-71.444
+]
+],
+"km": {
+"flat": 218.7,
+"rolling": 68.3,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US38860",
+"b": "US15540",
+"via": [],
+"km": {
+"flat": 19.6,
+"rolling": 112.8,
+"mountain": 107.9,
+"water": 0.0
+}
+},
+{
+"a": "US49660",
+"b": "US15940",
+"via": [],
+"km": {
+"flat": 47.8,
+"rolling": 23.9,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US49660",
+"b": "US21500",
+"via": [],
+"km": {
+"flat": 14.5,
+"rolling": 96.8,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US49660",
+"b": "US13780",
+"via": [],
+"km": {
+"flat": 15.0,
+"rolling": 324.9,
+"mountain": 60.0,
+"water": 0.0
+}
+},
+{
+"a": "MX_Matamoros",
+"b": "MX_Reynosa",
+"via": [],
+"km": {
+"flat": 83.0,
+"rolling": 0.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "MX_Matamoros",
+"b": "US15180",
+"via": [],
+"km": {
+"flat": 19.6,
+"rolling": 0.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "MX_Matamoros",
+"b": "MX_Ciudad_Victoria",
+"via": [],
+"km": {
+"flat": 202.3,
+"rolling": 88.8,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "MX_Oaxaca",
+"b": "MX_Tuxtla_Gutierrez",
+"via": [],
+"km": {
+"flat": 0.0,
+"rolling": 104.0,
+"mountain": 272.3,
+"water": 0.0
+}
+},
+{
+"a": "MX_Oaxaca",
+"b": "MX_Orizaba",
+"via": [],
+"km": {
+"flat": 0.0,
+"rolling": 0.0,
+"mountain": 202.4,
+"water": 0.0
+}
+},
+{
+"a": "MX_Oaxaca",
+"b": "MX_Coatzacoalcos",
+"via": [],
+"km": {
+"flat": 120.0,
+"rolling": 40.0,
+"mountain": 105.0,
+"water": 0.0
+}
+},
+{
+"a": "US30460",
+"b": "US26580",
+"via": [],
+"km": {
+"flat": 64.3,
+"rolling": 123.7,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US30460",
+"b": "US28700",
+"via": [],
+"km": {
+"flat": 24.6,
+"rolling": 172.4,
+"mountain": 49.3,
+"water": 0.0
+}
+},
+{
+"a": "US30460",
+"b": "US17300",
+"via": [],
+"km": {
+"flat": 182.5,
+"rolling": 118.4,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US37860",
+"b": "US33860",
+"via": [],
+"km": {
+"flat": 213.7,
+"rolling": 14.9,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US37860",
+"b": "US18880",
+"via": [
+[
+30.6558,
+-86.9824
+]
+],
+"km": {
+"flat": 76.3,
+"rolling": 0.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US37860",
+"b": "US46220",
+"via": [],
+"km": {
+"flat": 231.8,
+"rolling": 69.1,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US37860",
+"b": "US19300",
+"via": [],
+"km": {
+"flat": 55.0,
+"rolling": 0.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "MX_Mazatlan",
+"b": "MX_Ciudad_Obregon",
+"via": [],
+"km": {
+"flat": 34.7,
+"rolling": 119.0,
+"mountain": 19.8,
+"water": 0.0
+}
+},
+{
+"a": "MX_Reynosa",
+"b": "US15180",
+"via": [],
+"km": {
+"flat": 73.9,
+"rolling": 0.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "MX_Reynosa",
+"b": "MX_Ciudad_Victoria",
+"via": [],
+"km": {
+"flat": 172.2,
+"rolling": 98.4,
+"mountain": 4.9,
+"water": 0.0
+}
+},
+{
+"a": "US26620",
+"b": "US17980",
+"via": [],
+"km": {
+"flat": 99.5,
+"rolling": 189.1,
+"mountain": 10.0,
+"water": 0.0
+}
+},
+{
+"a": "US26620",
+"b": "US46220",
+"via": [],
+"km": {
+"flat": 68.8,
+"rolling": 122.9,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US39900",
+"b": "US32780",
+"via": [],
+"km": {
+"flat": 14.8,
+"rolling": 108.7,
+"mountain": 281.7,
+"water": 0.0
+}
+},
+{
+"a": "US39900",
+"b": "US17020",
+"via": [],
+"km": {
+"flat": 0.0,
+"rolling": 19.6,
+"mountain": 146.8,
+"water": 0.0
+}
+},
+{
+"a": "US42220",
+"b": "US46700",
+"via": [],
+"km": {
+"flat": 4.6,
+"rolling": 13.9,
+"mountain": 41.7,
+"water": 0.0
+}
+},
+{
+"a": "US42220",
+"b": "US17020",
+"via": [],
+"km": {
+"flat": 74.1,
+"rolling": 24.7,
+"mountain": 64.2,
+"water": 0.0
+}
+},
+{
+"a": "US34820",
+"b": "US22180",
+"via": [],
+"km": {
+"flat": 134.3,
+"rolling": 0.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US34820",
+"b": "US48900",
+"via": [],
+"km": {
+"flat": 92.3,
+"rolling": 0.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US38940",
+"b": "US34940",
+"via": [
+[
+26.7835,
+-80.5699
+]
+],
+"km": {
+"flat": 188.7,
+"rolling": 0.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "MX_Tuxtla_Gutierrez",
+"b": "MX_Villahermosa",
+"via": [],
+"km": {
+"flat": 43.9,
+"rolling": 4.9,
+"mountain": 92.7,
+"water": 0.0
+}
+},
+{
+"a": "MX_Tuxtla_Gutierrez",
+"b": "MX_Coatzacoalcos",
+"via": [],
+"km": {
+"flat": 59.5,
+"rolling": 49.6,
+"mountain": 94.3,
+"water": 0.0
+}
+},
+{
+"a": "US29180",
+"b": "US43340",
+"via": [],
+"km": {
+"flat": 294.8,
+"rolling": 10.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US29180",
+"b": "US26380",
+"via": [],
+"km": {
+"flat": 128.1,
+"rolling": 0.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US29180",
+"b": "US29340",
+"via": [],
+"km": {
+"flat": 117.4,
+"rolling": 0.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US29180",
+"b": "US30980",
+"via": [],
+"km": {
+"flat": 348.2,
+"rolling": 19.9,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US44180",
+"b": "US19340",
+"via": [],
+"km": {
+"flat": 423.2,
+"rolling": 109.5,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US44180",
+"b": "US17300",
+"via": [],
+"km": {
+"flat": 272.6,
+"rolling": 252.8,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US44180",
+"b": "US16300",
+"via": [],
+"km": {
+"flat": 478.0,
+"rolling": 74.7,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US44180",
+"b": "US45820",
+"via": [],
+"km": {
+"flat": 254.8,
+"rolling": 40.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US28660",
+"b": "US31180",
+"via": [],
+"km": {
+"flat": 302.4,
+"rolling": 178.5,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US28660",
+"b": "US47380",
+"via": [],
+"km": {
+"flat": 32.9,
+"rolling": 32.9,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US28660",
+"b": "US11100",
+"via": [],
+"km": {
+"flat": 338.4,
+"rolling": 233.9,
+"mountain": 24.9,
+"water": 0.0
+}
+},
+{
+"a": "US28660",
+"b": "US17780",
+"via": [],
+"km": {
+"flat": 124.4,
+"rolling": 9.9,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US29620",
+"b": "US23060",
+"via": [],
+"km": {
+"flat": 187.6,
+"rolling": 0.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US29620",
+"b": "US22420",
+"via": [],
+"km": {
+"flat": 77.4,
+"rolling": 0.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US29620",
+"b": "US11460",
+"via": [],
+"km": {
+"flat": 69.7,
+"rolling": 14.9,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US29620",
+"b": "US28020",
+"via": [],
+"km": {
+"flat": 104.8,
+"rolling": 0.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US47300",
+"b": "US42200",
+"via": [],
+"km": {
+"flat": 97.7,
+"rolling": 39.1,
+"mountain": 58.6,
+"water": 0.0
+}
+},
+{
+"a": "US47300",
+"b": "US42020",
+"via": [],
+"km": {
+"flat": 79.6,
+"rolling": 54.7,
+"mountain": 29.8,
+"water": 0.0
+}
+},
+{
+"a": "US11700",
+"b": "US25860",
+"via": [],
+"km": {
+"flat": 9.7,
+"rolling": 72.5,
+"mountain": 29.0,
+"water": 0.0
+}
+},
+{
+"a": "US11700",
+"b": "US43900",
+"via": [],
+"km": {
+"flat": 23.6,
+"rolling": 42.5,
+"mountain": 18.9,
+"water": 0.0
+}
+},
+{
+"a": "US11700",
+"b": "US12020",
+"via": [],
+"km": {
+"flat": 49.6,
+"rolling": 94.3,
+"mountain": 44.7,
+"water": 0.0
+}
+},
+{
+"a": "US11700",
+"b": "US27740",
+"via": [],
+"km": {
+"flat": 4.9,
+"rolling": 19.8,
+"mountain": 64.3,
+"water": 0.0
+}
+},
+{
+"a": "US11700",
+"b": "US23580",
+"via": [],
+"km": {
+"flat": 29.4,
+"rolling": 53.8,
+"mountain": 97.9,
+"water": 0.0
+}
+},
+{
+"a": "MX_Durango",
+"b": "MX_Tepic",
+"via": [],
+"km": {
+"flat": 4.9,
+"rolling": 19.8,
+"mountain": 257.0,
+"water": 0.0
+}
+},
+{
+"a": "MX_Durango",
+"b": "MX_Ciudad_Victoria",
+"via": [],
+"km": {
+"flat": 119.9,
+"rolling": 294.6,
+"mountain": 149.8,
+"water": 0.0
+}
+},
+{
+"a": "US49620",
+"b": "US25180",
+"via": [],
+"km": {
+"flat": 54.7,
+"rolling": 34.8,
+"mountain": 14.9,
+"water": 0.0
+}
+},
+{
+"a": "US46700",
+"b": "US17020",
+"via": [],
+"km": {
+"flat": 107.3,
+"rolling": 34.1,
+"mountain": 19.5,
+"water": 0.0
+}
+},
+{
+"a": "MX_Xalapa",
+"b": "MX_Orizaba",
+"via": [],
+"km": {
+"flat": 0.0,
+"rolling": 4.9,
+"mountain": 73.8,
+"water": 0.0
+}
+},
+{
+"a": "MX_Xalapa",
+"b": "MX_Pachuca",
+"via": [],
+"km": {
+"flat": 0.0,
+"rolling": 49.3,
+"mountain": 152.9,
+"water": 0.0
+}
+},
+{
+"a": "MX_Xalapa",
+"b": "MX_Poza_Rica_de_Hidalgo",
+"via": [],
+"km": {
+"flat": 4.9,
+"rolling": 68.5,
+"mountain": 53.8,
+"water": 0.0
+}
+},
+{
+"a": "MX_Xalapa",
+"b": "MX_Zumpango",
+"via": [],
+"km": {
+"flat": 19.7,
+"rolling": 68.9,
+"mountain": 142.8,
+"water": 0.0
+}
+},
+{
+"a": "US42200",
+"b": "US42020",
+"via": [],
+"km": {
+"flat": 0.0,
+"rolling": 24.4,
+"mountain": 68.5,
+"water": 0.0
+}
+},
+{
+"a": "US23060",
+"b": "US11460",
+"via": [],
+"km": {
+"flat": 171.5,
+"rolling": 4.9,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US23060",
+"b": "US28020",
+"via": [],
+"km": {
+"flat": 137.9,
+"rolling": 0.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US23060",
+"b": "US29200",
+"via": [],
+"km": {
+"flat": 161.6,
+"rolling": 0.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US23060",
+"b": "US21140",
+"via": [],
+"km": {
+"flat": 87.7,
+"rolling": 0.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US18580",
+"b": "US15180",
+"via": [
+[
+27.2873,
+-97.8548
+]
+],
+"km": {
+"flat": 211.3,
+"rolling": 0.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US18580",
+"b": "US17780",
+"via": [
+[
+28.7034,
+-97.3418
+]
+],
+"km": {
+"flat": 327.9,
+"rolling": 10.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US41500",
+"b": "US42020",
+"via": [],
+"km": {
+"flat": 0.0,
+"rolling": 63.8,
+"mountain": 103.0,
+"water": 0.0
+}
+},
+{
+"a": "US41500",
+"b": "US32900",
+"via": [],
+"km": {
+"flat": 48.5,
+"rolling": 24.3,
+"mountain": 43.7,
+"water": 0.0
+}
+},
+{
+"a": "US41500",
+"b": "US42100",
+"via": [
+[
+36.8389,
+-121.7163
+]
+],
+"km": {
+"flat": 17.1,
+"rolling": 34.2,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US41420",
+"b": "US21660",
+"via": [],
+"km": {
+"flat": 72.8,
+"rolling": 29.1,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US43340",
+"b": "US13140",
+"via": [],
+"km": {
+"flat": 253.8,
+"rolling": 14.9,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US43340",
+"b": "US22900",
+"via": [],
+"km": {
+"flat": 198.6,
+"rolling": 79.4,
+"mountain": 44.7,
+"water": 0.0
+}
+},
+{
+"a": "US43340",
+"b": "US29340",
+"via": [],
+"km": {
+"flat": 247.0,
+"rolling": 9.9,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US43340",
+"b": "US30980",
+"via": [],
+"km": {
+"flat": 103.3,
+"rolling": 0.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US39740",
+"b": "US41540",
+"via": [],
+"km": {
+"flat": 136.8,
+"rolling": 73.3,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US39740",
+"b": "US45940",
+"via": [],
+"km": {
+"flat": 24.6,
+"rolling": 78.7,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "MX_Villahermosa",
+"b": "MX_Coatzacoalcos",
+"via": [],
+"km": {
+"flat": 156.4,
+"rolling": 4.9,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US31700",
+"b": "US15540",
+"via": [],
+"km": {
+"flat": 0.0,
+"rolling": 128.4,
+"mountain": 98.8,
+"water": 0.0
+}
+},
+{
+"a": "CA_Kitchener",
+"b": "CA_London",
+"via": [],
+"km": {
+"flat": 71.4,
+"rolling": 9.5,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US33660",
+"b": "US25060",
+"via": [],
+"km": {
+"flat": 80.3,
+"rolling": 0.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US33660",
+"b": "US33860",
+"via": [],
+"km": {
+"flat": 223.3,
+"rolling": 39.7,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US33660",
+"b": "US46220",
+"via": [],
+"km": {
+"flat": 221.2,
+"rolling": 63.9,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US33660",
+"b": "US19300",
+"via": [
+[
+30.7067,
+-88.0192
+]
+],
+"km": {
+"flat": 41.7,
+"rolling": 4.4,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US13140",
+"b": "US17780",
+"via": [],
+"km": {
+"flat": 230.6,
+"rolling": 0.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US13140",
+"b": "US46340",
+"via": [],
+"km": {
+"flat": 255.9,
+"rolling": 19.7,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US13140",
+"b": "US29340",
+"via": [],
+"km": {
+"flat": 76.8,
+"rolling": 0.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US13140",
+"b": "US30980",
+"via": [],
+"km": {
+"flat": 238.8,
+"rolling": 34.8,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US22420",
+"b": "US11460",
+"via": [],
+"km": {
+"flat": 73.1,
+"rolling": 9.7,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US22420",
+"b": "CA_London",
+"via": [],
+"km": {
+"flat": 193.8,
+"rolling": 5.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US42340",
+"b": "US45220",
+"via": [],
+"km": {
+"flat": 345.8,
+"rolling": 0.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US42340",
+"b": "US25940",
+"via": [],
+"km": {
+"flat": 45.1,
+"rolling": 0.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US42340",
+"b": "US47580",
+"via": [],
+"km": {
+"flat": 240.0,
+"rolling": 0.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US15940",
+"b": "US26580",
+"via": [],
+"km": {
+"flat": 34.5,
+"rolling": 246.1,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US15940",
+"b": "US40220",
+"via": [],
+"km": {
+"flat": 19.8,
+"rolling": 242.3,
+"mountain": 153.3,
+"water": 0.0
+}
+},
+{
+"a": "US15940",
+"b": "US31340",
+"via": [],
+"km": {
+"flat": 29.8,
+"rolling": 287.9,
+"mountain": 109.2,
+"water": 0.0
+}
+},
+{
+"a": "US15940",
+"b": "US16620",
+"via": [],
+"km": {
+"flat": 29.7,
+"rolling": 247.8,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US45940",
+"b": "US12100",
+"via": [],
+"km": {
+"flat": 92.5,
+"rolling": 0.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US22180",
+"b": "US48900",
+"via": [],
+"km": {
+"flat": 133.5,
+"rolling": 0.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US22180",
+"b": "US27340",
+"via": [],
+"km": {
+"flat": 146.7,
+"rolling": 0.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US33860",
+"b": "US45220",
+"via": [],
+"km": {
+"flat": 257.9,
+"rolling": 29.8,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US33860",
+"b": "US17980",
+"via": [],
+"km": {
+"flat": 87.4,
+"rolling": 38.9,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US33860",
+"b": "US18880",
+"via": [],
+"km": {
+"flat": 203.0,
+"rolling": 5.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US33860",
+"b": "US46220",
+"via": [],
+"km": {
+"flat": 74.1,
+"rolling": 74.1,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US33860",
+"b": "US19300",
+"via": [],
+"km": {
+"flat": 231.7,
+"rolling": 19.7,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US19340",
+"b": "US37900",
+"via": [],
+"km": {
+"flat": 107.2,
+"rolling": 9.7,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US19340",
+"b": "US40420",
+"via": [],
+"km": {
+"flat": 151.0,
+"rolling": 0.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US19340",
+"b": "US16300",
+"via": [],
+"km": {
+"flat": 107.7,
+"rolling": 4.9,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US45220",
+"b": "US17980",
+"via": [],
+"km": {
+"flat": 194.7,
+"rolling": 39.9,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US45220",
+"b": "US23540",
+"via": [],
+"km": {
+"flat": 191.2,
+"rolling": 9.8,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US45220",
+"b": "US18880",
+"via": [],
+"km": {
+"flat": 208.3,
+"rolling": 0.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US45220",
+"b": "US47580",
+"via": [],
+"km": {
+"flat": 235.6,
+"rolling": 4.9,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "MX_Celaya",
+"b": "MX_Irapuato",
+"via": [],
+"km": {
+"flat": 59.6,
+"rolling": 9.9,
+"mountain": 5.0,
+"water": 0.0
+}
+},
+{
+"a": "US21660",
+"b": "US32780",
+"via": [],
+"km": {
+"flat": 5.0,
+"rolling": 39.9,
+"mountain": 144.5,
+"water": 0.0
+}
+},
+{
+"a": "US36100",
+"b": "US23540",
+"via": [],
+"km": {
+"flat": 65.5,
+"rolling": 0.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US11460",
+"b": "US28020",
+"via": [],
+"km": {
+"flat": 160.7,
+"rolling": 0.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US11460",
+"b": "CA_Windsor",
+"via": [],
+"km": {
+"flat": 57.1,
+"rolling": 0.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US11460",
+"b": "US21140",
+"via": [],
+"km": {
+"flat": 188.0,
+"rolling": 4.9,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US37900",
+"b": "US40420",
+"via": [],
+"km": {
+"flat": 128.3,
+"rolling": 54.3,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US37900",
+"b": "US16580",
+"via": [],
+"km": {
+"flat": 121.8,
+"rolling": 4.9,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US37900",
+"b": "US44100",
+"via": [],
+"km": {
+"flat": 93.8,
+"rolling": 9.9,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US25860",
+"b": "US43900",
+"via": [],
+"km": {
+"flat": 62.2,
+"rolling": 43.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US25860",
+"b": "US40220",
+"via": [],
+"km": {
+"flat": 5.0,
+"rolling": 174.9,
+"mountain": 30.0,
+"water": 0.0
+}
+},
+{
+"a": "US25860",
+"b": "US16620",
+"via": [],
+"km": {
+"flat": 4.9,
+"rolling": 128.7,
+"mountain": 153.4,
+"water": 0.0
+}
+},
+{
+"a": "US25860",
+"b": "US27740",
+"via": [],
+"km": {
+"flat": 14.6,
+"rolling": 29.1,
+"mountain": 63.1,
+"water": 0.0
+}
+},
+{
+"a": "US22660",
+"b": "US14500",
+"via": [],
+"km": {
+"flat": 9.9,
+"rolling": 39.7,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US22660",
+"b": "US24540",
+"via": [],
+"km": {
+"flat": 8.9,
+"rolling": 22.4,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US24580",
+"b": "US20260",
+"via": [
+[
+45.6357,
+-91.626
+]
+],
+"km": {
+"flat": 368.5,
+"rolling": 98.1,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US24580",
+"b": "US11540",
+"via": [],
+"km": {
+"flat": 46.7,
+"rolling": 0.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "MX_Orizaba",
+"b": "MX_Pachuca",
+"via": [],
+"km": {
+"flat": 19.8,
+"rolling": 54.5,
+"mountain": 148.6,
+"water": 0.0
+}
+},
+{
+"a": "US43900",
+"b": "US27740",
+"via": [],
+"km": {
+"flat": 19.4,
+"rolling": 43.7,
+"mountain": 92.3,
+"water": 0.0
+}
+},
+{
+"a": "US26580",
+"b": "US28700",
+"via": [],
+"km": {
+"flat": 0.0,
+"rolling": 157.9,
+"mountain": 49.3,
+"water": 0.0
+}
+},
+{
+"a": "US26580",
+"b": "US16620",
+"via": [],
+"km": {
+"flat": 0.0,
+"rolling": 66.2,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "MX_Nuevo_Laredo",
+"b": "US29700",
+"via": [],
+"km": {
+"flat": 7.8,
+"rolling": 0.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "CA_London",
+"b": "CA_Windsor",
+"via": [
+[
+42.1932,
+-82.2865
+]
+],
+"km": {
+"flat": 179.5,
+"rolling": 4.8,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US30700",
+"b": "US43620",
+"via": [],
+"km": {
+"flat": 263.0,
+"rolling": 39.7,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US30700",
+"b": "US45820",
+"via": [],
+"km": {
+"flat": 178.4,
+"rolling": 34.7,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "MX_Irapuato",
+"b": "MX_Uruapan",
+"via": [],
+"km": {
+"flat": 34.1,
+"rolling": 29.3,
+"mountain": 87.8,
+"water": 0.0
+}
+},
+{
+"a": "US40420",
+"b": "US16300",
+"via": [],
+"km": {
+"flat": 158.8,
+"rolling": 54.6,
+"mountain": 5.0,
+"water": 0.0
+}
+},
+{
+"a": "US40420",
+"b": "US16580",
+"via": [],
+"km": {
+"flat": 233.3,
+"rolling": 9.9,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US40420",
+"b": "US11540",
+"via": [
+[
+43.7377,
+-88.8751
+]
+],
+"km": {
+"flat": 231.7,
+"rolling": 0.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US28020",
+"b": "US43780",
+"via": [],
+"km": {
+"flat": 74.8,
+"rolling": 0.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US28020",
+"b": "US21140",
+"via": [],
+"km": {
+"flat": 67.2,
+"rolling": 4.8,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US14500",
+"b": "US24540",
+"via": [],
+"km": {
+"flat": 19.0,
+"rolling": 23.8,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US43780",
+"b": "US16580",
+"via": [],
+"km": {
+"flat": 238.3,
+"rolling": 0.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US43780",
+"b": "US29200",
+"via": [],
+"km": {
+"flat": 142.5,
+"rolling": 9.8,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US43780",
+"b": "US21140",
+"via": [],
+"km": {
+"flat": 25.6,
+"rolling": 0.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US31180",
+"b": "US47380",
+"via": [],
+"km": {
+"flat": 327.8,
+"rolling": 168.9,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US31180",
+"b": "US11100",
+"via": [],
+"km": {
+"flat": 175.6,
+"rolling": 4.9,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US31180",
+"b": "US29740",
+"via": [],
+"km": {
+"flat": 274.9,
+"rolling": 134.9,
+"mountain": 65.0,
+"water": 0.0
+}
+},
+{
+"a": "MX_Pachuca",
+"b": "MX_Ciudad_Victoria",
+"via": [],
+"km": {
+"flat": 44.6,
+"rolling": 104.2,
+"mountain": 248.0,
+"water": 0.0
+}
+},
+{
+"a": "MX_Pachuca",
+"b": "MX_Poza_Rica_de_Hidalgo",
+"via": [],
+"km": {
+"flat": 0.0,
+"rolling": 34.5,
+"mountain": 103.5,
+"water": 0.0
+}
+},
+{
+"a": "MX_Pachuca",
+"b": "MX_Zumpango",
+"via": [],
+"km": {
+"flat": 9.4,
+"rolling": 9.4,
+"mountain": 37.6,
+"water": 0.0
+}
+},
+{
+"a": "US17980",
+"b": "US23540",
+"via": [],
+"km": {
+"flat": 380.8,
+"rolling": 14.8,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US17980",
+"b": "US18880",
+"via": [],
+"km": {
+"flat": 230.9,
+"rolling": 29.5,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US17980",
+"b": "US31420",
+"via": [],
+"km": {
+"flat": 93.2,
+"rolling": 29.4,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US17980",
+"b": "US12020",
+"via": [],
+"km": {
+"flat": 149.1,
+"rolling": 69.6,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US17980",
+"b": "US47580",
+"via": [],
+"km": {
+"flat": 83.9,
+"rolling": 34.5,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US40220",
+"b": "US28700",
+"via": [],
+"km": {
+"flat": 4.9,
+"rolling": 182.5,
+"mountain": 44.4,
+"water": 0.0
+}
+},
+{
+"a": "US40220",
+"b": "US31340",
+"via": [],
+"km": {
+"flat": 9.8,
+"rolling": 44.1,
+"mountain": 9.8,
+"water": 0.0
+}
+},
+{
+"a": "US40220",
+"b": "US16620",
+"via": [],
+"km": {
+"flat": 0.0,
+"rolling": 63.9,
+"mountain": 127.7,
+"water": 0.0
+}
+},
+{
+"a": "US21780",
+"b": "US17300",
+"via": [],
+"km": {
+"flat": 130.8,
+"rolling": 19.4,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US21780",
+"b": "US16580",
+"via": [],
+"km": {
+"flat": 254.7,
+"rolling": 0.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US21780",
+"b": "US29200",
+"via": [],
+"km": {
+"flat": 274.8,
+"rolling": 5.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US21780",
+"b": "US44100",
+"via": [],
+"km": {
+"flat": 272.7,
+"rolling": 0.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US28700",
+"b": "US16620",
+"via": [],
+"km": {
+"flat": 0.0,
+"rolling": 89.3,
+"mountain": 119.0,
+"water": 0.0
+}
+},
+{
+"a": "US28700",
+"b": "US27740",
+"via": [],
+"km": {
+"flat": 4.8,
+"rolling": 23.8,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US28420",
+"b": "US49420",
+"via": [],
+"km": {
+"flat": 0.0,
+"rolling": 33.7,
+"mountain": 62.5,
+"water": 0.0
+}
+},
+{
+"a": "US28420",
+"b": "US32780",
+"via": [],
+"km": {
+"flat": 49.7,
+"rolling": 208.6,
+"mountain": 263.2,
+"water": 0.0
+}
+},
+{
+"a": "US20260",
+"b": "US40340",
+"via": [],
+"km": {
+"flat": 229.1,
+"rolling": 99.6,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US20260",
+"b": "US22020",
+"via": [],
+"km": {
+"flat": 323.9,
+"rolling": 24.9,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US20260",
+"b": "US11540",
+"via": [
+[
+45.7934,
+-91.5734
+]
+],
+"km": {
+"flat": 369.7,
+"rolling": 69.1,
+"mountain": 4.9,
+"water": 0.0
+}
+},
+{
+"a": "US23540",
+"b": "US47580",
+"via": [],
+"km": {
+"flat": 337.8,
+"rolling": 5.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US36500",
+"b": "US14740",
+"via": [
+[
+47.4585,
+-122.8891
+]
+],
+"km": {
+"flat": 13.9,
+"rolling": 54.3,
+"mountain": 8.6,
+"water": 0.0
+}
+},
+{
+"a": "US36500",
+"b": "US49420",
+"via": [],
+"km": {
+"flat": 9.8,
+"rolling": 54.0,
+"mountain": 127.7,
+"water": 0.0
+}
+},
+{
+"a": "US25180",
+"b": "US21500",
+"via": [],
+"km": {
+"flat": 24.7,
+"rolling": 247.1,
+"mountain": 64.3,
+"water": 0.0
+}
+},
+{
+"a": "US25180",
+"b": "US16820",
+"via": [],
+"km": {
+"flat": 63.6,
+"rolling": 58.7,
+"mountain": 58.7,
+"water": 0.0
+}
+},
+{
+"a": "US25180",
+"b": "US16620",
+"via": [],
+"km": {
+"flat": 10.0,
+"rolling": 209.4,
+"mountain": 134.6,
+"water": 0.0
+}
+},
+{
+"a": "US46540",
+"b": "US13780",
+"via": [],
+"km": {
+"flat": 0.0,
+"rolling": 127.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US46540",
+"b": "US15540",
+"via": [
+[
+43.258,
+-73.4603
+]
+],
+"km": {
+"flat": 14.8,
+"rolling": 232.4,
+"mountain": 49.4,
+"water": 0.0
+}
+},
+{
+"a": "US18880",
+"b": "US46220",
+"via": [],
+"km": {
+"flat": 252.5,
+"rolling": 59.4,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US48900",
+"b": "US27340",
+"via": [],
+"km": {
+"flat": 67.3,
+"rolling": 0.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US42020",
+"b": "US32900",
+"via": [],
+"km": {
+"flat": 65.0,
+"rolling": 70.0,
+"mountain": 80.0,
+"water": 0.0
+}
+},
+{
+"a": "US32900",
+"b": "US42100",
+"via": [],
+"km": {
+"flat": 38.5,
+"rolling": 9.6,
+"mountain": 72.3,
+"water": 0.0
+}
+},
+{
+"a": "US47380",
+"b": "US11100",
+"via": [],
+"km": {
+"flat": 327.5,
+"rolling": 263.0,
+"mountain": 5.0,
+"water": 0.0
+}
+},
+{
+"a": "US47380",
+"b": "US17780",
+"via": [],
+"km": {
+"flat": 124.5,
+"rolling": 0.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US47380",
+"b": "US46340",
+"via": [],
+"km": {
+"flat": 192.0,
+"rolling": 4.9,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US43620",
+"b": "US16300",
+"via": [],
+"km": {
+"flat": 429.2,
+"rolling": 20.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US43620",
+"b": "US40340",
+"via": [],
+"km": {
+"flat": 336.3,
+"rolling": 24.7,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US43620",
+"b": "US22020",
+"via": [],
+"km": {
+"flat": 320.8,
+"rolling": 49.4,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US16300",
+"b": "US40340",
+"via": [],
+"km": {
+"flat": 193.8,
+"rolling": 34.8,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US40340",
+"b": "US11540",
+"via": [],
+"km": {
+"flat": 197.4,
+"rolling": 118.4,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US22900",
+"b": "US30980",
+"via": [],
+"km": {
+"flat": 167.9,
+"rolling": 108.6,
+"mountain": 44.4,
+"water": 0.0
+}
+},
+{
+"a": "US21500",
+"b": "US13780",
+"via": [],
+"km": {
+"flat": 4.9,
+"rolling": 300.9,
+"mountain": 29.6,
+"water": 0.0
+}
+},
+{
+"a": "US11100",
+"b": "US29740",
+"via": [],
+"km": {
+"flat": 302.6,
+"rolling": 183.5,
+"mountain": 69.4,
+"water": 0.0
+}
+},
+{
+"a": "US17780",
+"b": "US46340",
+"via": [],
+"km": {
+"flat": 168.6,
+"rolling": 44.6,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US16580",
+"b": "US29200",
+"via": [],
+"km": {
+"flat": 106.9,
+"rolling": 9.7,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US16580",
+"b": "US44100",
+"via": [],
+"km": {
+"flat": 131.8,
+"rolling": 0.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US31340",
+"b": "US16820",
+"via": [],
+"km": {
+"flat": 29.1,
+"rolling": 48.5,
+"mountain": 19.4,
+"water": 0.0
+}
+},
+{
+"a": "US46220",
+"b": "US19300",
+"via": [],
+"km": {
+"flat": 207.3,
+"rolling": 88.8,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US16820",
+"b": "US16620",
+"via": [],
+"km": {
+"flat": 0.0,
+"rolling": 119.0,
+"mountain": 158.7,
+"water": 0.0
+}
+},
+{
+"a": "US39140",
+"b": "US49740",
+"via": [],
+"km": {
+"flat": 59.8,
+"rolling": 164.4,
+"mountain": 74.7,
+"water": 0.0
+}
+},
+{
+"a": "US39140",
+"b": "US29740",
+"via": [],
+"km": {
+"flat": 19.9,
+"rolling": 179.5,
+"mountain": 379.0,
+"water": 0.0
+}
+},
+{
+"a": "US39140",
+"b": "US29420",
+"via": [],
+"km": {
+"flat": 0.0,
+"rolling": 93.5,
+"mountain": 93.5,
+"water": 0.0
+}
+},
+{
+"a": "US31420",
+"b": "US12020",
+"via": [],
+"km": {
+"flat": 96.5,
+"rolling": 29.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US31420",
+"b": "US23580",
+"via": [],
+"km": {
+"flat": 122.6,
+"rolling": 34.3,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US31420",
+"b": "US47580",
+"via": [],
+"km": {
+"flat": 29.5,
+"rolling": 4.9,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US46340",
+"b": "US29340",
+"via": [],
+"km": {
+"flat": 239.5,
+"rolling": 64.9,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US46340",
+"b": "US30980",
+"via": [],
+"km": {
+"flat": 43.1,
+"rolling": 4.8,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US32780",
+"b": "US17020",
+"via": [],
+"km": {
+"flat": 5.0,
+"rolling": 99.6,
+"mountain": 209.1,
+"water": 0.0
+}
+},
+{
+"a": "US29340",
+"b": "US30980",
+"via": [],
+"km": {
+"flat": 251.0,
+"rolling": 39.4,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US49740",
+"b": "US29420",
+"via": [],
+"km": {
+"flat": 34.6,
+"rolling": 167.9,
+"mountain": 54.3,
+"water": 0.0
+}
+},
+{
+"a": "US12020",
+"b": "US23580",
+"via": [],
+"km": {
+"flat": 42.6,
+"rolling": 14.2,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US29200",
+"b": "US21140",
+"via": [],
+"km": {
+"flat": 156.0,
+"rolling": 0.0,
+"mountain": 0.0,
+"water": 0.0
+}
+}
+]
+}

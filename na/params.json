@@ -1,0 +1,51 @@
+{
+  "_doc": "Parameters for the North America high-speed rail model (na/model.py). The mode-choice values are Texas Transit's intercity model (texas/intercity.json in dgoodenough/texas-transit), calibrated there to Brightline's Miami-Orlando riders; the cost rates are its high-speed cost model's (texas/hsr.py) plus a mountain class. Money is 2025 US dollars. Values marked assumption are this study's.",
+  "min_km": 80,
+  "max_km": 2000,
+  "purposes": {"work": {"vot_per_hour": 45.0, "occupancy": 1.2}, "nonwork": {"vot_per_hour": 22.0, "occupancy": 1.9}},
+  "cost_coef_per_dollar": {"work": -0.012, "nonwork": -0.024},
+  "out_of_vehicle_weight": 1.5,
+  "nest_public_scale": 0.6,
+  "car": {"circuity": 1.1, "speed_kmh": 100, "terminal_min": 15, "cost_per_vehicle_km": 0.12},
+  "hsr": {
+    "access_min": 10, "egress_min": 10, "terminal_min": 15, "headway_min": 30, "max_wait_min": 30,
+    "fare_fixed": 15, "fare_per_km": 0.2, "asc_vs_car": 0.461, "asc_per_ln_km": 4.363, "asc_ref_km": 300,
+    "max_ride_min": 300,
+    "_max_ride": "Pairs more than 5 hours apart on the train (in-vehicle) are left to car and air: the mode model was calibrated on trips of about 300 km, and stretched to 1,500 km its time coefficients would move nearly every driver onto an 8-hour train. Five hours is about the outer edge of where high-speed rail holds a large share in Europe and China (Beijing-Shanghai 4.5 hours; assumption).",
+    "stop_min": 3, "induced_share": 0.1, "reach_km": 60, "local_kmh": 60,
+    "speed_kmh": {"flat": 260, "rolling": 240, "mountain": 180, "water": 200},
+    "_speed": "Average speed between stops by terrain (Texas's S1 standard, 320 km/h top speed, averages 260 between stops; assumption: curves and grades hold mountain sections to about 180)."
+  },
+  "gravity": {
+    "fit_km": [150, 1500],
+    "fit_min_pop": 250000,
+    "factor": {"US-US": 1.0, "CA-CA": 1.0, "MX-MX": 0.5, "CA-US": 0.4, "MX-US": 0.3, "CA-MX": 0.2},
+    "border_min": {"CA-US": 30, "MX-US": 60, "CA-MX": 60},
+    "_doc": "Trips on a pair with a Canadian or Mexican end come from a gravity model fitted on today's trips between US metro zones (tools/build_od.py data), times a factor by the countries at its ends: 1 inside Canada (similar travel per person; assumption), 0.5 inside Mexico (fewer cars and long trips per person, more of them by bus, which this model has no mode for; assumption), 0.4 across the Canadian border and 0.3 across the Mexican one (Texas Transit's Monterrey assumption), 0.2 Canada-Mexico. Crossing a border adds minutes to car and rail alike (rail with pre-clearance, as Amtrak Cascades)."
+  },
+  "value_factor": {"US": 1.0, "CA": 1.0, "MX": 0.4,
+    "_doc": "Money weighs more where incomes are lower: on a pair with a Mexican end the cost coefficients are divided by 0.4, so time is worth 40% as many dollars and the travellers' gain in dollars is smaller (Mexico's GDP per person at purchasing power is about a third of the US's; assumption)."},
+  "costs": {
+    "case": "high",
+    "rates": {"flat": [32, 50, 62], "rolling": [50, 75, 95], "mountain": [110, 160, 220], "water": [200, 280, 350],
+              "urban": [150, 200, 300], "mid": [90, 120, 160], "town": [70, 90, 110]},
+    "_rates": "$M per double-track km, low / central / high. flat, rolling (Texas's 'rugged'), urban, mid and town are Texas Transit's (texas/hsr.py, from study/cabinet/infra.md: Brightline West, Texas Central, California HSR's Central Valley). mountain: tunnels and viaducts on a large share of the route, as California's Tehachapi and Pacheco crossings and Europe's mountain lines (assumption). water: a long bridge or viaduct (assumption).",
+    "circuity": {"flat": 1.04, "rolling": 1.08, "mountain": 1.2, "water": 1.0},
+    "approach_km": {"urban": 12, "town_big": 10, "mid": 6, "town_minor": 3},
+    "station_musd": {"major": 600, "minor": 150},
+    "learning": {"on": false, "per_doubling": 0.9, "from_km": 500, "floor": 0.75},
+    "_learning": "Off in the main case, as in Texas's best-ratio schedule (business as usual). The sensitivity runs turn it on with central rates: a continental delivery office 10% cheaper per doubling of km built, floored at 75%.",
+    "opex_per_train_km": 40.0, "maintenance_per_km": 0.25, "service_hours": 18,
+    "_opex": "Texas's: $40 a train-km for trains of about 400 seats, $0.25M a track km a year for upkeep, trains over 18 hours."
+  },
+  "benefits": {
+    "car_externality_per_vkm": 0.11, "air_externality_per_pkm": 0.03, "car_circuity": 1.2, "car_occupancy": 1.6,
+    "agglomeration_share": 0.1, "pv_factor": 25.73,
+    "_doc": "Texas's (texas/benefits.json): intercity congestion 1 cent, crashes 5, emissions 5 a car-km; 3 cents an air passenger-km; agglomeration 10% of travellers' gain for high-speed rail. 50 years at 3%."
+  },
+  "budget": {"per_resident_year": null, "start": 2027, "end": 2100, "build_years": {"base": 6, "per_100km": 0.5, "max": 10},
+    "floor_ratio": 0.25,
+    "population": {"US": 331449281, "CA": 36991981, "MX": 126014024},
+    "_population": "Census 2020 (US), 2021 (Canada), 2020 (Mexico, INEGI): the whole of each country, for the budget.",
+    "_doc": "per_resident_year: the yearly capital per resident (null: Texas Transit's high-speed rate, from its plan data). A project takes 6 years plus half a year per 100 km of new track, at most 10. floor_ratio: a candidate is never built if its ratio, given what's built before it, is below this (Texas's main plan built its branches down to 0.22)."}
+}

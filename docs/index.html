@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>North America High-Speed Rail</title>
+<meta name="description" content="A high-speed rail network for the US, Canada and Mexico, built best value first under a yearly budget, year by year to 2100.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Public+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap">
+<style>
+:root{
+  --bg:#f3f4f1; --surface:#fbfbf9; --ink:#1d2421; --muted:#5d6762; --rule:#d5d9d3; --focus:#1f5fbf;
+  --d0:#7f0d0d; --d1:#c62a1c; --d2:#ea6a1f; --d3:#eda12c; --d4:#c9b25a; --later:#a9b1ac; --hl:#1f5fbf;
+  --display:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
+  --body:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:light}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#141917; --surface:#1b211f; --ink:#e6ebe8; --muted:#9ba6a0; --rule:#2e3633; --focus:#6aa3ff;
+  --d0:#ff8f7a; --d1:#ff5c3d; --d2:#f08a2a; --d3:#e5b53d; --d4:#a89a5c; --later:#4d5652; --hl:#6aa3ff; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#141917; --surface:#1b211f; --ink:#e6ebe8; --muted:#9ba6a0; --rule:#2e3633; --focus:#6aa3ff;
+  --d0:#ff8f7a; --d1:#ff5c3d; --d2:#f08a2a; --d3:#e5b53d; --d4:#a89a5c; --later:#4d5652; --hl:#6aa3ff; color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:14px/1.45 var(--body)}
+#app{display:flex;height:100%;height:100dvh}
+#panel{width:350px;flex:none;overflow-y:auto;background:var(--surface);border-right:1px solid var(--rule);padding:14px 16px 24px}
+#map{flex:1;min-width:0;background:var(--bg)}
+h1{font:700 26px/1.05 var(--display);margin:0 0 2px;letter-spacing:.01em}
+.sub{color:var(--muted);margin:0 0 10px;font-size:13px}
+a{color:var(--focus)}
+h2{font:600 15px/1.2 var(--display);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:16px 0 6px;border-top:1px solid var(--rule);padding-top:12px}
+.year{display:flex;align-items:baseline;gap:10px}
+.year output{font:700 34px/1 var(--display)}
+.year button{margin-left:auto;font:600 12px var(--body);border:1px solid var(--rule);background:transparent;color:var(--ink);border-radius:6px;padding:4px 10px;cursor:pointer}
+input[type=range]{width:100%;accent-color:var(--focus)}
+.seg{display:flex;border:1px solid var(--rule);border-radius:6px;overflow:hidden;margin:6px 0}
+.seg button{flex:1;border:0;background:transparent;color:var(--ink);font:600 12px/1.2 var(--body);padding:6px 2px;cursor:pointer}
+.seg button small{display:block;font-weight:400;color:inherit;opacity:.75}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--surface)}
+.small{font-size:12px;color:var(--muted)}
+dl{display:grid;grid-template-columns:1fr auto;gap:2px 10px;margin:6px 0 0;font-size:13px}
+dt{color:var(--muted)} dd{margin:0;text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+select{width:100%;font:13px var(--body);padding:5px;background:var(--surface);color:var(--ink);border:1px solid var(--rule);border-radius:6px;margin:2px 0}
+.legend{display:flex;flex-direction:column;gap:3px;font-size:12.5px}
+.legend span{display:flex;align-items:center;gap:8px}
+.sw{width:22px;height:0;border-top:4px solid;flex:none;border-radius:2px}
+.sw.d{border-top-style:dashed;border-top-width:2px}
+label.t{display:flex;align-items:center;gap:8px;padding:3px 0;cursor:pointer;user-select:none;font-size:13px}
+label.t input{margin:0;accent-color:var(--focus)}
+#trip{font-size:13px;margin-top:6px}
+#trip .big{font:700 22px/1.1 var(--display)}
+table{width:100%;border-collapse:collapse;font-size:12.5px;font-variant-numeric:tabular-nums}
+th{font-weight:600;color:var(--muted);text-align:left;border-bottom:1px solid var(--rule);padding:3px 4px 3px 0}
+td{padding:3px 4px 3px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+td.n,th.n{text-align:right}
+tr.p{cursor:pointer} tr.p:hover td,tr.p.on td{background:color-mix(in srgb,var(--focus) 12%,transparent)}
+tr.p.later td{color:var(--muted)}
+.list{max-height:340px;overflow-y:auto}
+.note{font-size:12px;color:var(--muted);margin:6px 0}
+#toggle{display:none}
+.leaflet-container{font:13px var(--body);background:var(--bg)}
+.leaflet-tooltip.mlabel{background:transparent;border:0;box-shadow:none;padding:0;font:600 13px var(--display);letter-spacing:.02em;color:var(--ink);text-shadow:0 0 3px var(--bg),0 0 3px var(--bg),0 0 2px var(--bg)}
+.leaflet-tooltip.mlabel:before{display:none}
+.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:var(--surface);color:var(--ink)}
+.leaflet-popup-content{margin:12px 16px;font-size:13px}
+.pop b{font-weight:700}.pop .m{color:var(--muted)}
+@media (max-width:760px){
+  #app{flex-direction:column}
+  #panel{width:auto;max-height:48vh;border-right:0;border-bottom:1px solid var(--rule);padding:10px 16px 16px}
+  #panel.closed{max-height:none;overflow:hidden}
+  #panel.closed .body{display:none}
+  #toggle{display:inline-block;float:right;font:600 12px var(--body);border:1px solid var(--rule);background:transparent;color:var(--ink);border-radius:6px;padding:4px 8px}
+  h1{font-size:22px}
+}
+.leaflet-pane,.leaflet-tile,.leaflet-marker-icon,.leaflet-marker-shadow,.leaflet-tile-container,.leaflet-pane > svg,.leaflet-pane > canvas,.leaflet-zoom-box,.leaflet-image-layer,.leaflet-layer {position: absolute;left: 0;top: 0;}.leaflet-container {overflow: hidden;}.leaflet-tile,.leaflet-marker-icon,.leaflet-marker-shadow {-webkit-user-select: none;-moz-user-select: none;user-select: none;-webkit-user-drag: none;}.leaflet-tile::selection {background: transparent;}.leaflet-safari .leaflet-tile {image-rendering: -webkit-optimize-contrast;}.leaflet-safari .leaflet-tile-container {width: 1600px;height: 1600px;-webkit-transform-origin: 0 0;}.leaflet-marker-icon,.leaflet-marker-shadow {display: block;}.leaflet-container .leaflet-overlay-pane svg {max-width: none !important;max-height: none !important;}.leaflet-container .leaflet-marker-pane img,.leaflet-container .leaflet-shadow-pane img,.leaflet-container .leaflet-tile-pane img,.leaflet-container img.leaflet-image-layer,.leaflet-container .leaflet-tile {max-width: none !important;max-height: none !important;width: auto;padding: 0;}.leaflet-container img.leaflet-tile {mix-blend-mode: plus-lighter;}.leaflet-container.leaflet-touch-zoom {-ms-touch-action: pan-x pan-y;touch-action: pan-x pan-y;}.leaflet-container.leaflet-touch-drag {-ms-touch-action: pinch-zoom;touch-action: none;touch-action: pinch-zoom;}.leaflet-container.leaflet-touch-drag.leaflet-touch-zoom {-ms-touch-action: none;touch-action: none;}.leaflet-container {-webkit-tap-highlight-color: transparent;}.leaflet-container a {-webkit-tap-highlight-color: rgba(51, 181, 229, 0.4);}.leaflet-tile {filter: inherit;visibility: hidden;}.leaflet-tile-loaded {visibility: inherit;}.leaflet-zoom-box {width: 0;height: 0;-moz-box-sizing: border-box;box-sizing: border-box;z-index: 800;}.leaflet-overlay-pane svg {-moz-user-select: none;}.leaflet-pane         { z-index: 400; }.leaflet-tile-pane    { z-index: 200; }.leaflet-overlay-pane { z-index: 400; }.leaflet-shadow-pane  { z-index: 500; }.leaflet-marker-pane  { z-index: 600; }.leaflet-tooltip-pane   { z-index: 650; }.leaflet-popup-pane   { z-index: 700; }.leaflet-map-pane canvas { z-index: 100; }.leaflet-map-pane svg    { z-index: 200; }.leaflet-vml-shape {width: 1px;height: 1px;}.lvml {behavior: url(#default#VML);display: inline-block;position: absolute;}.leaflet-control {position: relative;z-index: 800;pointer-events: visiblePainted;pointer-events: auto;}.leaflet-top,.leaflet-bottom {position: absolute;z-index: 1000;pointer-events: none;}.leaflet-top {top: 0;}.leaflet-right {right: 0;}.leaflet-bottom {bottom: 0;}.leaflet-left {left: 0;}.leaflet-control {float: left;clear: both;}.leaflet-right .leaflet-control {float: right;}.leaflet-top .leaflet-control {margin-top: 10px;}.leaflet-bottom .leaflet-control {margin-bottom: 10px;}.leaflet-left .leaflet-control {margin-left: 10px;}.leaflet-right .leaflet-control {margin-right: 10px;}.leaflet-fade-anim .leaflet-popup {opacity: 0;-webkit-transition: opacity 0.2s linear;-moz-transition: opacity 0.2s linear;transition: opacity 0.2s linear;}.leaflet-fade-anim .leaflet-map-pane .leaflet-popup {opacity: 1;}.leaflet-zoom-animated {-webkit-transform-origin: 0 0;-ms-transform-origin: 0 0;transform-origin: 0 0;}svg.leaflet-zoom-animated {will-change: transform;}.leaflet-zoom-anim .leaflet-zoom-animated {-webkit-transition: -webkit-transform 0.25s cubic-bezier(0,0,0.25,1);-moz-transition:    -moz-transform 0.25s cubic-bezier(0,0,0.25,1);transition:         transform 0.25s cubic-bezier(0,0,0.25,1);}.leaflet-zoom-anim .leaflet-tile,.leaflet-pan-anim .leaflet-tile {-webkit-transition: none;-moz-transition: none;transition: none;}.leaflet-zoom-anim .leaflet-zoom-hide {visibility: hidden;}.leaflet-interactive {cursor: pointer;}.leaflet-grab {cursor: -webkit-grab;cursor:    -moz-grab;cursor:         grab;}.leaflet-crosshair,.leaflet-crosshair .leaflet-interactive {cursor: crosshair;}.leaflet-popup-pane,.leaflet-control {cursor: auto;}.leaflet-dragging .leaflet-grab,.leaflet-dragging .leaflet-grab .leaflet-interactive,.leaflet-dragging .leaflet-marker-draggable {cursor: move;cursor: -webkit-grabbing;cursor:    -moz-grabbing;cursor:         grabbing;}.leaflet-marker-icon,.leaflet-marker-shadow,.leaflet-image-layer,.leaflet-pane > svg path,.leaflet-tile-container {pointer-events: none;}.leaflet-marker-icon.leaflet-interactive,.leaflet-image-layer.leaflet-interactive,.leaflet-pane > svg path.leaflet-interactive,svg.leaflet-image-layer.leaflet-interactive path {pointer-events: visiblePainted;pointer-events: auto;}.leaflet-container {background: #ddd;outline-offset: 1px;}.leaflet-container a {color: #0078A8;}.leaflet-zoom-box {border: 2px dotted #38f;background: rgba(255,255,255,0.5);}.leaflet-container {font-family: "Helvetica Neue", Arial, Helvetica, sans-serif;font-size: 12px;font-size: 0.75rem;line-height: 1.5;}.leaflet-bar {box-shadow: 0 1px 5px rgba(0,0,0,0.65);border-radius: 4px;}.leaflet-bar a {background-color: #fff;border-bottom: 1px solid #ccc;width: 26px;height: 26px;line-height: 26px;display: block;text-align: center;text-decoration: none;color: black;}.leaflet-bar a,.leaflet-control-layers-toggle {background-position: 50% 50%;background-repeat: no-repeat;display: block;}.leaflet-bar a:hover,.leaflet-bar a:focus {background-color: #f4f4f4;}.leaflet-bar a:first-child {border-top-left-radius: 4px;border-top-right-radius: 4px;}.leaflet-bar a:last-child {border-bottom-left-radius: 4px;border-bottom-right-radius: 4px;border-bottom: none;}.leaflet-bar a.leaflet-disabled {cursor: default;background-color: #f4f4f4;color: #bbb;}.leaflet-touch .leaflet-bar a {width: 30px;height: 30px;line-height: 30px;}.leaflet-touch .leaflet-bar a:first-child {border-top-left-radius: 2px;border-top-right-radius: 2px;}.leaflet-touch .leaflet-bar a:last-child {border-bottom-left-radius: 2px;border-bottom-right-radius: 2px;}.leaflet-control-zoom-in,.leaflet-control-zoom-out {font: bold 18px 'Lucida Console', Monaco, monospace;text-indent: 1px;}.leaflet-touch .leaflet-control-zoom-in, .leaflet-touch .leaflet-control-zoom-out  {font-size: 22px;}.leaflet-control-layers {box-shadow: 0 1px 5px rgba(0,0,0,0.4);background: #fff;border-radius: 5px;}.leaflet-control-layers-toggle {background-image: url(images/layers.png);width: 36px;height: 36px;}.leaflet-retina .leaflet-control-layers-toggle {background-image: url(images/layers-2x.png);background-size: 26px 26px;}.leaflet-touch .leaflet-control-layers-toggle {width: 44px;height: 44px;}.leaflet-control-layers .leaflet-control-layers-list,.leaflet-control-layers-expanded .leaflet-control-layers-toggle {display: none;}.leaflet-control-layers-expanded .leaflet-control-layers-list {display: block;position: relative;}.leaflet-control-layers-expanded {padding: 6px 10px 6px 6px;color: #333;background: #fff;}.leaflet-control-layers-scrollbar {overflow-y: scroll;overflow-x: hidden;padding-right: 5px;}.leaflet-control-layers-selector {margin-top: 2px;position: relative;top: 1px;}.leaflet-control-layers label {display: block;font-size: 13px;font-size: 1.08333em;}.leaflet-control-layers-separator {height: 0;border-top: 1px solid #ddd;margin: 5px -10px 5px -6px;}.leaflet-default-icon-path {background-image: url(images/marker-icon.png);}.leaflet-container .leaflet-control-attribution {background: #fff;background: rgba(255, 255, 255, 0.8);margin: 0;}.leaflet-control-attribution,.leaflet-control-scale-line {padding: 0 5px;color: #333;line-height: 1.4;}.leaflet-control-attribution a {text-decoration: none;}.leaflet-control-attribution a:hover,.leaflet-control-attribution a:focus {text-decoration: underline;}.leaflet-attribution-flag {display: inline !important;vertical-align: baseline !important;width: 1em;height: 0.6669em;}.leaflet-left .leaflet-control-scale {margin-left: 5px;}.leaflet-bottom .leaflet-control-scale {margin-bottom: 5px;}.leaflet-control-scale-line {border: 2px solid #777;border-top: none;line-height: 1.1;padding: 2px 5px 1px;white-space: nowrap;-moz-box-sizing: border-box;box-sizing: border-box;background: rgba(255, 255, 255, 0.8);text-shadow: 1px 1px #fff;}.leaflet-control-scale-line:not(:first-child) {border-top: 2px solid #777;border-bottom: none;margin-top: -2px;}.leaflet-control-scale-line:not(:first-child):not(:last-child) {border-bottom: 2px solid #777;}.leaflet-touch .leaflet-control-attribution,.leaflet-touch .leaflet-control-layers,.leaflet-touch .leaflet-bar {box-shadow: none;}.leaflet-touch .leaflet-control-layers,.leaflet-touch .leaflet-bar {border: 2px solid rgba(0,0,0,0.2);background-clip: padding-box;}.leaflet-popup {position: absolute;text-align: center;margin-bottom: 20px;}.leaflet-popup-content-wrapper {padding: 1px;text-align: left;border-radius: 12px;}.leaflet-popup-content {margin: 13px 24px 13px 20px;line-height: 1.3;font-size: 13px;font-size: 1.08333em;min-height: 1px;}.leaflet-popup-content p {margin: 17px 0;margin: 1.3em 0;}.leaflet-popup-tip-container {width: 40px;height: 20px;position: absolute;left: 50%;margin-top: -1px;margin-left: -20px;overflow: hidden;pointer-events: none;}.leaflet-popup-tip {width: 17px;height: 17px;padding: 1px;margin: -10px auto 0;pointer-events: auto;-webkit-transform: rotate(45deg);-moz-transform: rotate(45deg);-ms-transform: rotate(45deg);transform: rotate(45deg);}.leaflet-popup-content-wrapper,.leaflet-popup-tip {background: white;color: #333;box-shadow: 0 3px 14px rgba(0,0,0,0.4);}.leaflet-container a.leaflet-popup-close-button {position: absolute;top: 0;right: 0;border: none;text-align: center;width: 24px;height: 24px;font: 16px/24px Tahoma, Verdana, sans-serif;color: #757575;text-decoration: none;background: transparent;}.leaflet-container a.leaflet-popup-close-button:hover,.leaflet-container a.leaflet-popup-close-button:focus {color: #585858;}.leaflet-popup-scrolled {overflow: auto;}.leaflet-oldie .leaflet-popup-content-wrapper {-ms-zoom: 1;}.leaflet-oldie .leaflet-popup-tip {width: 24px;margin: 0 auto;-ms-filter: "progid:DXImageTransform.Microsoft.Matrix(M11=0.70710678, M12=0.70710678, M21=-0.70710678, M22=0.70710678)";filter: progid:DXImageTransform.Microsoft.Matrix(M11=0.70710678, M12=0.70710678, M21=-0.70710678, M22=0.70710678);}.leaflet-oldie .leaflet-control-zoom,.leaflet-oldie .leaflet-control-layers,.leaflet-oldie .leaflet-popup-content-wrapper,.leaflet-oldie .leaflet-popup-tip {border: 1px solid #999;}.leaflet-div-icon {background: #fff;border: 1px solid #666;}.leaflet-tooltip {position: absolute;padding: 6px;background-color: #fff;border: 1px solid #fff;border-radius: 3px;color: #222;white-space: nowrap;-webkit-user-select: none;-moz-user-select: none;-ms-user-select: none;user-select: none;pointer-events: none;box-shadow: 0 1px 3px rgba(0,0,0,0.4);}.leaflet-tooltip.leaflet-interactive {cursor: pointer;pointer-events: auto;}.leaflet-tooltip-top:before,.leaflet-tooltip-bottom:before,.leaflet-tooltip-left:before,.leaflet-tooltip-right:before {position: absolute;pointer-events: none;border: 6px solid transparent;background: transparent;content: "";}.leaflet-tooltip-bottom {margin-top: 6px;}.leaflet-tooltip-top {margin-top: -6px;}.leaflet-tooltip-bottom:before,.leaflet-tooltip-top:before {left: 50%;margin-left: -6px;}.leaflet-tooltip-top:before {bottom: 0;margin-bottom: -12px;border-top-color: #fff;}.leaflet-tooltip-bottom:before {top: 0;margin-top: -12px;margin-left: -6px;border-bottom-color: #fff;}.leaflet-tooltip-left {margin-left: -6px;}.leaflet-tooltip-right {margin-left: 6px;}.leaflet-tooltip-left:before,.leaflet-tooltip-right:before {top: 50%;margin-top: -6px;}.leaflet-tooltip-left:before {right: 0;margin-right: -12px;border-left-color: #fff;}.leaflet-tooltip-right:before {left: 0;margin-left: -12px;border-right-color: #fff;}@media print {.leaflet-control {-webkit-print-color-adjust: exact;print-color-adjust: exact;}}
+</style>
+</head>
+<body>
+<div id="app">
+<aside id="panel">
+  <button id="toggle" type="button" aria-expanded="true">Hide controls</button>
+  <h1>North America High-Speed Rail</h1>
+  <p class="sub">A high-speed network for the US, Canada and Mexico, built best value first at a yearly budget, year by year to 2100.</p>
+  <div class="body">
+  <div class="year"><output id="yo" for="yr">2050</output><span class="small" id="ys"></span><button id="play" type="button">Play</button></div>
+  <input id="yr" type="range" min="2027" max="2100" value="2050" aria-label="Year">
+  <h2>Budget a year</h2>
+  <div class="seg" id="budget" role="group" aria-label="Budget"></div>
+  <p class="note" id="bnote"></p>
+  <dl id="stats"></dl>
+  <h2>Map</h2>
+  <div class="legend" id="legend"></div>
+  <label class="t"><input type="checkbox" id="later" checked> Show lines still to come (dashed)</label>
+  <h2>Trip</h2>
+  <select id="from" aria-label="From"></select>
+  <select id="to" aria-label="To"></select>
+  <div id="trip" aria-live="polite"></div>
+  <h2>Projects, best value first</h2>
+  <p class="note">Each project is the best benefit-cost ratio left, given everything built before it. Click one to see it.</p>
+  <div class="list"><table><thead><tr><th class="n">#</th><th>Project</th><th class="n">Opens</th><th class="n">Ratio</th><th class="n">$B</th></tr></thead><tbody id="plist"></tbody></table></div>
+  <h2>About</h2>
+  <p class="note" id="about"></p>
+  </div>
+</aside>
+<div id="map" role="region" aria-label="Map of the network"></div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const BUDGETS = [["quarter", "Quarter"], ["half", "Half"], ["texas", "Texas rate"], ["double", "Double"]];
+const DECADES = [[2040, "--d0", "Open by 2040"], [2050, "--d1", "2040s"], [2060, "--d2", "2050s"], [2075, "--d3", "2060 to 2074"], [2101, "--d4", "2075 to 2100"]];
+const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const fmt = (x, d = 0) => x.toLocaleString("en-US", {maximumFractionDigits: d, minimumFractionDigits: d});
+const hm = m => `${Math.floor(m / 60)} h ${String(Math.round(m % 60)).padStart(2, "0")} min`;
+let D, budget = "texas", year = 2050, sel = null;
+
+const panel = $("panel");
+$("toggle").addEventListener("click", e => {
+  const closed = panel.classList.toggle("closed");
+  e.target.textContent = closed ? "Show controls" : "Hide controls";
+  e.target.setAttribute("aria-expanded", String(!closed));
+  setTimeout(() => map.invalidateSize(), 50);
+});
+
+const map = L.map("map", {preferCanvas: true, zoomSnap: 0.5, minZoom: 3, maxZoom: 12}).setView([38, -96], 4);
+const renderer = L.canvas({tolerance: 6});
+const esri = n => `https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/${n}/MapServer/tile/{z}/{y}/{x}`;
+const ESRI = "Tiles &copy; Esri &mdash; Esri, HERE, Garmin, &copy; OpenStreetMap contributors";
+let base = null;
+function setBase() {
+  const dark = matchMedia("(prefers-color-scheme: dark)").matches && document.documentElement.dataset.theme !== "light"
+    || document.documentElement.dataset.theme === "dark";
+  if (base) map.removeLayer(base);
+  const b = dark ? ["World_Dark_Gray_Base", "World_Dark_Gray_Reference"] : ["World_Light_Gray_Base", "World_Light_Gray_Reference"];
+  base = L.layerGroup([L.tileLayer(esri(b[0]), {attribution: ESRI, maxNativeZoom: 16}), L.tileLayer(esri(b[1]), {maxNativeZoom: 16, opacity: .7})]).addTo(map);
+}
+setBase();
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { setBase(); draw(); });
+
+const linkLayers = [], stLayers = {};
+function openYear(p) { return D.projects[p - 1].open[budget]; }
+function colour(y) { for (const [lim, v] of DECADES) if (y < lim) return css(v); return css("--d4"); }
+
+function draw() {
+  const later = $("later").checked;
+  for (const {l, line} of linkLayers) {
+    const y = openYear(l.p), on = y != null && y <= year, hl = sel && sel === l.p;
+    if (on) line.setStyle({color: hl ? css("--hl") : colour(y), weight: hl ? 6 : 4, opacity: 1, dashArray: null});
+    else if (later || hl) line.setStyle({color: hl ? css("--hl") : css("--later"), weight: hl ? 5 : 2, opacity: hl ? 1 : .9, dashArray: "4 5"});
+    else line.setStyle({opacity: 0});
+  }
+  const stOpen = {};
+  for (const l of D.links) {
+    const y = openYear(l.p);
+    for (const s of [l.a, l.b]) if (y != null && (stOpen[s] == null || y < stOpen[s])) stOpen[s] = y;
+  }
+  const z = map.getZoom(), placed = [];
+  for (const s of [...D.stations].sort((a, b) => b.pop - a.pop)) {
+    const m = stLayers[s.id], y = stOpen[s.id], on = y != null && y <= year;
+    m.setStyle({opacity: on ? 1 : later ? .5 : 0, fillOpacity: on ? 1 : later ? .4 : 0, radius: s.major ? 4.5 : 3});
+    const pt = map.latLngToContainerPoint([s.lat, s.lon]);
+    const free = !placed.some(q => Math.abs(q.x - pt.x) < 70 && Math.abs(q.y - pt.y) < 15);
+    const show = on && free && (s.pop >= 2.5e6 || (z >= 5 && s.major) || z >= 6.5);
+    if (show) placed.push(pt);
+    if (show && !m.getTooltip()) m.bindTooltip(s.name, {permanent: true, direction: "right", className: "mlabel", offset: [5, 0]});
+    if (!show && m.getTooltip()) m.unbindTooltip();
+  }
+  stats(); table(); trip();
+}
+
+function stats() {
+  const r = D.years[budget].find(r => r.year === year);
+  $("yo").textContent = year;
+  $("stats").innerHTML = `<dt>Track open</dt><dd>${fmt(r.km)} km</dd><dt>Stations</dt><dd>${r.stations}</dd>
+    <dt>Riders a year</dt><dd>${fmt(r.riders, 0)}M</dd><dt>Spent so far</dt><dd>$${fmt(r.spent, 0)}B</dd>`;
+  const S = D.summary, done = S.done[budget], all = S.built_by_2100[budget] === S.projects;
+  $("bnote").textContent = `$${S.budgets[budget]}B a year. ` + (all ? `Network finished ${done}.` :
+    `By 2100, ${S.built_by_2100[budget]} of ${S.projects} projects are open.`);
+}
+
+function table() {
+  $("plist").querySelectorAll("tr").forEach(tr => {
+    const p = D.projects[+tr.dataset.p - 1], y = p.open[budget];
+    tr.children[2].textContent = y ?? "after 2100";
+    tr.classList.toggle("later", !(y && y <= year));
+    tr.classList.toggle("on", sel === p.n);
+  });
+}
+
+function graph() {
+  const g = {};
+  for (const l of D.links) {
+    const y = openYear(l.p);
+    if (y == null || y > year) continue;
+    const w = l.min + D.hsr.stop_min;
+    (g[l.a] ??= []).push([l.b, w]); (g[l.b] ??= []).push([l.a, w]);
+  }
+  return g;
+}
+function shortest(g, a, b) {
+  const dist = {[a]: 0}, prev = {}, done = new Set();
+  while (true) {
+    let u = null, du = Infinity;
+    for (const k in dist) if (!done.has(k) && dist[k] < du) { du = dist[k]; u = k; }
+    if (u == null) return null;
+    if (u === b) break;
+    done.add(u);
+    for (const [v, w] of g[u] || []) if (du + w < (dist[v] ?? Infinity)) { dist[v] = du + w; prev[v] = u; }
+  }
+  const path = [b]; while (path[0] !== a) path.unshift(prev[path[0]]);
+  return {min: dist[b] - D.hsr.stop_min, path};
+}
+const ST = {};
+function km(a, b) {
+  const r = Math.PI / 180, dl = (b.lat - a.lat) * r, dn = (b.lon - a.lon) * r;
+  const h = Math.sin(dl / 2) ** 2 + Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin(dn / 2) ** 2;
+  return 12742 * Math.asin(Math.sqrt(h));
+}
+function trip() {
+  const a = $("from").value, b = $("to").value, out = $("trip");
+  if (!a || !b || a === b) { out.innerHTML = '<span class="small">Pick two stations.</span>'; return; }
+  const A = ST[a], B = ST[b], d = km(A, B), drive = d * 1.1 / 100 * 60 + 15;
+  const r = shortest(graph(), a, b);
+  if (!r) { out.innerHTML = `<span class="small">Not connected by train in ${year}. Driving takes about ${hm(drive)}.</span>`; return; }
+  const fare = D.hsr.fare_fixed + D.hsr.fare_per_km * d * 1.15;
+  const stops = r.path.length - 2;
+  out.innerHTML = `<div class="big">${hm(r.min)}</div><div>by train, station to station${stops ? `, ${stops} stop${stops > 1 ? "s" : ""} on the way` : ", nonstop"}.
+    About ${hm(drive)} by car. Fare about $${Math.round(fare / 5) * 5}.${r.min > 300 ? " <i>Over 5 hours: the model leaves trips this long to car and air.</i>" : ""}</div>`;
+}
+
+function popLink(l) {
+  const p = D.projects[l.p - 1], y = p.open[budget], A = ST[l.a], B = ST[l.b];
+  const ter = Object.entries(l.terrain).map(([k, v]) => `${k} ${fmt(v)}`).join(", ");
+  return `<div class="pop"><b>${A.name} &ndash; ${B.name}</b><br><span class="m">Part of project ${p.n}, ${p.name}</span><br>
+    Opens ${y ?? "after 2100"} &middot; ${fmt(l.km)} km &middot; ${hm(l.min)}<br>Terrain (km): ${ter}<br>
+    $${fmt(l.capital, 1)}B &middot; ${fmt(l.load)} riders a day in the finished network &middot; trains every ${l.headway} min${l.double ? ", double-length" : ""}${l.border ? `<br><span class="m">Includes a ${l.border}-minute border check.</span>` : ""}</div>`;
+}
+function popSt(s) {
+  return `<div class="pop"><b>${s.name}</b> <span class="m">${s.country}</span><br>${fmt(s.pop / 1e6, 1)}M people</div>`;
+}
+
+function select(n) {
+  sel = sel === n ? null : n;
+  draw();
+  if (sel) {
+    const ls = linkLayers.filter(x => x.l.p === sel).map(x => x.line);
+    map.fitBounds(L.featureGroup(ls).getBounds(), {padding: [40, 40], maxZoom: 7});
+  }
+}
+
+fetch("data/plan.json").then(r => r.json()).then(data => {
+  D = data;
+  for (const s of D.stations) ST[s.id] = s;
+  for (const l of D.links) {
+    const line = L.polyline(l.path, {renderer, weight: 4, lineCap: "round", lineJoin: "round"}).addTo(map);
+    line.bindPopup(() => popLink(l));
+    linkLayers.push({l, line});
+  }
+  for (const s of D.stations) {
+    stLayers[s.id] = L.circleMarker([s.lat, s.lon], {renderer, radius: 3, color: css("--ink"), weight: 1.5, fillColor: css("--surface")})
+      .bindPopup(() => popSt(s)).addTo(map);
+  }
+  $("budget").innerHTML = BUDGETS.map(([k, n]) => `<button type="button" data-b="${k}" aria-pressed="${k === budget}">${n}<small>$${D.summary.budgets[k]}B</small></button>`).join("");
+  $("budget").addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    budget = b.dataset.b;
+    $("budget").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+    draw();
+  });
+  $("legend").innerHTML = DECADES.map(([, v, n]) => `<span><i class="sw" style="border-color:var(${v})"></i>${n}</span>`).join("")
+    + `<span><i class="sw d" style="border-color:var(--later)"></i>Not open yet</span>`;
+  const opts = [...D.stations].sort((a, b) => a.name.localeCompare(b.name)).map(s => `<option value="${s.id}">${s.name}${s.country !== "US" ? ` (${s.country})` : ""}</option>`).join("");
+  $("from").innerHTML = opts; $("to").innerHTML = opts;
+  const byName = n => D.stations.find(s => s.name === n)?.id;
+  $("from").value = byName("New York") || D.stations[0].id; $("to").value = byName("Washington") || D.stations[1].id;
+  $("plist").innerHTML = D.projects.map(p => `<tr class="p" data-p="${p.n}" tabindex="0"><td class="n">${p.n}</td><td>${p.name}</td><td class="n"></td><td class="n">${p.ratio.toFixed(2)}</td><td class="n">${fmt(p.capital, 0)}</td></tr>`).join("");
+  $("plist").addEventListener("click", e => { const tr = e.target.closest("tr"); if (tr) select(+tr.dataset.p); });
+  $("plist").addEventListener("keydown", e => { if (e.key === "Enter") { const tr = e.target.closest("tr"); if (tr) select(+tr.dataset.p); } });
+  const S = D.summary;
+  $("about").innerHTML = `The finished network: ${S.projects} projects, ${fmt(S.km)} km, ${S.stations} stations, $${fmt(S.capital)}B at high costs,
+    ${S.riders}M riders a year at today's travel. Its ratio, all of it together and with the trains its loads need: ${S.ratio}.
+    The budget is Texas Transit's high-speed spend, $${S.rate} a resident a year, across the three countries' ${Math.round(Object.values(S.people).reduce((a, b) => a + b) / 1e6)}M people.
+    Mode choice is Texas Transit's intercity model; trips come from the US Department of Transportation's NextGen travel survey, with a gravity model for Canada and Mexico.
+    Mountain and water add cost and slow the trains. <a href="https://github.com/dgoodenough/north-america-hsr#readme">Method and caveats</a>.`;
+  map.fitBounds(L.featureGroup(linkLayers.map(x => x.line)).getBounds(), {padding: [24, 24]});
+  draw();
+});
+$("yr").addEventListener("input", e => { year = +e.target.value; draw(); });
+$("later").addEventListener("change", draw);
+map.on("zoomend", () => D && draw());
+let timer = null;
+$("play").addEventListener("click", e => {
+  if (timer) { clearInterval(timer); timer = null; e.target.textContent = "Play"; return; }
+  if (year >= 2100) year = 2026;
+  e.target.textContent = "Pause";
+  timer = setInterval(() => {
+    year += 1; $("yr").value = year; draw();
+    if (year >= 2100) { clearInterval(timer); timer = null; e.target.textContent = "Play"; }
+  }, 180);
+});
+</script>
+</body>
+</html>

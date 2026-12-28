@@ -153,8 +153,7 @@ This is Texas Transit's model of how travellers choose between car, plane, bus a
 - **Lines planned but not funded** aren't assumed: Brightline West, Toronto–Quebec City and Alberta's.
 - **Routes are straight lines or one detour,** and stations sit at each metro's centre of population. None of it is engineered.
 - **Busy lines' shorter waits** aren't credited to riders, and neither is income growth. Both would raise the returns.
-- **Some inputs came from search results or memory** rather than the original documents: the Canadian and Mexican
-  census figures ([`metros_foreign.csv`](data/zones/metros_foreign.csv) marks which), the UN projections, and today's train times.
+- **A few inputs are from memory, not a document:** today's train times and the 2014 Mexico City–Querétaro contract.
 
 ## Data
 
@@ -162,8 +161,9 @@ This is Texas Transit's model of how travellers choose between car, plane, bus a
 |---|---|
 | US trips | [NextGen NHTS 2022](https://nhts.ornl.gov/od/) origin-destination data (FHWA/ORNL) |
 | US growth | Census Bureau metro estimates 2010–2019 and 2023 National Population Projections |
-| Canadian and Mexican metro areas | 2021 and 2020 censuses, as quoted by Wikipedia and others |
-| Canadian and Mexican growth | UN World Population Prospects 2024, medium variant, as quoted by population sites |
+| Canadian metro areas | Statistics Canada, 2021 Census, as listed by [Wikipedia](https://en.wikipedia.org/wiki/List_of_census_metropolitan_areas_and_agglomerations_in_Canada) |
+| Mexican metro areas | [Metrópolis de México 2020](https://www.gob.mx/cms/uploads/sedatu/MM2020_06022024.pdf) (SEDATU, CONAPO, INEGI) |
+| Canadian and Mexican growth | [UN World Population Prospects 2024](https://population.un.org/wpp/), medium variant |
 | Canadians' trips to the US | [Statistics Canada, National Travel Survey 2019](https://www150.statcan.gc.ca/n1/daily-quotidien/201209/dq201209e-eng.htm) |
 | Mexican bus fares | [Telediario, 2024](https://www.telediario.mx/comunidad/autobus-de-cdmx-a-queretaro-cuanto-cuesta-en-2024) |
 | California's line | [Governor's office, December 2026](https://www.gov.ca.gov/2026/12/23/governor-newsom-advances-nations-first-high-speed-rail-into-next-phase-of-construction-with-track-installation/) |

@@ -6,8 +6,9 @@ US: the NextGen zones (metro areas split by state, and the rest of each state) a
 every metro area (CBSA) of at least STATION_POP people gets one station, at its zones' people-weighted
 centre. Canada and Mexico: metro areas of at least FOREIGN_POP people, each a zone and a station, placed at
 the city's point in Natural Earth's populated places. People: the census metro area (2021, 2020) from
-data/zones/metros_foreign.csv, or Natural Earth's own figure for the smaller cities it doesn't list. Cities
-within MERGE_KM of a bigger one, or inside its census metro area (INSIDE), belong to it.
+data/zones/metros_foreign.csv (Statistics Canada; Mexico's official Metrópolis de México 2020), or Natural
+Earth's own figure for the smaller cities they don't list. Cities within MERGE_KM of a bigger one, or inside
+its census metro area (INSIDE), belong to it, and a second metro area that close adds its people.
 
 Each US metro zone also gets its metro area's yearly growth 2010-2019 (Census estimates,
 data/raw/growth/cbsa-est2019-alldata.csv from www2.census.gov/programs-surveys/popest/datasets/2010-2019/metro/totals/),
@@ -38,7 +39,7 @@ SKIP_STATES = {"AK", "HI", "PR"}
 RENAME = {"Montréal": "Montreal", "Québec": "Quebec City", "León": "Leon", "Ciudad Juárez": "Ciudad Juarez",
           "Torreón": "Torreon", "San Luis Potosí": "San Luis Potosi", "Mérida": "Merida", "Querétaro": "Queretaro",
           "Culiacán": "Culiacan", "Cancún": "Cancun", "Tuxtla Gutiérrez": "Tuxtla Gutierrez",
-          "Trois-Rivières": "Trois-Rivieres", "Mazatlán": "Mazatlan"}
+          "Trois-Rivières": "Trois-Rivieres", "Mazatlán": "Mazatlan", "Córdoba": "Cordoba"}
 
 # metro areas whose NextGen zone carries a smaller city's name
 CBSA_NAME = {"25540": "Hartford", "24340": "Grand Rapids", "49180": "Winston-Salem"}
@@ -130,9 +131,11 @@ def foreign():
     out = []
     for cc in ("CA", "MX"):
         kept = []
-        for pop, _, r, _ in sorted((c for c in cities if c[3] == cc), key=lambda c: -c[0]):
+        for pop, counted, r, _ in sorted((c for c in cities if c[3] == cc), key=lambda c: -c[0]):
             at = (r["LATITUDE"], r["LONGITUDE"])
-            if any(km(at, (k["lat"], k["lon"])) < MERGE_KM for k in kept):
+            home = next((k for k in kept if km(at, (k["lat"], k["lon"])) < MERGE_KM), None)
+            if home:
+                home["pop"] += pop if counted else 0    # a metro area of its own (Tlaxcala's, beside Puebla's)
                 continue
             name = RENAME.get(r["NAME"], r["NAME"])
             kept.append({"zone_id": f"{cc}_{name.replace(' ', '_')}", "station_id": f"{cc}_{name.replace(' ', '_')}",

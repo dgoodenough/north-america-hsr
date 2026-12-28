@@ -1,50 +1,81 @@
 name,country,state,pop,basis
-Toronto,CA,Ontario,6202225,census 2021
-Montréal,CA,Québec,4291732,census 2021
-Vancouver,CA,British Columbia,2642825,census 2021
-Ottawa,CA,Ontario,1488307,census 2021
-Calgary,CA,Alberta,1481806,census 2021
-Edmonton,CA,Alberta,1418118,census 2021
-Québec,CA,Québec,839311,census 2021
-Winnipeg,CA,Manitoba,834678,census 2021
-Hamilton,CA,Ontario,785184,census 2021
-Kitchener,CA,Ontario,575847,census 2021 (from memory: not confirmed by search)
-London,CA,Ontario,543551,census 2021
-Halifax,CA,Nova Scotia,465703,census 2021
-Windsor,CA,Ontario,422630,census 2021
-Oshawa,CA,Ontario,415311,census 2021
-Victoria,CA,British Columbia,397237,census 2021
-Saskatoon,CA,Saskatchewan,317480,census 2021
-Mexico City,MX,Distrito Federal,21436911,census 2020 (Metrópolis de México 2020)
-Monterrey,MX,Nuevo León,5341171,census 2020
-Guadalajara,MX,Jalisco,5286642,census 2020
-Puebla,MX,Puebla,3199530,census 2020
-Toluca,MX,México,2353924,census 2020
-Tijuana,MX,Baja California,2157853,census 2020
-León,MX,Guanajuato,1924771,census 2020
-Querétaro,MX,Querétaro,1594212,census 2020
-Ciudad Juárez,MX,Chihuahua,1512450,census 2020
-Torreón,MX,Coahuila,1434283,census 2020
-Mérida,MX,Yucatán,1316088,census 2020
-San Luis Potosí,MX,San Luis Potosí,1243980,census 2020
-Aguascalientes,MX,Aguascalientes,1140916,census 2020
-Cuernavaca,MX,Morelos,1121122,census 2020
-Mexicali,MX,Baja California,1049792,census 2020
-Saltillo,MX,Coahuila,1031779,census 2020
-Acapulco,MX,Guerrero,1018217,census 2020
-Culiacán,MX,Sinaloa,1003530,census 2020
-Morelia,MX,Michoacán,988704,census 2020
-Chihuahua,MX,Chihuahua,988065,census 2020
-Veracruz,MX,Veracruz,939046,census 2020 (from memory: not confirmed by search)
-Hermosillo,MX,Sonora,936263,census 2020
-Cancún,MX,Quintana Roo,934189,census 2020
-Tampico,MX,Tamaulipas,927379,census 2020
-Tuxtla Gutiérrez,MX,Chiapas,848274,census 2020
-Villahermosa,MX,Tabasco,833907,census 2020
-Xalapa,MX,Veracruz,798858,census 2020
-Oaxaca,MX,Oaxaca,709730,census 2020
-Reynosa,MX,Tamaulipas,704767,census 2020
-Durango,MX,Durango,688697,census 2020
-Celaya,MX,Guanajuato,684888,census 2020
-Pachuca,MX,Hidalgo,610753,census 2020
-Matamoros,MX,Tamaulipas,541979,census 2020
+Toronto,CA,Ontario,6202225,"Statistics Canada, 2021 Census (census metropolitan area)"
+Montréal,CA,Québec,4291732,"Statistics Canada, 2021 Census (census metropolitan area)"
+Vancouver,CA,British Columbia,2642825,"Statistics Canada, 2021 Census (census metropolitan area)"
+Ottawa,CA,Ontario,1488307,"Statistics Canada, 2021 Census (census metropolitan area)"
+Calgary,CA,Alberta,1481806,"Statistics Canada, 2021 Census (census metropolitan area)"
+Edmonton,CA,Alberta,1418118,"Statistics Canada, 2021 Census (census metropolitan area)"
+Québec,CA,Québec,839311,"Statistics Canada, 2021 Census (census metropolitan area)"
+Winnipeg,CA,Manitoba,834678,"Statistics Canada, 2021 Census (census metropolitan area)"
+Hamilton,CA,Ontario,785184,"Statistics Canada, 2021 Census (census metropolitan area)"
+Kitchener,CA,Ontario,575847,"Statistics Canada, 2021 Census (census metropolitan area)"
+London,CA,Ontario,543551,"Statistics Canada, 2021 Census (census metropolitan area)"
+Halifax,CA,Nova Scotia,465703,"Statistics Canada, 2021 Census (census metropolitan area)"
+Windsor,CA,Ontario,422630,"Statistics Canada, 2021 Census (census metropolitan area)"
+Oshawa,CA,Ontario,415311,"Statistics Canada, 2021 Census (census metropolitan area)"
+Victoria,CA,British Columbia,397237,"Statistics Canada, 2021 Census (census metropolitan area)"
+Saskatoon,CA,Saskatchewan,317480,"Statistics Canada, 2021 Census (census metropolitan area)"
+Mexico City,MX,Distrito Federal,21436911,"Metrópolis de México 2020 (SEDATU, CONAPO, INEGI), 09.1.01"
+Monterrey,MX,Nuevo León,5322117,"Metrópolis de México 2020 (SEDATU, CONAPO, INEGI), 19.1.01"
+Guadalajara,MX,Jalisco,5110617,"Metrópolis de México 2020 (SEDATU, CONAPO, INEGI), 14.1.01"
+Puebla,MX,Puebla,2776893,"Metrópolis de México 2020 (SEDATU, CONAPO, INEGI), 21.1.01"
+Toluca,MX,México,2353924,"Metrópolis de México 2020 (SEDATU, CONAPO, INEGI), 15.1.01"
+Tijuana,MX,Baja California,2049413,"Metrópolis de México 2020 (SEDATU, CONAPO, INEGI), 02.1.01"
+León,MX,Guanajuato,1935928,"Metrópolis de México 2020 (SEDATU, CONAPO, INEGI), 11.1.02"
+Querétaro,MX,Querétaro,1530820,"Metrópolis de México 2020 (SEDATU, CONAPO, INEGI), 22.1.01"
+Ciudad Juárez,MX,Chihuahua,1512450,"Metrópolis de México 2020 (SEDATU, CONAPO, INEGI), 08.2.03"
+Torreón,MX,Coahuila,1375248,"Metrópolis de México 2020 (SEDATU, CONAPO, INEGI), 05.1.01"
+Mérida,MX,Yucatán,1324771,"Metrópolis de México 2020 (SEDATU, CONAPO, INEGI), 31.1.01"
+San Luis Potosí,MX,San Luis Potosí,1243980,"Metrópolis de México 2020 (SEDATU, CONAPO, INEGI), 24.1.01"
+Aguascalientes,MX,Aguascalientes,1140916,"Metrópolis de México 2020 (SEDATU, CONAPO, INEGI), 01.1.01"
+Cuernavaca,MX,Morelos,1121122,"Metrópolis de México 2020 (SEDATU, CONAPO, INEGI), 17.1.02"
+Mexicali,MX,Baja California,1049792,"Metrópolis de México 2020 (SEDATU, CONAPO, INEGI), 02.2.03"
+Saltillo,MX,Coahuila,1031779,"Metrópolis de México 2020 (SEDATU, CONAPO, INEGI), 05.1.04"
+Culiacán,MX,Sinaloa,1003530,"Metrópolis de México 2020 (SEDATU, CONAPO, INEGI), 25.2.01"
+Morelia,MX,Michoacán,988704,"Metrópolis de México 2020 (SEDATU, CONAPO, INEGI), 16.1.02"
+Chihuahua,MX,Chihuahua,988065,"Metrópolis de México 2020 (SEDATU, CONAPO, INEGI), 08.1.01"
+Hermosillo,MX,Sonora,936263,"Metrópolis de México 2020 (SEDATU, CONAPO, INEGI), 26.2.03"
+Cancún,MX,Quintana Roo,934189,"Metrópolis de México 2020 (SEDATU, CONAPO, INEGI), 23.1.01"
+Tampico,MX,Tamaulipas,927379,"Metrópolis de México 2020 (SEDATU, CONAPO, INEGI), 28.1.02"
+Veracruz,MX,Veracruz,882011,"Metrópolis de México 2020 (SEDATU, CONAPO, INEGI), 30.1.06"
+Tuxtla Gutiérrez,MX,Chiapas,848274,"Metrópolis de México 2020 (SEDATU, CONAPO, INEGI), 07.1.02"
+Reynosa,MX,Tamaulipas,837251,"Metrópolis de México 2020 (SEDATU, CONAPO, INEGI), 28.1.01"
+Villahermosa,MX,Tabasco,833907,"Metrópolis de México 2020 (SEDATU, CONAPO, INEGI), 27.1.01"
+Xalapa,MX,Veracruz,798858,"Metrópolis de México 2020 (SEDATU, CONAPO, INEGI), 30.1.07"
+Acapulco,MX,Guerrero,779566,"Metrópolis de México 2020 (SEDATU, CONAPO, INEGI), 12.2.02"
+Oaxaca,MX,Oaxaca,744912,"Metrópolis de México 2020 (SEDATU, CONAPO, INEGI), 20.1.01"
+Durango,MX,Durango,688697,"Metrópolis de México 2020 (SEDATU, CONAPO, INEGI), 10.2.01"
+Celaya,MX,Guanajuato,684888,"Metrópolis de México 2020 (SEDATU, CONAPO, INEGI), 11.1.01"
+Tlaxcala,MX,Tlaxcala,674510,"Metrópolis de México 2020 (SEDATU, CONAPO, INEGI), 29.1.01"
+Pachuca,MX,Hidalgo,610753,"Metrópolis de México 2020 (SEDATU, CONAPO, INEGI), 13.1.01"
+Irapuato,MX,Guanajuato,592953,"Metrópolis de México 2020 (SEDATU, CONAPO, INEGI), 11.2.04"
+Matamoros,MX,Tamaulipas,541979,"Metrópolis de México 2020 (SEDATU, CONAPO, INEGI), 28.2.04"
+Mazatlán,MX,Sinaloa,501441,"Metrópolis de México 2020 (SEDATU, CONAPO, INEGI), 25.2.03"
+Tepic,MX,Nayarit,491153,"Metrópolis de México 2020 (SEDATU, CONAPO, INEGI), 18.1.01"
+Puerto Vallarta,MX,Jalisco,479471,"Metrópolis de México 2020 (SEDATU, CONAPO, INEGI), 14.1.02"
+Orizaba,MX,Veracruz,468923,"Metrópolis de México 2020 (SEDATU, CONAPO, INEGI), 30.1.04"
+Los Mochis,MX,Sinaloa,459310,"Metrópolis de México 2020 (SEDATU, CONAPO, INEGI), 25.2.02"
+Ensenada,MX,Baja California,443807,"Metrópolis de México 2020 (SEDATU, CONAPO, INEGI), 02.2.02"
+Ciudad Obregon,MX,Sonora,436484,"Metrópolis de México 2020 (SEDATU, CONAPO, INEGI), 26.2.02"
+Nuevo Laredo,MX,Tamaulipas,425058,"Metrópolis de México 2020 (SEDATU, CONAPO, INEGI), 28.2.05"
+Zacatecas,MX,Zacatecas,405285,"Metrópolis de México 2020 (SEDATU, CONAPO, INEGI), 32.1.01"
+Tapachula,MX,Chiapas,400606,"Metrópolis de México 2020 (SEDATU, CONAPO, INEGI), 07.1.01"
+Monclova,MX,Coahuila,374247,"Metrópolis de México 2020 (SEDATU, CONAPO, INEGI), 05.1.02"
+Tehuacan,MX,Puebla,357621,"Metrópolis de México 2020 (SEDATU, CONAPO, INEGI), 21.1.03"
+Uruapan,MX,Michoacán,356786,"Metrópolis de México 2020 (SEDATU, CONAPO, INEGI), 16.2.04"
+Coatzacoalcos,MX,Veracruz,355738,"Metrópolis de México 2020 (SEDATU, CONAPO, INEGI), 30.1.01"
+Ciudad Victoria,MX,Tamaulipas,349688,"Metrópolis de México 2020 (SEDATU, CONAPO, INEGI), 28.2.03"
+Córdoba,MX,Veracruz,340564,"Metrópolis de México 2020 (SEDATU, CONAPO, INEGI), 30.1.02"
+Poza Rica de Hidalgo,MX,Veracruz,337199,"Metrópolis de México 2020 (SEDATU, CONAPO, INEGI), 30.1.05"
+Chilpancingo,MX,Guerrero,336480,"Metrópolis de México 2020 (SEDATU, CONAPO, INEGI), 12.1.01"
+Colima,MX,Colima,328471,"Metrópolis de México 2020 (SEDATU, CONAPO, INEGI), 06.1.01"
+Minatitlán,MX,Veracruz,320559,"Metrópolis de México 2020 (SEDATU, CONAPO, INEGI), 30.1.03"
+Campeche,MX,Campeche,294077,"Metrópolis de México 2020 (SEDATU, CONAPO, INEGI), 04.2.01"
+La Paz,MX,Baja California Sur,292241,"Metrópolis de México 2020 (SEDATU, CONAPO, INEGI), 03.2.01"
+Zamora,MX,Michoacán,273641,"Metrópolis de México 2020 (SEDATU, CONAPO, INEGI), 16.1.03"
+Nogales,MX,Sonora,264782,"Metrópolis de México 2020 (SEDATU, CONAPO, INEGI), 26.2.04"
+Chetumal,MX,Quintana Roo,233648,"Metrópolis de México 2020 (SEDATU, CONAPO, INEGI), 23.2.02"
+Delicias,MX,Chihuahua,212135,"Metrópolis de México 2020 (SEDATU, CONAPO, INEGI), 08.1.02"
+Piedras Negras,MX,Coahuila,209456,"Metrópolis de México 2020 (SEDATU, CONAPO, INEGI), 05.1.03"
+Guaymas,MX,Sonora,208294,"Metrópolis de México 2020 (SEDATU, CONAPO, INEGI), 26.1.01"
+Guanajuato,MX,Guanajuato,194500,"Metrópolis de México 2020 (SEDATU, CONAPO, INEGI), 11.2.03"

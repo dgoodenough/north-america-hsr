@@ -1,12 +1,13 @@
 # North America High-Speed Rail
 
+**Map:** [dgoodenough.github.io/north-america-hsr](https://dgoodenough.github.io/north-america-hsr/).
+It has a year slider, four budgets, a trip planner, a "when does my city get a train?" lookup, and a view of how
+sure each line is.
+
 Which high-speed lines the United States, Canada and Mexico could build, in what order, and what they would
 return. It is built from the intercity model of [Texas Transit](https://github.com/dgoodenough/texas-transit).
 The biggest cities take turns, each building its best line out from its own network, from one yearly budget to 2100.
 
-**Map:** [dgoodenough.github.io/north-america-hsr](https://dgoodenough.github.io/north-america-hsr/).
-It has a year slider, four budgets, a trip planner, a "when does my city get a train?" lookup, and a view of how
-sure each line is.
 **Tables:** [`study/results.md`](study/results.md). **Review that led to this version:** [`study/review.md`](study/review.md).
 
 ## What it finds
@@ -171,3 +172,7 @@ This is Texas Transit's model of how travellers choose between car, plane, bus a
 | Coastline, lakes, city points | [Natural Earth](https://www.naturalearthdata.com/) (public domain) |
 | Travellers' choices, costs, benefits | [Texas Transit](https://github.com/dgoodenough/texas-transit) |
 | Map | Esri Canvas basemaps; [Leaflet](https://leafletjs.com/) |
+
+## License
+
+[MIT](LICENSE). Covers the code and my own network data, not the third-party datasets or basemaps.

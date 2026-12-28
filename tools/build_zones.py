@@ -4,9 +4,10 @@
 
 US: the NextGen zones (metro areas split by state, and the rest of each state) are the demand zones;
 every metro area (CBSA) of at least STATION_POP people gets one station, at its zones' people-weighted
-centre. Canada and Mexico: cities from Natural Earth's populated places (POP_MAX, its urban-area
-population, about 2015-2020) of at least FOREIGN_POP people, each a zone and a station; cities within
-MERGE_KM of a bigger one are folded into it (Nezahualcóyotl into Mexico City).
+centre. Canada and Mexico: metro areas of at least FOREIGN_POP people, each a zone and a station, placed at
+the city's point in Natural Earth's populated places. People: the census metro area (2021, 2020) from
+data/zones/metros_foreign.csv, or Natural Earth's own figure for the smaller cities it doesn't list. Cities
+within MERGE_KM of a bigger one, or inside its census metro area (INSIDE), belong to it.
 
 Each US metro zone also gets its metro area's yearly growth 2010-2019 (Census estimates,
 data/raw/growth/cbsa-est2019-alldata.csv from www2.census.gov/programs-surveys/popest/datasets/2010-2019/metro/totals/),
@@ -32,7 +33,7 @@ from na.geo import km  # noqa: E402
 STATION_POP = 200_000     # US metro areas with a station
 FOREIGN_POP = 250_000     # Canadian and Mexican cities with a station
 MERGE_KM = 35
-MAJOR_POP = 1_000_000     # a downtown terminal with an urban approach (na/costs.py)
+MAJOR_POP = 1_000_000     # a downtown terminal with an urban approach (na/model.link_capital)
 SKIP_STATES = {"AK", "HI", "PR"}
 RENAME = {"Montréal": "Montreal", "Québec": "Quebec City", "León": "Leon", "Ciudad Juárez": "Ciudad Juarez",
           "Torreón": "Torreon", "San Luis Potosí": "San Luis Potosi", "Mérida": "Merida", "Querétaro": "Queretaro",
@@ -84,6 +85,8 @@ def us():
     return zones, stations
 
 
+INSIDE = {("Zumpango", "MX")}            # in Mexico City's metro area, but more than MERGE_KM from its centre
+PHANTOM = {("Mazatlán", "Sonora")}       # Natural Earth puts a second Mazatlán of 500,000 in the desert
 PLACE_POP = 50_000         # smaller Canadian and Mexican towns: destinations only (na/model.demand)
 
 
@@ -107,27 +110,34 @@ def places(cities):
 
 
 def foreign():
+    with open(os.path.join(ROOT, "data", "zones", "metros_foreign.csv"), encoding="utf-8") as f:
+        census = {(r["name"], r["country"], r["state"]): int(r["pop"]) for r in csv.DictReader(f)}
     z = zipfile.ZipFile(os.path.join(ROOT, "data", "raw", "ne_10m_populated_places.zip"))
     rd = shapefile.Reader(**{k: io.BytesIO(z.read(f"ne_10m_populated_places.{k}")) for k in ("shp", "dbf", "shx")})
     fields = [x[0] for x in rd.fields[1:]]
-    rows = [dict(zip(fields, rec)) for rec in rd.records()]
+    cities, found = [], set()
+    for rec in rd.records():
+        r = dict(zip(fields, rec))
+        cc = {"CAN": "CA", "MEX": "MX"}.get(r["ADM0_A3"])
+        if not cc or (r["NAME"], cc) in INSIDE or (r["NAME"], r["ADM1NAME"]) in PHANTOM:
+            continue
+        key = (r["NAME"], cc, r["ADM1NAME"])
+        found.add(key)
+        pop = census.get(key, int(r["POP_MAX"]))
+        if pop >= FOREIGN_POP:
+            cities.append((pop, key in census, r, cc))
+    assert not set(census) - found, f"census metros with no Natural Earth point: {set(census) - found}"
     out = []
-    for c, cc in (("CAN", "CA"), ("MEX", "MX")):
-        cities = sorted((r for r in rows if r["ADM0_A3"] == c and r["POP_MAX"] >= FOREIGN_POP), key=lambda r: -r["POP_MAX"])
+    for cc in ("CA", "MX"):
         kept = []
-        for r in cities:
+        for pop, _, r, _ in sorted((c for c in cities if c[3] == cc), key=lambda c: -c[0]):
             at = (r["LATITUDE"], r["LONGITUDE"])
-            if any(r["NAME"] == k["src"] for k in kept):
-                continue
-            near = next((k for k in kept if km(at, (k["lat"], k["lon"])) < MERGE_KM), None)
-            if near:
-                near["pop"] += r["POP_MAX"]
+            if any(km(at, (k["lat"], k["lon"])) < MERGE_KM for k in kept):
                 continue
             name = RENAME.get(r["NAME"], r["NAME"])
             kept.append({"zone_id": f"{cc}_{name.replace(' ', '_')}", "station_id": f"{cc}_{name.replace(' ', '_')}",
-                         "name": name, "country": cc, "state": r["ADM1NAME"], "trend": "",
-                         "pop": int(r["POP_MAX"]), "lat": round(at[0], 4),
-                         "lon": round(at[1], 4), "src": r["NAME"]})
+                         "name": name, "country": cc, "state": r["ADM1NAME"], "trend": "", "pop": pop,
+                         "lat": round(at[0], 4), "lon": round(at[1], 4)})
         out += kept
     return out
 

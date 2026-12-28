@@ -10,16 +10,16 @@
 <style>
 :root{
   --bg:#f3f4f1; --surface:#fbfbf9; --ink:#1d2421; --muted:#5d6762; --rule:#d5d9d3; --focus:#1f5fbf;
-  --d0:#7f0d0d; --d1:#c62a1c; --d2:#ea6a1f; --d3:#eda12c; --d4:#c9b25a; --later:#a9b1ac; --hl:#1f5fbf;
+  --d0:#7f0d0d; --d1:#c62a1c; --d2:#ea6a1f; --d3:#eda12c; --d4:#c9b25a; --later:#a9b1ac; --s5:#14532d; --s4:#3f7d3a; --s3:#8a9a2b; --s2:#c98a1b; --s1:#c0392b; --hl:#1f5fbf;
   --display:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
   --body:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
   color-scheme:light}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
   --bg:#141917; --surface:#1b211f; --ink:#e6ebe8; --muted:#9ba6a0; --rule:#2e3633; --focus:#6aa3ff;
-  --d0:#ff8f7a; --d1:#ff5c3d; --d2:#f08a2a; --d3:#e5b53d; --d4:#a89a5c; --later:#4d5652; --hl:#6aa3ff; color-scheme:dark}}
+  --d0:#ff8f7a; --d1:#ff5c3d; --d2:#f08a2a; --d3:#e5b53d; --d4:#a89a5c; --later:#4d5652; --s5:#7ddc9a; --s4:#a8d65c; --s3:#d9cf4a; --s2:#f0a23a; --s1:#ff7a66; --hl:#6aa3ff; color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#141917; --surface:#1b211f; --ink:#e6ebe8; --muted:#9ba6a0; --rule:#2e3633; --focus:#6aa3ff;
-  --d0:#ff8f7a; --d1:#ff5c3d; --d2:#f08a2a; --d3:#e5b53d; --d4:#a89a5c; --later:#4d5652; --hl:#6aa3ff; color-scheme:dark}
+  --d0:#ff8f7a; --d1:#ff5c3d; --d2:#f08a2a; --d3:#e5b53d; --d4:#a89a5c; --later:#4d5652; --s5:#7ddc9a; --s4:#a8d65c; --s3:#d9cf4a; --s2:#f0a23a; --s1:#ff7a66; --hl:#6aa3ff; color-scheme:dark}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:14px/1.45 var(--body)}
 #app{display:flex;height:100%;height:100dvh}
@@ -56,6 +56,8 @@ td.n,th.n{text-align:right}
 tr.p{cursor:pointer} tr.p:hover td,tr.p.on td{background:color-mix(in srgb,var(--focus) 12%,transparent)}
 tr.p.later td{color:var(--muted)}
 .list{max-height:340px;overflow-y:auto}
+.row{display:flex;gap:14px;flex-wrap:wrap}
+.answer{font-size:13px;margin:6px 0 0}.answer b{font:700 18px/1.1 var(--display)}
 .note{font-size:12px;color:var(--muted);margin:6px 0}
 #toggle{display:none}
 .leaflet-container{font:13px var(--body);background:var(--bg)}
@@ -71,6 +73,8 @@ tr.p.later td{color:var(--muted)}
   #panel.closed .body{display:none}
   #toggle{display:inline-block;float:right;font:600 12px var(--body);border:1px solid var(--rule);background:transparent;color:var(--ink);border-radius:6px;padding:4px 8px}
   h1{font-size:22px}
+  #toggle,.year button,.seg button,select{min-height:40px}
+  label.t{min-height:32px}
 }
 .leaflet-pane,.leaflet-tile,.leaflet-marker-icon,.leaflet-marker-shadow,.leaflet-tile-container,.leaflet-pane > svg,.leaflet-pane > canvas,.leaflet-zoom-box,.leaflet-image-layer,.leaflet-layer {position: absolute;left: 0;top: 0;}.leaflet-container {overflow: hidden;}.leaflet-tile,.leaflet-marker-icon,.leaflet-marker-shadow {-webkit-user-select: none;-moz-user-select: none;user-select: none;-webkit-user-drag: none;}.leaflet-tile::selection {background: transparent;}.leaflet-safari .leaflet-tile {image-rendering: -webkit-optimize-contrast;}.leaflet-safari .leaflet-tile-container {width: 1600px;height: 1600px;-webkit-transform-origin: 0 0;}.leaflet-marker-icon,.leaflet-marker-shadow {display: block;}.leaflet-container .leaflet-overlay-pane svg {max-width: none !important;max-height: none !important;}.leaflet-container .leaflet-marker-pane img,.leaflet-container .leaflet-shadow-pane img,.leaflet-container .leaflet-tile-pane img,.leaflet-container img.leaflet-image-layer,.leaflet-container .leaflet-tile {max-width: none !important;max-height: none !important;width: auto;padding: 0;}.leaflet-container img.leaflet-tile {mix-blend-mode: plus-lighter;}.leaflet-container.leaflet-touch-zoom {-ms-touch-action: pan-x pan-y;touch-action: pan-x pan-y;}.leaflet-container.leaflet-touch-drag {-ms-touch-action: pinch-zoom;touch-action: none;touch-action: pinch-zoom;}.leaflet-container.leaflet-touch-drag.leaflet-touch-zoom {-ms-touch-action: none;touch-action: none;}.leaflet-container {-webkit-tap-highlight-color: transparent;}.leaflet-container a {-webkit-tap-highlight-color: rgba(51, 181, 229, 0.4);}.leaflet-tile {filter: inherit;visibility: hidden;}.leaflet-tile-loaded {visibility: inherit;}.leaflet-zoom-box {width: 0;height: 0;-moz-box-sizing: border-box;box-sizing: border-box;z-index: 800;}.leaflet-overlay-pane svg {-moz-user-select: none;}.leaflet-pane         { z-index: 400; }.leaflet-tile-pane    { z-index: 200; }.leaflet-overlay-pane { z-index: 400; }.leaflet-shadow-pane  { z-index: 500; }.leaflet-marker-pane  { z-index: 600; }.leaflet-tooltip-pane   { z-index: 650; }.leaflet-popup-pane   { z-index: 700; }.leaflet-map-pane canvas { z-index: 100; }.leaflet-map-pane svg    { z-index: 200; }.leaflet-vml-shape {width: 1px;height: 1px;}.lvml {behavior: url(#default#VML);display: inline-block;position: absolute;}.leaflet-control {position: relative;z-index: 800;pointer-events: visiblePainted;pointer-events: auto;}.leaflet-top,.leaflet-bottom {position: absolute;z-index: 1000;pointer-events: none;}.leaflet-top {top: 0;}.leaflet-right {right: 0;}.leaflet-bottom {bottom: 0;}.leaflet-left {left: 0;}.leaflet-control {float: left;clear: both;}.leaflet-right .leaflet-control {float: right;}.leaflet-top .leaflet-control {margin-top: 10px;}.leaflet-bottom .leaflet-control {margin-bottom: 10px;}.leaflet-left .leaflet-control {margin-left: 10px;}.leaflet-right .leaflet-control {margin-right: 10px;}.leaflet-fade-anim .leaflet-popup {opacity: 0;-webkit-transition: opacity 0.2s linear;-moz-transition: opacity 0.2s linear;transition: opacity 0.2s linear;}.leaflet-fade-anim .leaflet-map-pane .leaflet-popup {opacity: 1;}.leaflet-zoom-animated {-webkit-transform-origin: 0 0;-ms-transform-origin: 0 0;transform-origin: 0 0;}svg.leaflet-zoom-animated {will-change: transform;}.leaflet-zoom-anim .leaflet-zoom-animated {-webkit-transition: -webkit-transform 0.25s cubic-bezier(0,0,0.25,1);-moz-transition:    -moz-transform 0.25s cubic-bezier(0,0,0.25,1);transition:         transform 0.25s cubic-bezier(0,0,0.25,1);}.leaflet-zoom-anim .leaflet-tile,.leaflet-pan-anim .leaflet-tile {-webkit-transition: none;-moz-transition: none;transition: none;}.leaflet-zoom-anim .leaflet-zoom-hide {visibility: hidden;}.leaflet-interactive {cursor: pointer;}.leaflet-grab {cursor: -webkit-grab;cursor:    -moz-grab;cursor:         grab;}.leaflet-crosshair,.leaflet-crosshair .leaflet-interactive {cursor: crosshair;}.leaflet-popup-pane,.leaflet-control {cursor: auto;}.leaflet-dragging .leaflet-grab,.leaflet-dragging .leaflet-grab .leaflet-interactive,.leaflet-dragging .leaflet-marker-draggable {cursor: move;cursor: -webkit-grabbing;cursor:    -moz-grabbing;cursor:         grabbing;}.leaflet-marker-icon,.leaflet-marker-shadow,.leaflet-image-layer,.leaflet-pane > svg path,.leaflet-tile-container {pointer-events: none;}.leaflet-marker-icon.leaflet-interactive,.leaflet-image-layer.leaflet-interactive,.leaflet-pane > svg path.leaflet-interactive,svg.leaflet-image-layer.leaflet-interactive path {pointer-events: visiblePainted;pointer-events: auto;}.leaflet-container {background: #ddd;outline-offset: 1px;}.leaflet-container a {color: #0078A8;}.leaflet-zoom-box {border: 2px dotted #38f;background: rgba(255,255,255,0.5);}.leaflet-container {font-family: "Helvetica Neue", Arial, Helvetica, sans-serif;font-size: 12px;font-size: 0.75rem;line-height: 1.5;}.leaflet-bar {box-shadow: 0 1px 5px rgba(0,0,0,0.65);border-radius: 4px;}.leaflet-bar a {background-color: #fff;border-bottom: 1px solid #ccc;width: 26px;height: 26px;line-height: 26px;display: block;text-align: center;text-decoration: none;color: black;}.leaflet-bar a,.leaflet-control-layers-toggle {background-position: 50% 50%;background-repeat: no-repeat;display: block;}.leaflet-bar a:hover,.leaflet-bar a:focus {background-color: #f4f4f4;}.leaflet-bar a:first-child {border-top-left-radius: 4px;border-top-right-radius: 4px;}.leaflet-bar a:last-child {border-bottom-left-radius: 4px;border-bottom-right-radius: 4px;border-bottom: none;}.leaflet-bar a.leaflet-disabled {cursor: default;background-color: #f4f4f4;color: #bbb;}.leaflet-touch .leaflet-bar a {width: 30px;height: 30px;line-height: 30px;}.leaflet-touch .leaflet-bar a:first-child {border-top-left-radius: 2px;border-top-right-radius: 2px;}.leaflet-touch .leaflet-bar a:last-child {border-bottom-left-radius: 2px;border-bottom-right-radius: 2px;}.leaflet-control-zoom-in,.leaflet-control-zoom-out {font: bold 18px 'Lucida Console', Monaco, monospace;text-indent: 1px;}.leaflet-touch .leaflet-control-zoom-in, .leaflet-touch .leaflet-control-zoom-out  {font-size: 22px;}.leaflet-control-layers {box-shadow: 0 1px 5px rgba(0,0,0,0.4);background: #fff;border-radius: 5px;}.leaflet-control-layers-toggle {background-image: url(images/layers.png);width: 36px;height: 36px;}.leaflet-retina .leaflet-control-layers-toggle {background-image: url(images/layers-2x.png);background-size: 26px 26px;}.leaflet-touch .leaflet-control-layers-toggle {width: 44px;height: 44px;}.leaflet-control-layers .leaflet-control-layers-list,.leaflet-control-layers-expanded .leaflet-control-layers-toggle {display: none;}.leaflet-control-layers-expanded .leaflet-control-layers-list {display: block;position: relative;}.leaflet-control-layers-expanded {padding: 6px 10px 6px 6px;color: #333;background: #fff;}.leaflet-control-layers-scrollbar {overflow-y: scroll;overflow-x: hidden;padding-right: 5px;}.leaflet-control-layers-selector {margin-top: 2px;position: relative;top: 1px;}.leaflet-control-layers label {display: block;font-size: 13px;font-size: 1.08333em;}.leaflet-control-layers-separator {height: 0;border-top: 1px solid #ddd;margin: 5px -10px 5px -6px;}.leaflet-default-icon-path {background-image: url(images/marker-icon.png);}.leaflet-container .leaflet-control-attribution {background: #fff;background: rgba(255, 255, 255, 0.8);margin: 0;}.leaflet-control-attribution,.leaflet-control-scale-line {padding: 0 5px;color: #333;line-height: 1.4;}.leaflet-control-attribution a {text-decoration: none;}.leaflet-control-attribution a:hover,.leaflet-control-attribution a:focus {text-decoration: underline;}.leaflet-attribution-flag {display: inline !important;vertical-align: baseline !important;width: 1em;height: 0.6669em;}.leaflet-left .leaflet-control-scale {margin-left: 5px;}.leaflet-bottom .leaflet-control-scale {margin-bottom: 5px;}.leaflet-control-scale-line {border: 2px solid #777;border-top: none;line-height: 1.1;padding: 2px 5px 1px;white-space: nowrap;-moz-box-sizing: border-box;box-sizing: border-box;background: rgba(255, 255, 255, 0.8);text-shadow: 1px 1px #fff;}.leaflet-control-scale-line:not(:first-child) {border-top: 2px solid #777;border-bottom: none;margin-top: -2px;}.leaflet-control-scale-line:not(:first-child):not(:last-child) {border-bottom: 2px solid #777;}.leaflet-touch .leaflet-control-attribution,.leaflet-touch .leaflet-control-layers,.leaflet-touch .leaflet-bar {box-shadow: none;}.leaflet-touch .leaflet-control-layers,.leaflet-touch .leaflet-bar {border: 2px solid rgba(0,0,0,0.2);background-clip: padding-box;}.leaflet-popup {position: absolute;text-align: center;margin-bottom: 20px;}.leaflet-popup-content-wrapper {padding: 1px;text-align: left;border-radius: 12px;}.leaflet-popup-content {margin: 13px 24px 13px 20px;line-height: 1.3;font-size: 13px;font-size: 1.08333em;min-height: 1px;}.leaflet-popup-content p {margin: 17px 0;margin: 1.3em 0;}.leaflet-popup-tip-container {width: 40px;height: 20px;position: absolute;left: 50%;margin-top: -1px;margin-left: -20px;overflow: hidden;pointer-events: none;}.leaflet-popup-tip {width: 17px;height: 17px;padding: 1px;margin: -10px auto 0;pointer-events: auto;-webkit-transform: rotate(45deg);-moz-transform: rotate(45deg);-ms-transform: rotate(45deg);transform: rotate(45deg);}.leaflet-popup-content-wrapper,.leaflet-popup-tip {background: white;color: #333;box-shadow: 0 3px 14px rgba(0,0,0,0.4);}.leaflet-container a.leaflet-popup-close-button {position: absolute;top: 0;right: 0;border: none;text-align: center;width: 24px;height: 24px;font: 16px/24px Tahoma, Verdana, sans-serif;color: #757575;text-decoration: none;background: transparent;}.leaflet-container a.leaflet-popup-close-button:hover,.leaflet-container a.leaflet-popup-close-button:focus {color: #585858;}.leaflet-popup-scrolled {overflow: auto;}.leaflet-oldie .leaflet-popup-content-wrapper {-ms-zoom: 1;}.leaflet-oldie .leaflet-popup-tip {width: 24px;margin: 0 auto;-ms-filter: "progid:DXImageTransform.Microsoft.Matrix(M11=0.70710678, M12=0.70710678, M21=-0.70710678, M22=0.70710678)";filter: progid:DXImageTransform.Microsoft.Matrix(M11=0.70710678, M12=0.70710678, M21=-0.70710678, M22=0.70710678);}.leaflet-oldie .leaflet-control-zoom,.leaflet-oldie .leaflet-control-layers,.leaflet-oldie .leaflet-popup-content-wrapper,.leaflet-oldie .leaflet-popup-tip {border: 1px solid #999;}.leaflet-div-icon {background: #fff;border: 1px solid #666;}.leaflet-tooltip {position: absolute;padding: 6px;background-color: #fff;border: 1px solid #fff;border-radius: 3px;color: #222;white-space: nowrap;-webkit-user-select: none;-moz-user-select: none;-ms-user-select: none;user-select: none;pointer-events: none;box-shadow: 0 1px 3px rgba(0,0,0,0.4);}.leaflet-tooltip.leaflet-interactive {cursor: pointer;pointer-events: auto;}.leaflet-tooltip-top:before,.leaflet-tooltip-bottom:before,.leaflet-tooltip-left:before,.leaflet-tooltip-right:before {position: absolute;pointer-events: none;border: 6px solid transparent;background: transparent;content: "";}.leaflet-tooltip-bottom {margin-top: 6px;}.leaflet-tooltip-top {margin-top: -6px;}.leaflet-tooltip-bottom:before,.leaflet-tooltip-top:before {left: 50%;margin-left: -6px;}.leaflet-tooltip-top:before {bottom: 0;margin-bottom: -12px;border-top-color: #fff;}.leaflet-tooltip-bottom:before {top: 0;margin-top: -12px;margin-left: -6px;border-bottom-color: #fff;}.leaflet-tooltip-left {margin-left: -6px;}.leaflet-tooltip-right {margin-left: 6px;}.leaflet-tooltip-left:before,.leaflet-tooltip-right:before {top: 50%;margin-top: -6px;}.leaflet-tooltip-left:before {right: 0;margin-right: -12px;border-left-color: #fff;}.leaflet-tooltip-right:before {left: 0;margin-left: -12px;border-right-color: #fff;}@media print {.leaflet-control {-webkit-print-color-adjust: exact;print-color-adjust: exact;}}
 </style>
@@ -80,24 +84,33 @@ tr.p.later td{color:var(--muted)}
 <aside id="panel">
   <button id="toggle" type="button" aria-expanded="true">Hide controls</button>
   <h1>North America High-Speed Rail</h1>
-  <p class="sub">A high-speed network for the US, Canada and Mexico, built out from the biggest cities at a yearly budget, year by year to 2100.</p>
+  <p class="sub">Which high-speed lines the US, Canada and Mexico could build, year by year to 2100, starting from the biggest cities.</p>
   <div class="body">
   <div class="year"><output id="yo" for="yr">2050</output><button id="play" type="button">Play</button></div>
   <input id="yr" type="range" min="2027" max="2100" value="2050" aria-label="Year">
-  <h2>Budget a year</h2>
+  <dl id="stats"></dl>
+  <h2>Money each year</h2>
   <div class="seg" id="budget" role="group" aria-label="Budget"></div>
   <p class="note" id="bnote"></p>
-  <dl id="stats"></dl>
-  <h2>Map</h2>
-  <div class="legend" id="legend"></div>
-  <label class="t"><input type="checkbox" id="later" checked> Show lines still to come (dashed)</label>
-  <h2>Trip</h2>
+  <h2>When does my city get a train?</h2>
+  <select id="city" aria-label="City"></select>
+  <p class="answer" id="cityout" aria-live="polite"></p>
+  <h2>Plan a trip</h2>
   <select id="from" aria-label="From"></select>
   <select id="to" aria-label="To"></select>
   <div id="trip" aria-live="polite"></div>
-  <h2>Projects, in the order they start</h2>
-  <p class="note">The biggest cities take turns, biggest first, each building its best-value line out from its own network. Click a project to see it.</p>
-  <div class="list"><table><thead><tr><th class="n">#</th><th>Project</th><th class="n">Opens</th><th class="n">Ratio</th><th class="n">$B</th></tr></thead><tbody id="plist"></tbody></table></div>
+  <h2>Map</h2>
+  <div class="seg" id="colour" role="group" aria-label="Colour lines by">
+    <button type="button" data-c="year" aria-pressed="true">When it opens</button>
+    <button type="button" data-c="sure" aria-pressed="false">How sure it is</button></div>
+  <p class="note" id="cnote"></p>
+  <div class="legend" id="legend"></div>
+  <p class="note">Thicker lines carry more riders.</p>
+  <div class="row"><label class="t"><input type="checkbox" id="later" checked> Show lines still to come</label>
+  <label class="t"><input type="checkbox" id="miles"> Miles</label></div>
+  <h2>Lines, in the order they start</h2>
+  <p class="note">"Returns" is dollars of benefit for each dollar spent. Click a line to see it.</p>
+  <div class="list"><table><thead><tr><th class="n">#</th><th>Line</th><th class="n">Opens</th><th class="n">Returns</th><th class="n">$B</th></tr></thead><tbody id="plist"></tbody></table></div>
   <h2>About</h2>
   <p class="note" id="about"></p>
   </div>
@@ -107,13 +120,21 @@ tr.p.later td{color:var(--muted)}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
 <script>
 const $ = id => document.getElementById(id);
-const BUDGETS = [["quarter", "Quarter"], ["half", "Half"], ["texas", "Texas rate"], ["double", "Double"]];
+const BUDGETS = [["quarter", "Quarter"], ["half", "Half"], ["texas", "Main plan"], ["double", "Double"]];
 const DECADES = [[2040, "--d0", "Open by 2040"], [2050, "--d1", "2040s"], [2060, "--d2", "2050s"], [2075, "--d3", "2060 to 2074"], [2101, "--d4", "2075 to 2100"]];
 const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
 const fmt = (x, d = 0) => x.toLocaleString("en-US", {maximumFractionDigits: d, minimumFractionDigits: d});
-const hm = m => `${Math.floor(m / 60)} h ${String(Math.round(m % 60)).padStart(2, "0")} min`;
+const hm = m => m < 60 ? `${Math.round(m)} min` : `${Math.floor(Math.round(m) / 60)} h ${String(Math.round(m) % 60).padStart(2, "0")} min`;
 const esc = t => String(t).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
-let D, P, budget = "texas", year = 2050, sel = null;
+const dist = km => $("miles").checked ? `${fmt(km / 1.609344)} miles` : `${fmt(km)} km`;
+let D, P, budget = "texas", year = 2050, sel = null, by = "year";
+
+// the address remembers the view, so a link shows someone else the same thing
+const hash = new URLSearchParams(location.hash.slice(1));
+function remember() {
+  const q = new URLSearchParams({y: year, b: budget, c: by, city: $("city").value, from: $("from").value, to: $("to").value});
+  try { history.replaceState(null, "", "#" + q); } catch (e) { /* a page opened from a file can't */ }
+}
 
 const panel = $("panel");
 $("toggle").addEventListener("click", e => {
@@ -129,39 +150,41 @@ const esri = n => `https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/$
 const ESRI = "Tiles &copy; Esri &mdash; Esri, HERE, Garmin, &copy; OpenStreetMap contributors";
 let base = null;
 function setBase() {
-  const t = document.documentElement.dataset.theme;
-  const dark = t === "dark" || (t !== "light" && matchMedia("(prefers-color-scheme: dark)").matches);
+  const dark = matchMedia("(prefers-color-scheme: dark)").matches;
   if (base) map.removeLayer(base);
   const b = dark ? ["World_Dark_Gray_Base", "World_Dark_Gray_Reference"] : ["World_Light_Gray_Base", "World_Light_Gray_Reference"];
   base = L.layerGroup([L.tileLayer(esri(b[0]), {attribution: ESRI, maxNativeZoom: 16}), L.tileLayer(esri(b[1]), {maxNativeZoom: 16, opacity: .7})]).addTo(map);
 }
 setBase();
-matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { setBase(); draw(); });
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => {
+  setBase();
+  for (const id in stLayers) stLayers[id].setStyle({color: css("--ink"), fillColor: css("--surface")});
+  if (D) draw();
+});
 
 const linkLayers = [], stLayers = {}, ST = {};
 const lrow = l => P.links[l.i];
-const openYear = l => { const r = lrow(l); return r ? P.projects[r.p - 1].open : null; };
-function colour(y) { for (const [lim, v] of DECADES) if (y < lim) return css(v); return css("--d4"); }
+const showSure = () => by === "sure" && budget === "texas";
+function colour(r) {
+  if (showSure()) return css(`--s${r.sure}`);
+  for (const [lim, v] of DECADES) if (r.open < lim) return css(v);
+  return css("--d4");
+}
+const width = r => 2 + 6 * Math.sqrt(r.load / P.most);
 
 function draw() {
   const later = $("later").checked;
   for (const {l, line} of linkLayers) {
-    const r = lrow(l), y = openYear(l), on = y != null && y <= year, hl = sel && r && sel === r.p;
-    if (!r) line.setStyle({opacity: 0});
-    else if (on) line.setStyle({color: hl ? css("--hl") : colour(y), weight: hl ? 6 : 4, opacity: 1, dashArray: null});
+    const r = lrow(l), on = r && r.open <= year, hl = sel && r && sel === r.p;
+    if (!r) line.setStyle({opacity: 0, interactive: false});
+    else if (on) line.setStyle({color: hl ? css("--hl") : colour(r), weight: width(r) + (hl ? 2 : 0), opacity: 1, dashArray: null});
     else if (later || hl) line.setStyle({color: hl ? css("--hl") : css("--later"), weight: hl ? 5 : 2, opacity: hl ? 1 : .9, dashArray: "4 5"});
     else line.setStyle({opacity: 0});
   }
-  const stOpen = {}, inPlan = new Set();
-  for (const l of D.links) {
-    const y = openYear(l);
-    if (y == null) continue;
-    for (const s of [l.a, l.b]) { inPlan.add(s); if (stOpen[s] == null || y < stOpen[s]) stOpen[s] = y; }
-  }
   const z = map.getZoom(), placed = [];
-  for (const s of [...D.stations].sort((a, b) => b.pop - a.pop)) {
-    const m = stLayers[s.id], y = stOpen[s.id], on = y != null && y <= year;
-    const vis = on ? 1 : (later && inPlan.has(s.id)) ? .5 : 0;
+  for (const s of D.order) {
+    const m = stLayers[s.id], y = P.first[s.id], on = y != null && y <= year;
+    const vis = on ? 1 : (later && y != null) ? .5 : 0;
     m.setStyle({opacity: vis, fillOpacity: on ? 1 : vis * .8, radius: s.major ? 4.5 : 3});
     const pt = map.latLngToContainerPoint([s.lat, s.lon]);
     const free = !placed.some(q => Math.abs(q.x - pt.x) < 70 && Math.abs(q.y - pt.y) < 15);
@@ -170,17 +193,26 @@ function draw() {
     if (show && !m.getTooltip()) m.bindTooltip(s.name, {permanent: true, direction: "right", className: "mlabel", offset: [5, 0]});
     if (!show && m.getTooltip()) m.unbindTooltip();
   }
-  stats(); table(); trip();
+  stats(); table(); trip(); city(); remember();
 }
 
 function stats() {
   const r = P.years.find(r => r.year === year), S = P.summary;
-  $("yo").textContent = year;
-  $("stats").innerHTML = `<dt>Track open</dt><dd>${fmt(r.km)} km</dd><dt>Stations</dt><dd>${r.stations}</dd>
-    <dt>Riders a year (${year} travel)</dt><dd>${fmt(r.riders, 0)}M</dd><dt>Spent so far</dt><dd>$${fmt(r.spent, 0)}B</dd>`;
-  $("bnote").textContent = `$${D.meta.budgets[budget]}B a year: ${S.projects} projects, ${fmt(S.km)} km, $${fmt(S.capital)}B. The last opens in ${S.done}.`;
+  $("yo").textContent = year; $("yr").value = year;
+  $("stats").innerHTML = `<dt>Track open</dt><dd>${dist(r.km)}</dd><dt>Cities with a station</dt><dd>${r.stations}</dd>
+    <dt>Riders that year</dt><dd>${fmt(r.riders)}M</dd><dt>Spent so far</dt><dd>$${fmt(r.spent)}B</dd>`;
+  $("bnote").textContent = `$${fmt(D.meta.budgets[budget])}B a year, all three countries together. It builds ${S.projects} lines for $${fmt(S.capital)}B, the last in ${S.done}, and returns $${S.return.toFixed(2)} for each dollar.`;
 }
-
+function legend() {
+  const sure = showSure(), n = D.meta.versions;
+  $("colour").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.c === by)));
+  $("cnote").textContent = by !== "sure" ? "" : sure
+    ? `The plan was rebuilt ${n - 1} more times with travellers keener or cooler on trains, and with dearer or cheaper lines. Colour shows how many of the ${n} versions build each line.`
+    : "Only the main plan was tested this way. Choose it above to see how sure each line is.";
+  const rows = sure ? [...Array(n)].map((_, i) => [`--s${n - i}`, i ? `${n - i} of ${n} versions` : `All ${n} versions`]) : DECADES.map(d => [d[1], d[2]]);
+  $("legend").innerHTML = rows.map(([v, t]) => `<span><i class="sw" style="border-color:var(${v})"></i>${t}</span>`).join("")
+    + `<span><i class="sw d" style="border-color:var(--later)"></i>Not open yet</span>`;
+}
 function table() {
   $("plist").querySelectorAll("tr").forEach(tr => {
     const p = P.projects[+tr.dataset.p - 1];
@@ -188,63 +220,74 @@ function table() {
     tr.classList.toggle("on", sel === p.n);
   });
 }
+const turn = p => p.hub === "rest of the continent" ? "Turn of places far from a big city" : p.hub ? `${p.hub}${p.hub.endsWith("s") ? "'" : "'s"} turn` : "Best left anywhere";
 function fillTable() {
   $("plist").innerHTML = P.projects.map(p => `<tr class="p" data-p="${p.n}" tabindex="0"><td class="n">${p.n}</td>
-    <td>${esc(p.name)}${p.hub ? `<br><span class="small">${esc(p.hub)}'s turn</span>` : ""}</td><td class="n">${p.open}</td>
-    <td class="n">${p.ratio.toFixed(2)}</td><td class="n">${fmt(p.capital, 0)}</td></tr>`).join("");
+    <td>${esc(p.name)}<br><span class="small">${esc(turn(p))}</span></td><td class="n">${p.open}</td>
+    <td class="n">$${p.ratio.toFixed(2)}</td><td class="n">${fmt(p.capital)}</td></tr>`).join("");
 }
 
-function graph() {
-  const g = {};
-  for (const l of D.links) {
-    const y = openYear(l);
-    if (y == null || y > year) continue;
-    const w = l.min + D.hsr.stop_min;
-    (g[l.a] ??= []).push([l.b, w]); (g[l.b] ??= []).push([l.a, w]);
-  }
-  return g;
-}
-function shortest(g, a, b) {
-  const dist = {[a]: 0}, prev = {}, done = new Set();
-  while (true) {
-    let u = null, du = Infinity;
-    for (const k in dist) if (!done.has(k) && dist[k] < du) { du = dist[k]; u = k; }
-    if (u == null) return null;
-    if (u === b) break;
-    done.add(u);
-    for (const [v, w] of g[u] || []) if (du + w < (dist[v] ?? Infinity)) { dist[v] = du + w; prev[v] = u; }
-  }
-  const path = [b]; while (path[0] !== a) path.unshift(prev[path[0]]);
-  return {min: dist[b] - D.hsr.stop_min, path};
-}
 function km(a, b) {
   const r = Math.PI / 180, dl = (b.lat - a.lat) * r, dn = (b.lon - a.lon) * r;
   const h = Math.sin(dl / 2) ** 2 + Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin(dn / 2) ** 2;
   return 12742 * Math.asin(Math.sqrt(h));
 }
+function city() {
+  const s = ST[$("city").value], y = P.first[s.id];
+  if (y != null) {
+    const far = y > year ? "" : " (open by the year shown)";
+    $("cityout").innerHTML = `<b>${y}</b>${far}`;
+    return;
+  }
+  const near = D.stations.filter(t => P.first[t.id] != null).map(t => [km(s, t), t]).sort((a, b) => a[0] - b[0])[0];
+  $("cityout").innerHTML = `<b>Not in this plan.</b> The nearest station is ${esc(near[1].name)}, ${dist(near[0])} away, open in ${P.first[near[1].id]}.`;
+}
+
+function graph() {
+  const g = {};
+  for (const l of D.links) {
+    const r = lrow(l);
+    if (!r || r.open > year) continue;
+    const w = l.min + D.stop_min;
+    (g[l.a] ??= []).push([l.b, w]); (g[l.b] ??= []).push([l.a, w]);
+  }
+  return g;
+}
+function shortest(g, a, b) {
+  const d = {[a]: 0}, prev = {}, done = new Set();
+  while (true) {
+    let u = null, du = Infinity;
+    for (const k in d) if (!done.has(k) && d[k] < du) { du = d[k]; u = k; }
+    if (u == null) return null;
+    if (u === b) break;
+    done.add(u);
+    for (const [v, w] of g[u] || []) if (du + w < (d[v] ?? Infinity)) { d[v] = du + w; prev[v] = u; }
+  }
+  const path = [b]; while (path[0] !== a) path.unshift(prev[path[0]]);
+  return {min: d[b] - D.stop_min, path};
+}
 function trip() {
   const a = $("from").value, b = $("to").value, out = $("trip");
-  if (!a || !b || a === b) { out.innerHTML = '<span class="small">Pick two stations.</span>'; return; }
+  if (a === b) { out.innerHTML = '<span class="small">Pick two different cities.</span>'; return; }
   const A = ST[a], B = ST[b], d = km(A, B), drive = d * 1.1 / 100 * 60 + 15;
   const r = shortest(graph(), a, b);
-  if (!r) { out.innerHTML = `<span class="small">Not connected by train in ${year}. Driving takes about ${hm(drive)}.</span>`; return; }
-  const fare = D.hsr.fare_fixed + D.hsr.fare_per_km * d * 1.15, stops = r.path.length - 2;
+  if (!r) { out.innerHTML = `<span class="small">Not connected by high-speed train in ${year}. Driving takes about ${hm(drive)}.</span>`; return; }
+  const f = D.fares, fare = (f.fixed + f.per_km * d * 1.15) * (f.factor[[A.country, B.country].sort().join("-")] ?? 1), stops = r.path.length - 2;
   out.innerHTML = `<div class="big">${hm(r.min)}</div><div>by train, station to station${stops ? `, ${stops} stop${stops > 1 ? "s" : ""} on the way` : ", nonstop"}.
-    About ${hm(drive)} by car. Fare about $${Math.round(fare / 5) * 5}.${r.min > 300 ? " <i>Over 5 hours: the model leaves trips this long to car and air.</i>" : ""}</div>`;
+    About ${hm(drive)} by car. Fare about $${Math.round(fare / 5) * 5}.${r.min > D.meta.ride_cap ? " <i>Few people ride this long; the plan doesn't count on them.</i>" : ""}</div>`;
 }
 
 function popLink(l) {
   const r = lrow(l); if (!r) return "";
   const p = P.projects[r.p - 1], A = ST[l.a], B = ST[l.b];
-  const ter = Object.entries(l.terrain).map(([k, v]) => `${k} ${fmt(v)}`).join(", ");
-  return `<div class="pop"><b>${esc(A.name)} &ndash; ${esc(B.name)}</b><br><span class="m">Project ${p.n}, ${esc(p.name)}${p.hub ? ` (${esc(p.hub)}'s turn)` : ""}</span><br>
-    Built ${p.start}&ndash;${p.open} &middot; ${fmt(l.km)} km &middot; ${hm(l.min)}<br>Terrain (km): ${ter}<br>
-    $${fmt(l.capital, 1)}B &middot; ${fmt(r.load)} riders a day in ${D.meta.load_year} &middot; trains every ${r.headway} min${r.double ? ", double-length" : ""}
+  const ter = Object.entries(l.terrain).map(([k, v]) => `${dist(v)} ${k}`).join(", ");
+  return `<div class="pop"><b>${esc(A.name)} &ndash; ${esc(B.name)}</b><br><span class="m">${p ? `Line ${p.n}, ${esc(p.name)}. ${esc(turn(p))}.` : "Already being built, with other money."}</span><br>
+    ${p ? `Built ${p.start} to ${p.open}` : `Opens ${r.open}`} &middot; ${dist(l.km)} &middot; ${hm(l.min)}${p ? ` &middot; $${fmt(l.capital, 1)}B` : ""}<br>Ground: ${ter}<br>
+    ${fmt(r.load)} riders a day in ${D.meta.load_year}, a train every ${r.headway} min${r.double ? " (double-length)" : ""}
+    ${r.sure ? `<br>Built in ${r.sure} of ${D.meta.versions} versions of the plan` : ""}
     ${l.border ? `<br><span class="m">Includes a ${l.border}-minute border check.</span>` : ""}</div>`;
 }
-function popSt(s) {
-  return `<div class="pop"><b>${esc(s.name)}</b> <span class="m">${esc(s.state)}, ${s.country}</span><br>${fmt(s.pop / 1e6, 1)}M people (2020)</div>`;
-}
+const popSt = s => `<div class="pop"><b>${esc(s.name)}</b> <span class="m">${esc(s.state)}, ${s.country}</span><br>${fmt(s.pop / 1e6, 1)}M people today<br>${P.first[s.id] != null ? `First line ${P.first[s.id]}` : "No line in this plan"}</div>`;
 
 function select(n) {
   sel = sel === n ? null : n;
@@ -254,27 +297,30 @@ function select(n) {
     if (ls.length) map.fitBounds(L.featureGroup(ls).getBounds(), {padding: [40, 40], maxZoom: 7});
   }
 }
-// the trip menus list the stations this plan builds, keeping the ones picked if it still builds them
+const option = s => `<option value="${s.id}">${esc(s.name)}${s.country !== "US" ? ` (${s.country})` : ""}</option>`;
+const byName = (list, n) => (list.find(s => s.name === n) || list[0]).id;
+// the trip menus list the cities this plan reaches, keeping the ones picked if it still does
 function fillStations() {
-  const used = new Set();
-  for (const l of D.links) if (P.links[l.i]) { used.add(l.a); used.add(l.b); }
-  const list = D.stations.filter(s => used.has(s.id)).sort((a, b) => a.name.localeCompare(b.name));
-  const opts = list.map(s => `<option value="${s.id}">${esc(s.name)}${s.country !== "US" ? ` (${s.country})` : ""}</option>`).join("");
+  const list = D.az.filter(s => P.first[s.id] != null), opts = list.map(option).join("");
   for (const [id, first] of [["from", "New York"], ["to", "Washington"]]) {
-    const was = $(id).value;
+    const was = $(id).value || hash.get(id);
     $(id).innerHTML = opts;
-    $(id).value = used.has(was) ? was : (list.find(s => s.name === first) || list[0]).id;
+    $(id).value = P.first[was] != null ? was : byName(list, first);
   }
 }
 function setPlan(b) {
-  budget = b; P = D.plans[b]; sel = null; fillStations();
+  budget = b; P = D.plans[b]; sel = null;
+  P.most = Math.max(...Object.values(P.links).map(r => r.load));
   $("budget").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", String(x.dataset.b === b)));
-  fillTable(); draw();
+  fillStations(); fillTable(); legend(); draw();
 }
 
 fetch("data/plan.json").then(r => r.json()).then(data => {
   D = data;
   for (const s of D.stations) ST[s.id] = s;
+  D.order = [...D.stations].sort((a, b) => b.pop - a.pop);
+  D.az = [...D.stations].sort((a, b) => a.name.localeCompare(b.name));
+  $("miles").checked = (navigator.language || "en-US").toLowerCase() === "en-us";
   for (const l of D.links) {
     const line = L.polyline(l.path, {renderer, weight: 4, lineCap: "round", lineJoin: "round"}).addTo(map);
     line.bindPopup(() => popLink(l));
@@ -284,34 +330,37 @@ fetch("data/plan.json").then(r => r.json()).then(data => {
     stLayers[s.id] = L.circleMarker([s.lat, s.lon], {renderer, radius: 3, color: css("--ink"), weight: 1.5, fillColor: css("--surface")})
       .bindPopup(() => popSt(s)).addTo(map);
   }
-  $("budget").innerHTML = BUDGETS.map(([k, n]) => `<button type="button" data-b="${k}" aria-pressed="${k === budget}">${n}<small>$${D.meta.budgets[k]}B</small></button>`).join("");
+  $("budget").innerHTML = BUDGETS.map(([k, n]) => `<button type="button" data-b="${k}">${n}<small>$${fmt(D.meta.budgets[k])}B</small></button>`).join("");
   $("budget").addEventListener("click", e => { const b = e.target.closest("button"); if (b) setPlan(b.dataset.b); });
-  $("legend").innerHTML = DECADES.map(([, v, n]) => `<span><i class="sw" style="border-color:var(${v})"></i>${n}</span>`).join("")
-    + `<span><i class="sw d" style="border-color:var(--later)"></i>Not open yet</span>`;
-  $("from").addEventListener("change", trip); $("to").addEventListener("change", trip);
-  $("plist").addEventListener("click", e => { const tr = e.target.closest("tr"); if (tr) select(+tr.dataset.p); });
-  $("plist").addEventListener("keydown", e => { if (e.key === "Enter") { const tr = e.target.closest("tr"); if (tr) select(+tr.dataset.p); } });
+  $("colour").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { by = b.dataset.c; legend(); draw(); } });
+  $("city").innerHTML = D.az.map(option).join("");
+  $("city").value = ST[hash.get("city")] ? hash.get("city") : byName(D.az, "Chicago");
+  for (const [id, f] of [["city", city], ["from", trip], ["to", trip]]) $(id).addEventListener("change", () => { f(); remember(); });
+  const pick = e => { const tr = e.target.closest("tr"); if (tr) select(+tr.dataset.p); };
+  $("plist").addEventListener("click", pick);
+  $("plist").addEventListener("keydown", e => { if (e.key === "Enter") pick(e); });
   const M = D.meta;
-  $("about").innerHTML = `Cities of ${M.hub_pop / 1e6} million people or more take turns, biggest first; at its turn a city builds its best line out from its own network,
-    if that line returns at least ${M.floor} in benefits for each dollar. Lines are valued at the travel of their own working life, as each metro area grows on its trend.
-    The budget is Texas Transit's high-speed spend, $${M.rate} a resident a year, across the three countries' ${Math.round(Object.values(M.people).reduce((a, b) => a + b) / 1e6)}M people.
-    Trips: the US Department of Transportation's NextGen travel survey, with today's trains kept as a mode the new ones improve on; Canadian and Mexican trips from a destination model fitted on US cities.
-    Mountain and water add cost and slow the trains. <a href="https://github.com/dgoodenough/north-america-hsr#readme">Method and caveats</a>.`;
-  setPlan(budget);
+  $("about").innerHTML = `The money is Texas Transit's high-speed spend, $${M.rate} a resident a year, across the three countries' ${Math.round(Object.values(M.people).reduce((a, b) => a + b) / 1e6)}M people.
+    Cities of ${M.hub_pop / 1e6} million or more take turns; at its turn a city builds its best line out from its own network.
+    A city's first line has to return at least $${M.first_line_floor.toFixed(2)} for each dollar, and later ones $${M.floor.toFixed(2)}.
+    Trips come from the US government's 2022 travel survey, and are estimated for Canada and Mexico.
+    <a href="https://github.com/dgoodenough/north-america-hsr#readme">How it works, and what it leaves out</a>.`;
+  if (+hash.get("y") >= 2027 && +hash.get("y") <= 2100) year = +hash.get("y");
+  if (hash.get("c") === "sure") by = "sure";
+  setPlan(D.plans[hash.get("b")] ? hash.get("b") : "texas");
   map.fitBounds(L.featureGroup(linkLayers.filter(x => lrow(x.l)).map(x => x.line)).getBounds(), {padding: [24, 24]});
-});
+}).catch(() => { $("bnote").textContent = "The plan's data didn't load. Try refreshing the page."; });
 $("yr").addEventListener("input", e => { year = +e.target.value; draw(); });
 $("later").addEventListener("change", draw);
+$("miles").addEventListener("change", draw);
 map.on("zoomend", () => D && draw());
 let timer = null;
-$("play").addEventListener("click", e => {
-  if (timer) { clearInterval(timer); timer = null; e.target.textContent = "Play"; return; }
+function stop() { clearInterval(timer); timer = null; $("play").textContent = "Play"; }
+$("play").addEventListener("click", () => {
+  if (timer) return stop();
   if (year >= 2100) year = 2026;
-  e.target.textContent = "Pause";
-  timer = setInterval(() => {
-    year += 1; $("yr").value = year; draw();
-    if (year >= 2100) { clearInterval(timer); timer = null; e.target.textContent = "Play"; }
-  }, 180);
+  $("play").textContent = "Pause";
+  timer = setInterval(() => { year += 1; draw(); if (year >= 2100) stop(); }, 180);
 });
 </script>
 </body>

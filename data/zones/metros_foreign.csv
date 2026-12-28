@@ -1,0 +1,50 @@
+name,country,state,pop,basis
+Toronto,CA,Ontario,6202225,census 2021
+Montréal,CA,Québec,4291732,census 2021
+Vancouver,CA,British Columbia,2642825,census 2021
+Ottawa,CA,Ontario,1488307,census 2021
+Calgary,CA,Alberta,1481806,census 2021
+Edmonton,CA,Alberta,1418118,census 2021
+Québec,CA,Québec,839311,census 2021
+Winnipeg,CA,Manitoba,834678,census 2021
+Hamilton,CA,Ontario,785184,census 2021
+Kitchener,CA,Ontario,575847,census 2021 (from memory: not confirmed by search)
+London,CA,Ontario,543551,census 2021
+Halifax,CA,Nova Scotia,465703,census 2021
+Windsor,CA,Ontario,422630,census 2021
+Oshawa,CA,Ontario,415311,census 2021
+Victoria,CA,British Columbia,397237,census 2021
+Saskatoon,CA,Saskatchewan,317480,census 2021
+Mexico City,MX,Distrito Federal,21436911,census 2020 (Metrópolis de México 2020)
+Monterrey,MX,Nuevo León,5341171,census 2020
+Guadalajara,MX,Jalisco,5286642,census 2020
+Puebla,MX,Puebla,3199530,census 2020
+Toluca,MX,México,2353924,census 2020
+Tijuana,MX,Baja California,2157853,census 2020
+León,MX,Guanajuato,1924771,census 2020
+Querétaro,MX,Querétaro,1594212,census 2020
+Ciudad Juárez,MX,Chihuahua,1512450,census 2020
+Torreón,MX,Coahuila,1434283,census 2020
+Mérida,MX,Yucatán,1316088,census 2020
+San Luis Potosí,MX,San Luis Potosí,1243980,census 2020
+Aguascalientes,MX,Aguascalientes,1140916,census 2020
+Cuernavaca,MX,Morelos,1121122,census 2020
+Mexicali,MX,Baja California,1049792,census 2020
+Saltillo,MX,Coahuila,1031779,census 2020
+Acapulco,MX,Guerrero,1018217,census 2020
+Culiacán,MX,Sinaloa,1003530,census 2020
+Morelia,MX,Michoacán,988704,census 2020
+Chihuahua,MX,Chihuahua,988065,census 2020
+Veracruz,MX,Veracruz,939046,census 2020 (from memory: not confirmed by search)
+Hermosillo,MX,Sonora,936263,census 2020
+Cancún,MX,Quintana Roo,934189,census 2020
+Tampico,MX,Tamaulipas,927379,census 2020
+Tuxtla Gutiérrez,MX,Chiapas,848274,census 2020
+Villahermosa,MX,Tabasco,833907,census 2020
+Xalapa,MX,Veracruz,798858,census 2020
+Oaxaca,MX,Oaxaca,709730,census 2020
+Reynosa,MX,Tamaulipas,704767,census 2020
+Durango,MX,Durango,688697,census 2020
+Celaya,MX,Guanajuato,684888,census 2020
+Pachuca,MX,Hidalgo,610753,census 2020
+Matamoros,MX,Tamaulipas,541979,census 2020

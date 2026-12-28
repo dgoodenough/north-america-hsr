@@ -1,0 +1,154 @@
+"""Checks that the model means what it says, and that what's published matches it.
+
+    python -m unittest discover tests        # about 15 seconds; needs only the files in git
+"""
+import json
+import os
+import re
+import sys
+import unittest
+
+import numpy as np
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, ROOT)
+from na import growth, plan  # noqa: E402
+from na.model import Model  # noqa: E402
+
+M = Model()
+NAME = {M.st[s]["name"]: i for i, s in enumerate(M.sid)}
+
+
+def route(*cities):
+    """The links of the fastest way through these cities."""
+    _, P = M.times(range(len(M.links)), paths=True)
+    out = set()
+    for a, b in zip(cities, cities[1:]):
+        a, b = NAME[a], NAME[b]
+        while b != a:
+            q = P[a, b]
+            out.add(next(i for i in range(len(M.links)) if {M.la[i], M.lb[i]} == {q, b}))
+            b = q
+    return out
+
+
+class Demand(unittest.TestCase):
+    def test_growth_keeps_trips_per_person_steady(self):
+        a, b, t, _ = M._all
+        pop = np.array([z["pop"] for z in M.zones], dtype=float)
+        for year in (2050, 2100):
+            f = growth.zone_factors(M.zones, M.p, year)
+            people = (pop * f).sum() / pop.sum()
+            trips = sum(M.trips_at(year).values()).sum() / sum(M.trips0.values()).sum()
+            self.assertAlmostEqual(trips / people, 1, delta=0.05)
+
+    def test_us_zones_add_up_to_the_national_projection(self):
+        us = [z for z in M.zones if z["country"] == "US"]
+        pop = np.array([z["pop"] for z in us], dtype=float)
+        path = M.p["growth"]["national_m"]["US"]
+        for year in (2040, 2100):
+            grown = (pop * growth.zone_factors(us, M.p, year)).sum() / pop.sum()
+            self.assertAlmostEqual(grown, path[str(year)] / path["2020"], places=6)
+
+    def test_canadians_cross_the_border_as_often_as_they_say(self):
+        c = np.array([z["country"] for z in M.zones])
+        from na.model import foreign_trips
+        trips, _ = foreign_trips(M.zones, M.p, M.fits["destinations"])
+        to_us = sum(t / 2 for (i, j), (_, t) in trips.items() if {c[i], c[j]} == {"CA", "US"})
+        home = sum(t for (i, j), (_, t) in trips.items() if c[i] == c[j] == "CA")
+        self.assertLess(to_us / (to_us + home), 0.15)   # 9% counting trips to towns without a station
+
+    def test_neighbouring_suburbs_are_not_intercity(self):
+        k = [k for k in range(len(M.sa)) if {M.sa[k], M.sb[k]} == {NAME["Los Angeles"], NAME["Riverside"]}]
+        self.assertLess(sum(M.trips0["work"][k] + M.trips0["nonwork"][k]), 600_000)    # 1.66M with the short ones
+
+
+class Lines(unittest.TestCase):
+    def test_new_trains_keep_todays_riders(self):
+        ev = M.evaluate(route("Boston", "New York", "Washington"), detail=True)
+        k = ev["ok"] & (M.trust == 1)
+        self.assertGreater(ev["pair_rail"][k].sum(), M.dem["rail0"][k].sum())
+
+    def test_every_rider_is_on_every_link_of_the_way(self):
+        L = route("Boston", "New York", "Washington")
+        ev = M.evaluate(L, detail=True)
+        _, P = M.times(L, paths=True)
+        by_hand = 0.0
+        for k in np.nonzero(ev["pair_rail"])[0]:
+            b = M.sb[k]
+            while b != M.sa[k]:
+                by_hand += ev["pair_rail"][k]
+                b = P[M.sa[k], b]
+        self.assertAlmostEqual(ev["load"].sum() / by_hand, 1, places=6)
+
+    def test_running_costs_seat_the_riders(self):
+        n, double, _ = M.trains(np.array([0.0, 20_000.0, 200_000.0]))
+        cp = M.p["costs"]
+        seats = 2 * n * cp["seats"] * (1 + double) * cp["load_factor"]
+        self.assertTrue((seats >= [0, 20_000 - 1e-6, 200_000 - 1e-6]).all())
+        self.assertEqual(n[0], cp["service_hours"])
+
+    def test_every_city_can_be_reached(self):
+        for a, b in (("Salt Lake City", "Denver"), ("Laredo", "San Antonio"), ("New York", "Los Angeles")):
+            self.assertTrue(route(a, b))
+
+
+class Published(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        with open(os.path.join(ROOT, "docs", "data", "plan.json"), encoding="utf-8") as f:
+            cls.D = json.load(f)
+        with open(os.path.join(ROOT, "README.md"), encoding="utf-8") as f:
+            cls.readme = f.read()
+        cls.hubs = {M.st[M.sid[h[0]]]["name"]: h for h in plan.hubs_of(M)}
+
+    def test_turns_are_spent_near_the_city(self):
+        for key, p in self.D["plans"].items():
+            for q in p["projects"]:
+                if q["hub"] in self.hubs:
+                    ends = set(M.la[q["links"]]) | set(M.lb[q["links"]])
+                    near = min(M.st_km[i, s] for i in self.hubs[q["hub"]] for s in ends)
+                    self.assertLessEqual(near, M.p["plan"]["hub_reach_km"], (key, q["name"], q["hub"]))
+
+    def test_small_cities_join_through_their_own_state(self):
+        for p in self.D["plans"].values():
+            for q in p["projects"]:
+                if len(q["links"]) == 1:
+                    a, b = (M.st[M.links[q["links"][0]][e]] for e in ("a", "b"))
+                    self.assertTrue("major" in (a["kind"], b["kind"]) or (a["country"], a["state"]) == (b["country"], b["state"])
+                                    or q["riders"] is not None and len(self._path_with(q["links"][0])) > 1, q["name"])
+
+    def _path_with(self, i):
+        return max((c for c in self._cands() if i in c), key=len)
+
+    _c = None
+
+    def _cands(self):
+        if Published._c is None:
+            Published._c = plan.candidates(M)
+        return Published._c
+
+    def test_no_year_spends_more_than_the_budget(self):
+        rate, _ = plan.per_resident_budget(M)
+        for key, share in (("quarter", .25), ("half", .5), ("texas", 1), ("double", 2)):
+            left = plan.allowance(M, rate * share)
+            for q in self.D["plans"][key]["projects"]:
+                for y in range(q["start"], q["open"]):
+                    left[y] -= q["capital"] * 1000 / (q["open"] - q["start"])
+            self.assertGreaterEqual(min(left.values()), -100)    # rounding
+
+    def test_the_readme_quotes_the_plan(self):
+        s = self.D["plans"]["texas"]["summary"]
+        for number in (f"{s['projects']} lines", f"{s['km']:,} km", f"{s['stations']} stations", f"${s['capital'] / 1000:.2f} trillion",
+                       f"${s['return']:.2f}", f"{s['km_in_every_version']:,} km"):
+            self.assertIn(number, self.readme)
+        for k, p in self.D["plans"].items():
+            x = p["summary"]
+            row = re.search(rf"\| \**\${self.D['meta']['budgets'][k]:.0f}B[^\n]*", self.readme)
+            self.assertTrue(row, k)
+            for number in (x["projects"], f"{x['km']:,}", x["done"], f"${x['return']:.2f}"):
+                self.assertIn(str(number), row[0], k)
+
+
+if __name__ == "__main__":
+    unittest.main()

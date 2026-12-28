@@ -172,3 +172,7 @@ This is Texas Transit's model of how travellers choose between car, plane, bus a
 | Coastline, lakes, city points | [Natural Earth](https://www.naturalearthdata.com/) (public domain) |
 | Travellers' choices, costs, benefits | [Texas Transit](https://github.com/dgoodenough/texas-transit) |
 | Map | Esri Canvas basemaps; [Leaflet](https://leafletjs.com/) |
+
+## License
+
+[MIT](LICENSE). Covers the code and my own network data, not the third-party datasets or basemaps.

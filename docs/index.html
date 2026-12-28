@@ -254,8 +254,20 @@ function select(n) {
     if (ls.length) map.fitBounds(L.featureGroup(ls).getBounds(), {padding: [40, 40], maxZoom: 7});
   }
 }
+// the trip menus list the stations this plan builds, keeping the ones picked if it still builds them
+function fillStations() {
+  const used = new Set();
+  for (const l of D.links) if (P.links[l.i]) { used.add(l.a); used.add(l.b); }
+  const list = D.stations.filter(s => used.has(s.id)).sort((a, b) => a.name.localeCompare(b.name));
+  const opts = list.map(s => `<option value="${s.id}">${esc(s.name)}${s.country !== "US" ? ` (${s.country})` : ""}</option>`).join("");
+  for (const [id, first] of [["from", "New York"], ["to", "Washington"]]) {
+    const was = $(id).value;
+    $(id).innerHTML = opts;
+    $(id).value = used.has(was) ? was : (list.find(s => s.name === first) || list[0]).id;
+  }
+}
 function setPlan(b) {
-  budget = b; P = D.plans[b]; sel = null;
+  budget = b; P = D.plans[b]; sel = null; fillStations();
   $("budget").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", String(x.dataset.b === b)));
   fillTable(); draw();
 }
@@ -276,10 +288,7 @@ fetch("data/plan.json").then(r => r.json()).then(data => {
   $("budget").addEventListener("click", e => { const b = e.target.closest("button"); if (b) setPlan(b.dataset.b); });
   $("legend").innerHTML = DECADES.map(([, v, n]) => `<span><i class="sw" style="border-color:var(${v})"></i>${n}</span>`).join("")
     + `<span><i class="sw d" style="border-color:var(--later)"></i>Not open yet</span>`;
-  const opts = [...D.stations].sort((a, b) => a.name.localeCompare(b.name)).map(s => `<option value="${s.id}">${esc(s.name)}${s.country !== "US" ? ` (${s.country})` : ""}</option>`).join("");
-  $("from").innerHTML = opts; $("to").innerHTML = opts;
-  const byName = n => D.stations.find(s => s.name === n)?.id;
-  $("from").value = byName("New York") || D.stations[0].id; $("to").value = byName("Washington") || D.stations[1].id;
+  $("from").addEventListener("change", trip); $("to").addEventListener("change", trip);
   $("plist").addEventListener("click", e => { const tr = e.target.closest("tr"); if (tr) select(+tr.dataset.p); });
   $("plist").addEventListener("keydown", e => { if (e.key === "Enter") { const tr = e.target.closest("tr"); if (tr) select(+tr.dataset.p); } });
   const M = D.meta;

@@ -13,10 +13,10 @@ sure each line is.
 
 At Texas Transit's high-speed spending per person, applied to the whole continent ($95.8B a year):
 
-- **59 lines, 16,864 km, 113 stations, $1.57 trillion.** Most of it is open by 2051; a last group in Ontario and Ohio opens by 2072.
-- **Each dollar returns $0.74.** Fares cover running costs ($41B a year against $27B in 2100), but the
+- **58 lines, 16,668 km, 113 stations, $1.55 trillion.** Most of it is open by 2051; a last group from Hamilton to Detroit opens by 2073.
+- **Each dollar returns $0.73.** Fares cover running costs ($41B a year against $27B in 2100), but the
   whole programme does not earn back what it costs to build. A quarter of the money goes to lines that do.
-- **341 million riders a year in 2050 and 406 million in 2100.**
+- **340 million riders a year in 2050 and 403 million in 2100.**
 - **The Northeast comes first on its own merits.** Washington–New York–Boston does the most good of any
   line and returns $1.15 for each dollar. Toronto–Montreal ($1.10) and Dallas–Houston ($1.05) are next among the big corridors.
 - **36 of the 45 cities of 2 million or more get a line, all by 2050.**
@@ -35,20 +35,20 @@ least certain of the big cities': with cooler travellers or dearer lines it neve
 
 | Version | Lines | km | Cost | Return per $1 |
 |---|---|---|---|---|
-| Main plan | 59 | 16,864 | $1,570B | $0.74 |
+| Main plan | 58 | 16,668 | $1,554B | $0.73 |
 | Travellers keener on trains | 74 | 21,938 | $2,080B | $0.89 |
 | Travellers cooler on trains | 31 | 10,154 | $979B | $0.65 |
-| Lines cost half as much again | 28 | 9,758 | $1,440B | $0.59 |
-| Central costs, falling with experience | 79 | 27,055 | $1,510B | $0.95 |
+| Lines cost half as much again | 28 | 9,758 | $1,441B | $0.59 |
+| Central costs, falling with experience | 79 | 27,055 | $1,511B | $0.95 |
 
 ### Other budgets
 
 | Budget a year | Lines | km | Last opens | km open in 2040 | 2050 | 2075 | Return per $1 |
 |---|---|---|---|---|---|---|---|
-| $24B (a quarter) | 51 | 14,722 | 2100 | 993 | 3,212 | 8,237 | $0.88 |
-| $48B (half) | 59 | 16,864 | 2072 | 1,539 | 5,489 | 16,864 | $0.77 |
-| **$96B (main plan)** | **59** | **16,864** | **2072** | **4,084** | **14,352** | **16,864** | **$0.74** |
-| $192B (double) | 62 | 17,017 | 2072 | 9,422 | 16,458 | 17,017 | $0.72 |
+| $24B (a quarter) | 53 | 14,931 | 2100 | 993 | 3,212 | 8,257 | $0.88 |
+| $48B (half) | 58 | 16,668 | 2073 | 1,539 | 5,489 | 16,668 | $0.77 |
+| **$96B (main plan)** | **58** | **16,668** | **2073** | **4,084** | **14,352** | **16,668** | **$0.73** |
+| $192B (double) | 61 | 16,822 | 2073 | 9,422 | 16,458 | 16,822 | $0.71 |
 
 More money mostly builds the same network sooner. At the main rate the money outlasts the lines worth building by about 2050.
 
@@ -98,7 +98,7 @@ This is Texas Transit's model of how travellers choose between car, plane, bus a
 
 - **Candidate links:** any two stations up to 650 km apart, unless a third station lies nearly on the
   way (going through it adds 10% or less). A pair left more than 25% further apart by that rule gets its
-  link back. That gives 864 links.
+  link back. That gives 902 links.
 - **Terrain sampling:** each link is cut into 5 km segments.
   - Each segment is sampled on its centreline and 2.5 km to each side, using AWS Terrain Tiles
     (zoom 8, about 500 m pixels).
@@ -113,7 +113,7 @@ This is Texas Transit's model of how travellers choose between car, plane, bus a
 
 - **Water crossings:** up to 3 km of water is bridged.
   - A longer crossing tries one detour point to the side, chosen by cost-weighted length.
-  - If no detour works, the link is dropped. 66 links detour, and 45 are dropped (most of them across
+  - If no detour works, the link is dropped. 70 links detour, and 51 are dropped (most of them across
     the Great Lakes, Lake Michigan, Chesapeake Bay, Lake Pontchartrain or Puget Sound).
 - **Approaches and stations:**
   - Cities of a million or more get 12 km of urban approach ($150–300M/km) plus 10 km of town approach,

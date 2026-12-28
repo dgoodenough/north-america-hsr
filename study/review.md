@@ -59,7 +59,7 @@ travel, and 5.6 times for Seattle-Portland.
 A pair's trips grow with both cities' populations multiplied together. If everyone's city grows 10%,
 trips grow 19%, so each person travels more every decade. By 2080 people are up 17% and trips 38%.
 
-- Riders at 2060 travel are 7% too high in the Northeast and about 18% too high in Texas and Florida.
+- Riders at 2060 travel are 7% too high in the Northeast and about 20% too high in Texas and Florida.
 - **Do:** use the standard growth-factor method (Fratar), which holds trips per person steady.
 
 ### 4. Canadian and Mexican populations are not metro areas

@@ -213,7 +213,7 @@
         "2100": 365.56
       },
       "CA": {
-        "2020": 38.0,
+        "2020": 38.172,
         "2030": 41.656,
         "2040": 43.951,
         "2050": 45.622,
@@ -221,7 +221,7 @@
         "2100": 53.612
       },
       "MX": {
-        "2020": 126.0,
+        "2020": 126.799,
         "2030": 136.905,
         "2040": 144.624,
         "2050": 148.946,
@@ -230,7 +230,7 @@
         "2100": 130.249
       }
     },
-    "_national": "People, millions. US: Census 2020, then the Census Bureau's 2023 National Population Projections, main series (np2023_d1_mid.csv). Canada and Mexico: UN World Population Prospects 2024, medium variant, as quoted by population sites (the UN's own site could not be reached from the build).",
+    "_national": "People, millions. US: Census 2020, then the Census Bureau's 2023 National Population Projections, main series (np2023_d1_mid.csv). Canada and Mexico: UN World Population Prospects 2024, medium variant (WPP2024_TotalPopulationBySex).",
     "us_trend_2010_2019": 0.0066,
     "fade_years": 30,
     "_trend": "A US metro area grows at the national rate plus its own 2010-2019 lead or lag on the nation (0.66% a year), the lead fading by e every 30 years: Austin's 2.9% a year becomes about 1.4% by 2040. All US zones are then scaled together so they add up to the national projection. Canadian and Mexican cities grow with their country (assumption).",

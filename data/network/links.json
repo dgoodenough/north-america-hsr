@@ -837,6 +837,17 @@
 },
 {
 "a": "MX_Monterrey",
+"b": "MX_Monclova",
+"via": [],
+"km": {
+"flat": 24.9,
+"rolling": 59.8,
+"mountain": 89.7,
+"water": 0.0
+}
+},
+{
+"a": "MX_Monterrey",
 "b": "MX_Ciudad_Victoria",
 "via": [],
 "km": {
@@ -865,17 +876,6 @@
 "flat": 9.8,
 "rolling": 142.8,
 "mountain": 19.7,
-"water": 0.0
-}
-},
-{
-"a": "MX_Guadalajara",
-"b": "MX_Morelia",
-"via": [],
-"km": {
-"flat": 34.5,
-"rolling": 103.6,
-"mountain": 108.6,
 "water": 0.0
 }
 },
@@ -914,17 +914,50 @@
 },
 {
 "a": "MX_Guadalajara",
-"b": "MX_Uruapan",
+"b": "MX_Puerto_Vallarta",
+"via": [],
+"km": {
+"flat": 10.0,
+"rolling": 49.8,
+"mountain": 139.3,
+"water": 0.0
+}
+},
+{
+"a": "MX_Guadalajara",
+"b": "MX_Zacatecas",
+"via": [],
+"km": {
+"flat": 0.0,
+"rolling": 83.6,
+"mountain": 162.3,
+"water": 0.0
+}
+},
+{
+"a": "MX_Guadalajara",
+"b": "MX_Colima",
+"via": [],
+"km": {
+"flat": 24.3,
+"rolling": 43.8,
+"mountain": 97.3,
+"water": 0.0
+}
+},
+{
+"a": "MX_Guadalajara",
+"b": "MX_Zamora",
 "via": [
 [
-20.2945,
--102.42
+20.4374,
+-102.7222
 ]
 ],
 "km": {
-"flat": 39.6,
-"rolling": 69.2,
-"mountain": 98.9,
+"flat": 53.9,
+"rolling": 53.9,
+"mountain": 29.4,
 "water": 0.0
 }
 },
@@ -1453,6 +1486,83 @@
 }
 },
 {
+"a": "MX_Puebla",
+"b": "MX_Cuernavaca",
+"via": [],
+"km": {
+"flat": 14.4,
+"rolling": 23.9,
+"mountain": 71.8,
+"water": 0.0
+}
+},
+{
+"a": "MX_Puebla",
+"b": "MX_Orizaba",
+"via": [],
+"km": {
+"flat": 0.0,
+"rolling": 65.0,
+"mountain": 50.0,
+"water": 0.0
+}
+},
+{
+"a": "MX_Puebla",
+"b": "MX_Xalapa",
+"via": [],
+"km": {
+"flat": 24.9,
+"rolling": 49.9,
+"mountain": 69.8,
+"water": 0.0
+}
+},
+{
+"a": "MX_Puebla",
+"b": "MX_Pachuca",
+"via": [],
+"km": {
+"flat": 14.6,
+"rolling": 72.9,
+"mountain": 48.6,
+"water": 0.0
+}
+},
+{
+"a": "MX_Puebla",
+"b": "MX_Tehuacan",
+"via": [],
+"km": {
+"flat": 14.9,
+"rolling": 84.5,
+"mountain": 9.9,
+"water": 0.0
+}
+},
+{
+"a": "MX_Puebla",
+"b": "MX_Poza_Rica_de_Hidalgo",
+"via": [],
+"km": {
+"flat": 0.0,
+"rolling": 69.4,
+"mountain": 114.0,
+"water": 0.0
+}
+},
+{
+"a": "MX_Puebla",
+"b": "MX_Chilpancingo",
+"via": [],
+"km": {
+"flat": 4.9,
+"rolling": 58.9,
+"mountain": 152.2,
+"water": 0.0
+}
+},
+{
 "a": "US41740",
 "b": "MX_Tijuana",
 "via": [],
@@ -1482,83 +1592,6 @@
 "flat": 9.9,
 "rolling": 133.2,
 "mountain": 212.2,
-"water": 0.0
-}
-},
-{
-"a": "MX_Puebla",
-"b": "MX_Cuernavaca",
-"via": [],
-"km": {
-"flat": 14.4,
-"rolling": 23.9,
-"mountain": 71.8,
-"water": 0.0
-}
-},
-{
-"a": "MX_Puebla",
-"b": "MX_Acapulco",
-"via": [],
-"km": {
-"flat": 5.0,
-"rolling": 64.9,
-"mountain": 234.7,
-"water": 0.0
-}
-},
-{
-"a": "MX_Puebla",
-"b": "MX_Xalapa",
-"via": [],
-"km": {
-"flat": 24.9,
-"rolling": 49.9,
-"mountain": 69.8,
-"water": 0.0
-}
-},
-{
-"a": "MX_Puebla",
-"b": "MX_Oaxaca",
-"via": [],
-"km": {
-"flat": 0.0,
-"rolling": 39.6,
-"mountain": 232.7,
-"water": 0.0
-}
-},
-{
-"a": "MX_Puebla",
-"b": "MX_Pachuca",
-"via": [],
-"km": {
-"flat": 14.6,
-"rolling": 72.9,
-"mountain": 48.6,
-"water": 0.0
-}
-},
-{
-"a": "MX_Puebla",
-"b": "MX_Orizaba",
-"via": [],
-"km": {
-"flat": 0.0,
-"rolling": 65.0,
-"mountain": 50.0,
-"water": 0.0
-}
-},
-{
-"a": "MX_Puebla",
-"b": "MX_Poza_Rica_de_Hidalgo",
-"via": [],
-"km": {
-"flat": 0.0,
-"rolling": 69.4,
-"mountain": 114.0,
 "water": 0.0
 }
 },
@@ -2294,17 +2327,6 @@
 },
 {
 "a": "MX_Toluca",
-"b": "MX_Acapulco",
-"via": [],
-"km": {
-"flat": 0.0,
-"rolling": 29.7,
-"mountain": 247.5,
-"water": 0.0
-}
-},
-{
-"a": "MX_Toluca",
 "b": "MX_Morelia",
 "via": [],
 "km": {
@@ -2322,6 +2344,17 @@
 "flat": 14.8,
 "rolling": 64.2,
 "mountain": 98.8,
+"water": 0.0
+}
+},
+{
+"a": "MX_Toluca",
+"b": "MX_Chilpancingo",
+"via": [],
+"km": {
+"flat": 0.0,
+"rolling": 24.9,
+"mountain": 174.1,
 "water": 0.0
 }
 },
@@ -2601,28 +2634,6 @@
 }
 },
 {
-"a": "MX_Tijuana",
-"b": "MX_Mexicali",
-"via": [],
-"km": {
-"flat": 19.5,
-"rolling": 73.0,
-"mountain": 58.4,
-"water": 0.0
-}
-},
-{
-"a": "MX_Tijuana",
-"b": "MX_Ensenada",
-"via": [],
-"km": {
-"flat": 0.0,
-"rolling": 38.9,
-"mountain": 43.7,
-"water": 0.0
-}
-},
-{
 "a": "US18140",
 "b": "US17460",
 "via": [],
@@ -2870,6 +2881,28 @@
 }
 },
 {
+"a": "MX_Tijuana",
+"b": "MX_Mexicali",
+"via": [],
+"km": {
+"flat": 19.5,
+"rolling": 73.0,
+"mountain": 58.4,
+"water": 0.0
+}
+},
+{
+"a": "MX_Tijuana",
+"b": "MX_Ensenada",
+"via": [],
+"km": {
+"flat": 0.0,
+"rolling": 38.9,
+"mountain": 43.7,
+"water": 0.0
+}
+},
+{
 "a": "US34980",
 "b": "US32820",
 "via": [],
@@ -3031,6 +3064,17 @@
 "flat": 19.2,
 "rolling": 28.8,
 "mountain": 9.6,
+"water": 0.0
+}
+},
+{
+"a": "MX_Leon",
+"b": "MX_Zamora",
+"via": [],
+"km": {
+"flat": 19.8,
+"rolling": 84.1,
+"mountain": 39.6,
 "water": 0.0
 }
 },
@@ -3204,6 +3248,44 @@
 }
 },
 {
+"a": "US33340",
+"b": "US31540",
+"via": [],
+"km": {
+"flat": 106.8,
+"rolling": 4.9,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US33340",
+"b": "US40420",
+"via": [],
+"km": {
+"flat": 112.1,
+"rolling": 4.9,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US33340",
+"b": "US11540",
+"via": [
+[
+43.9292,
+-88.1765
+]
+],
+"km": {
+"flat": 108.7,
+"rolling": 28.1,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
 "a": "MX_Queretaro",
 "b": "MX_San_Luis_Potosi",
 "via": [],
@@ -3255,44 +3337,6 @@
 "flat": 0.0,
 "rolling": 44.6,
 "mountain": 322.2,
-"water": 0.0
-}
-},
-{
-"a": "US33340",
-"b": "US31540",
-"via": [],
-"km": {
-"flat": 106.8,
-"rolling": 4.9,
-"mountain": 0.0,
-"water": 0.0
-}
-},
-{
-"a": "US33340",
-"b": "US40420",
-"via": [],
-"km": {
-"flat": 112.1,
-"rolling": 4.9,
-"mountain": 0.0,
-"water": 0.0
-}
-},
-{
-"a": "US33340",
-"b": "US11540",
-"via": [
-[
-43.9292,
--88.1765
-]
-],
-"km": {
-"flat": 108.7,
-"rolling": 28.1,
-"mountain": 0.0,
 "water": 0.0
 }
 },
@@ -3397,72 +3441,6 @@
 "flat": 401.5,
 "rolling": 123.9,
 "mountain": 0.0,
-"water": 0.0
-}
-},
-{
-"a": "MX_Torreon",
-"b": "MX_San_Luis_Potosi",
-"via": [],
-"km": {
-"flat": 173.5,
-"rolling": 228.0,
-"mountain": 49.6,
-"water": 0.0
-}
-},
-{
-"a": "MX_Torreon",
-"b": "MX_Aguascalientes",
-"via": [],
-"km": {
-"flat": 69.4,
-"rolling": 232.9,
-"mountain": 123.9,
-"water": 0.0
-}
-},
-{
-"a": "MX_Torreon",
-"b": "MX_Saltillo",
-"via": [],
-"km": {
-"flat": 34.7,
-"rolling": 124.0,
-"mountain": 84.3,
-"water": 0.0
-}
-},
-{
-"a": "MX_Torreon",
-"b": "MX_Culiacan",
-"via": [],
-"km": {
-"flat": 14.9,
-"rolling": 109.1,
-"mountain": 282.8,
-"water": 0.0
-}
-},
-{
-"a": "MX_Torreon",
-"b": "MX_Chihuahua",
-"via": [],
-"km": {
-"flat": 203.5,
-"rolling": 203.5,
-"mountain": 24.8,
-"water": 0.0
-}
-},
-{
-"a": "MX_Torreon",
-"b": "MX_Durango",
-"via": [],
-"km": {
-"flat": 29.7,
-"rolling": 94.0,
-"mountain": 89.0,
 "water": 0.0
 }
 },
@@ -3665,6 +3643,83 @@
 }
 },
 {
+"a": "MX_Torreon",
+"b": "MX_San_Luis_Potosi",
+"via": [],
+"km": {
+"flat": 173.5,
+"rolling": 228.0,
+"mountain": 49.6,
+"water": 0.0
+}
+},
+{
+"a": "MX_Torreon",
+"b": "MX_Saltillo",
+"via": [],
+"km": {
+"flat": 34.7,
+"rolling": 124.0,
+"mountain": 84.3,
+"water": 0.0
+}
+},
+{
+"a": "MX_Torreon",
+"b": "MX_Culiacan",
+"via": [],
+"km": {
+"flat": 14.9,
+"rolling": 109.1,
+"mountain": 282.8,
+"water": 0.0
+}
+},
+{
+"a": "MX_Torreon",
+"b": "MX_Chihuahua",
+"via": [],
+"km": {
+"flat": 203.5,
+"rolling": 203.5,
+"mountain": 24.8,
+"water": 0.0
+}
+},
+{
+"a": "MX_Torreon",
+"b": "MX_Durango",
+"via": [],
+"km": {
+"flat": 29.7,
+"rolling": 94.0,
+"mountain": 89.0,
+"water": 0.0
+}
+},
+{
+"a": "MX_Torreon",
+"b": "MX_Zacatecas",
+"via": [],
+"km": {
+"flat": 59.6,
+"rolling": 183.9,
+"mountain": 79.5,
+"water": 0.0
+}
+},
+{
+"a": "MX_Torreon",
+"b": "MX_Monclova",
+"via": [],
+"km": {
+"flat": 59.6,
+"rolling": 69.5,
+"mountain": 119.2,
+"water": 0.0
+}
+},
+{
 "a": "US32820",
 "b": "US13820",
 "via": [],
@@ -3841,6 +3896,28 @@
 }
 },
 {
+"a": "MX_Merida",
+"b": "MX_Cancun",
+"via": [],
+"km": {
+"flat": 290.2,
+"rolling": 0.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "MX_Merida",
+"b": "MX_Campeche",
+"via": [],
+"km": {
+"flat": 141.8,
+"rolling": 14.7,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
 "a": "US31140",
 "b": "US28940",
 "via": [],
@@ -3913,33 +3990,6 @@
 "km": {
 "flat": 309.5,
 "rolling": 74.9,
-"mountain": 0.0,
-"water": 0.0
-}
-},
-{
-"a": "MX_Merida",
-"b": "MX_Cancun",
-"via": [],
-"km": {
-"flat": 290.2,
-"rolling": 0.0,
-"mountain": 0.0,
-"water": 0.0
-}
-},
-{
-"a": "MX_Merida",
-"b": "MX_Villahermosa",
-"via": [
-[
-18.314,
--91.3353
-]
-],
-"km": {
-"flat": 450.4,
-"rolling": 64.2,
 "mountain": 0.0,
 "water": 0.0
 }
@@ -4038,17 +4088,6 @@
 },
 {
 "a": "MX_San_Luis_Potosi",
-"b": "MX_Durango",
-"via": [],
-"km": {
-"flat": 74.7,
-"rolling": 239.1,
-"mountain": 114.6,
-"water": 0.0
-}
-},
-{
-"a": "MX_San_Luis_Potosi",
 "b": "MX_Celaya",
 "via": [],
 "km": {
@@ -4066,6 +4105,17 @@
 "flat": 15.0,
 "rolling": 39.9,
 "mountain": 269.2,
+"water": 0.0
+}
+},
+{
+"a": "MX_San_Luis_Potosi",
+"b": "MX_Zacatecas",
+"via": [],
+"km": {
+"flat": 24.3,
+"rolling": 107.1,
+"mountain": 43.8,
 "water": 0.0
 }
 },
@@ -4263,28 +4313,6 @@
 },
 {
 "a": "MX_Aguascalientes",
-"b": "MX_Saltillo",
-"via": [],
-"km": {
-"flat": 35.0,
-"rolling": 299.9,
-"mountain": 80.0,
-"water": 0.0
-}
-},
-{
-"a": "MX_Aguascalientes",
-"b": "MX_Durango",
-"via": [],
-"km": {
-"flat": 14.8,
-"rolling": 128.6,
-"mountain": 197.8,
-"water": 0.0
-}
-},
-{
-"a": "MX_Aguascalientes",
 "b": "MX_Mazatlan",
 "via": [],
 "km": {
@@ -4306,24 +4334,46 @@
 }
 },
 {
-"a": "MX_Cuernavaca",
-"b": "MX_Acapulco",
+"a": "MX_Aguascalientes",
+"b": "MX_Puerto_Vallarta",
 "via": [],
 "km": {
-"flat": 0.0,
-"rolling": 49.2,
-"mountain": 191.9,
+"flat": 5.0,
+"rolling": 29.9,
+"mountain": 299.1,
+"water": 0.0
+}
+},
+{
+"a": "MX_Aguascalientes",
+"b": "MX_Zacatecas",
+"via": [],
+"km": {
+"flat": 9.8,
+"rolling": 59.0,
+"mountain": 34.4,
+"water": 0.0
+}
+},
+{
+"a": "MX_Aguascalientes",
+"b": "MX_Zamora",
+"via": [],
+"km": {
+"flat": 34.4,
+"rolling": 132.7,
+"mountain": 44.2,
 "water": 0.0
 }
 },
 {
 "a": "MX_Cuernavaca",
-"b": "MX_Oaxaca",
+"b": "MX_Chilpancingo",
 "via": [],
 "km": {
 "flat": 0.0,
-"rolling": 123.2,
-"mountain": 216.9,
+"rolling": 35.0,
+"mountain": 119.9,
 "water": 0.0
 }
 },
@@ -4400,34 +4450,23 @@
 },
 {
 "a": "US46060",
-"b": "MX_Chihuahua",
-"via": [],
-"km": {
-"flat": 44.8,
-"rolling": 229.2,
-"mountain": 338.8,
-"water": 0.0
-}
-},
-{
-"a": "US46060",
-"b": "MX_Hermosillo",
-"via": [],
-"km": {
-"flat": 89.1,
-"rolling": 153.5,
-"mountain": 104.0,
-"water": 0.0
-}
-},
-{
-"a": "US46060",
 "b": "US10740",
 "via": [],
 "km": {
 "flat": 14.9,
 "rolling": 218.2,
 "mountain": 282.7,
+"water": 0.0
+}
+},
+{
+"a": "US46060",
+"b": "MX_Nogales",
+"via": [],
+"km": {
+"flat": 33.8,
+"rolling": 53.1,
+"mountain": 14.5,
 "water": 0.0
 }
 },
@@ -4466,12 +4505,23 @@
 },
 {
 "a": "MX_Saltillo",
-"b": "MX_Tepic",
+"b": "MX_Zacatecas",
 "via": [],
 "km": {
-"flat": 34.9,
-"rolling": 224.2,
-"mountain": 328.8,
+"flat": 103.5,
+"rolling": 143.0,
+"mountain": 88.8,
+"water": 0.0
+}
+},
+{
+"a": "MX_Saltillo",
+"b": "MX_Monclova",
+"via": [],
+"km": {
+"flat": 5.0,
+"rolling": 104.7,
+"mountain": 59.8,
 "water": 0.0
 }
 },
@@ -4483,50 +4533,6 @@
 "flat": 39.7,
 "rolling": 59.6,
 "mountain": 168.8,
-"water": 0.0
-}
-},
-{
-"a": "MX_Acapulco",
-"b": "MX_Morelia",
-"via": [],
-"km": {
-"flat": 5.0,
-"rolling": 44.7,
-"mountain": 298.0,
-"water": 0.0
-}
-},
-{
-"a": "MX_Acapulco",
-"b": "MX_Oaxaca",
-"via": [],
-"km": {
-"flat": 0.0,
-"rolling": 84.1,
-"mountain": 262.1,
-"water": 0.0
-}
-},
-{
-"a": "MX_Acapulco",
-"b": "MX_Orizaba",
-"via": [],
-"km": {
-"flat": 0.0,
-"rolling": 39.9,
-"mountain": 329.4,
-"water": 0.0
-}
-},
-{
-"a": "MX_Acapulco",
-"b": "MX_Uruapan",
-"via": [],
-"km": {
-"flat": 4.9,
-"rolling": 19.7,
-"mountain": 340.7,
 "water": 0.0
 }
 },
@@ -4785,12 +4791,23 @@
 },
 {
 "a": "MX_Culiacan",
-"b": "MX_Ciudad_Obregon",
+"b": "MX_Los_Mochis",
 "via": [],
 "km": {
-"flat": 223.6,
-"rolling": 114.3,
-"mountain": 49.7,
+"flat": 129.6,
+"rolling": 54.8,
+"mountain": 10.0,
+"water": 0.0
+}
+},
+{
+"a": "MX_Morelia",
+"b": "MX_Acapulco",
+"via": [],
+"km": {
+"flat": 5.0,
+"rolling": 44.7,
+"mountain": 298.0,
 "water": 0.0
 }
 },
@@ -4839,6 +4856,28 @@
 }
 },
 {
+"a": "MX_Morelia",
+"b": "MX_Chilpancingo",
+"via": [],
+"km": {
+"flat": 0.0,
+"rolling": 14.8,
+"mountain": 286.2,
+"water": 0.0
+}
+},
+{
+"a": "MX_Morelia",
+"b": "MX_Zamora",
+"via": [],
+"km": {
+"flat": 4.9,
+"rolling": 24.4,
+"mountain": 88.0,
+"water": 0.0
+}
+},
+{
 "a": "MX_Chihuahua",
 "b": "MX_Hermosillo",
 "via": [],
@@ -4862,12 +4901,45 @@
 },
 {
 "a": "MX_Chihuahua",
+"b": "MX_Los_Mochis",
+"via": [],
+"km": {
+"flat": 34.9,
+"rolling": 144.6,
+"mountain": 249.3,
+"water": 0.0
+}
+},
+{
+"a": "MX_Chihuahua",
 "b": "MX_Ciudad_Obregon",
 "via": [],
 "km": {
 "flat": 15.0,
 "rolling": 139.6,
 "mountain": 244.3,
+"water": 0.0
+}
+},
+{
+"a": "MX_Chihuahua",
+"b": "MX_Monclova",
+"via": [],
+"km": {
+"flat": 74.8,
+"rolling": 274.2,
+"mountain": 149.5,
+"water": 0.0
+}
+},
+{
+"a": "MX_Chihuahua",
+"b": "MX_Nogales",
+"via": [],
+"km": {
+"flat": 5.0,
+"rolling": 229.3,
+"mountain": 319.1,
 "water": 0.0
 }
 },
@@ -5015,55 +5087,6 @@
 }
 },
 {
-"a": "MX_Veracruz",
-"b": "MX_Xalapa",
-"via": [],
-"km": {
-"flat": 14.8,
-"rolling": 54.3,
-"mountain": 19.7,
-"water": 0.0
-}
-},
-{
-"a": "MX_Veracruz",
-"b": "MX_Oaxaca",
-"via": [],
-"km": {
-"flat": 99.6,
-"rolling": 34.9,
-"mountain": 104.6,
-"water": 0.0
-}
-},
-{
-"a": "MX_Veracruz",
-"b": "MX_Orizaba",
-"via": [],
-"km": {
-"flat": 24.6,
-"rolling": 49.2,
-"mountain": 34.5,
-"water": 0.0
-}
-},
-{
-"a": "MX_Veracruz",
-"b": "MX_Coatzacoalcos",
-"via": [
-[
-18.1964,
--95.5939
-]
-],
-"km": {
-"flat": 203.9,
-"rolling": 44.8,
-"mountain": 0.0,
-"water": 0.0
-}
-},
-{
 "a": "MX_Hermosillo",
 "b": "MX_Ciudad_Obregon",
 "via": [],
@@ -5071,6 +5094,17 @@
 "flat": 84.0,
 "rolling": 79.1,
 "mountain": 44.5,
+"water": 0.0
+}
+},
+{
+"a": "MX_Hermosillo",
+"b": "MX_Nogales",
+"via": [],
+"km": {
+"flat": 49.1,
+"rolling": 122.7,
+"mountain": 73.6,
 "water": 0.0
 }
 },
@@ -5416,6 +5450,55 @@
 }
 },
 {
+"a": "MX_Veracruz",
+"b": "MX_Orizaba",
+"via": [],
+"km": {
+"flat": 24.6,
+"rolling": 49.2,
+"mountain": 34.5,
+"water": 0.0
+}
+},
+{
+"a": "MX_Veracruz",
+"b": "MX_Xalapa",
+"via": [],
+"km": {
+"flat": 14.8,
+"rolling": 54.3,
+"mountain": 19.7,
+"water": 0.0
+}
+},
+{
+"a": "MX_Veracruz",
+"b": "MX_Oaxaca",
+"via": [],
+"km": {
+"flat": 99.6,
+"rolling": 34.9,
+"mountain": 104.6,
+"water": 0.0
+}
+},
+{
+"a": "MX_Veracruz",
+"b": "MX_Coatzacoalcos",
+"via": [
+[
+18.1964,
+-95.5939
+]
+],
+"km": {
+"flat": 203.9,
+"rolling": 44.8,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
 "a": "US32580",
 "b": "MX_Reynosa",
 "via": [],
@@ -5597,6 +5680,17 @@
 }
 },
 {
+"a": "MX_Tuxtla_Gutierrez",
+"b": "MX_Tapachula",
+"via": [],
+"km": {
+"flat": 4.9,
+"rolling": 49.2,
+"mountain": 172.1,
+"water": 0.0
+}
+},
+{
 "a": "US37100",
 "b": "US42200",
 "via": [],
@@ -5641,6 +5735,39 @@
 }
 },
 {
+"a": "MX_Reynosa",
+"b": "MX_Matamoros",
+"via": [],
+"km": {
+"flat": 83.0,
+"rolling": 0.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "MX_Reynosa",
+"b": "US15180",
+"via": [],
+"km": {
+"flat": 73.9,
+"rolling": 0.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "MX_Reynosa",
+"b": "MX_Ciudad_Victoria",
+"via": [],
+"km": {
+"flat": 172.2,
+"rolling": 98.4,
+"mountain": 4.9,
+"water": 0.0
+}
+},
+{
 "a": "CA_Winnipeg",
 "b": "US20260",
 "via": [],
@@ -5669,6 +5796,22 @@
 "km": {
 "flat": 156.4,
 "rolling": 4.9,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "MX_Villahermosa",
+"b": "MX_Campeche",
+"via": [
+[
+18.288,
+-91.1716
+]
+],
+"km": {
+"flat": 341.6,
+"rolling": 29.3,
 "mountain": 0.0,
 "water": 0.0
 }
@@ -5833,6 +5976,39 @@
 }
 },
 {
+"a": "MX_Orizaba",
+"b": "MX_Xalapa",
+"via": [],
+"km": {
+"flat": 0.0,
+"rolling": 4.9,
+"mountain": 73.8,
+"water": 0.0
+}
+},
+{
+"a": "MX_Orizaba",
+"b": "MX_Pachuca",
+"via": [],
+"km": {
+"flat": 19.8,
+"rolling": 54.5,
+"mountain": 148.6,
+"water": 0.0
+}
+},
+{
+"a": "MX_Orizaba",
+"b": "MX_Tehuacan",
+"via": [],
+"km": {
+"flat": 0.0,
+"rolling": 0.0,
+"mountain": 51.7,
+"water": 0.0
+}
+},
+{
 "a": "US16700",
 "b": "US24660",
 "via": [],
@@ -5905,17 +6081,6 @@
 },
 {
 "a": "MX_Xalapa",
-"b": "MX_Orizaba",
-"via": [],
-"km": {
-"flat": 0.0,
-"rolling": 4.9,
-"mountain": 73.8,
-"water": 0.0
-}
-},
-{
-"a": "MX_Xalapa",
 "b": "MX_Poza_Rica_de_Hidalgo",
 "via": [],
 "km": {
@@ -5944,6 +6109,55 @@
 "flat": 94.5,
 "rolling": 24.9,
 "mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "MX_Acapulco",
+"b": "MX_Oaxaca",
+"via": [],
+"km": {
+"flat": 0.0,
+"rolling": 84.1,
+"mountain": 262.1,
+"water": 0.0
+}
+},
+{
+"a": "MX_Acapulco",
+"b": "MX_Uruapan",
+"via": [],
+"km": {
+"flat": 4.9,
+"rolling": 19.7,
+"mountain": 340.7,
+"water": 0.0
+}
+},
+{
+"a": "MX_Acapulco",
+"b": "MX_Chilpancingo",
+"via": [],
+"km": {
+"flat": 0.0,
+"rolling": 0.0,
+"mountain": 89.5,
+"water": 0.0
+}
+},
+{
+"a": "MX_Acapulco",
+"b": "MX_Colima",
+"via": [
+[
+18.162,
+-101.7271
+]
+],
+"km": {
+"flat": 14.8,
+"rolling": 34.5,
+"mountain": 433.1,
 "water": 0.0
 }
 },
@@ -6282,6 +6496,55 @@
 }
 },
 {
+"a": "MX_Oaxaca",
+"b": "MX_Coatzacoalcos",
+"via": [],
+"km": {
+"flat": 120.0,
+"rolling": 40.0,
+"mountain": 105.0,
+"water": 0.0
+}
+},
+{
+"a": "MX_Oaxaca",
+"b": "MX_Tapachula",
+"via": [
+[
+16.3221,
+-94.286
+]
+],
+"km": {
+"flat": 282.5,
+"rolling": 69.4,
+"mountain": 183.4,
+"water": 0.0
+}
+},
+{
+"a": "MX_Oaxaca",
+"b": "MX_Tehuacan",
+"via": [],
+"km": {
+"flat": 0.0,
+"rolling": 29.9,
+"mountain": 139.7,
+"water": 0.0
+}
+},
+{
+"a": "MX_Oaxaca",
+"b": "MX_Chilpancingo",
+"via": [],
+"km": {
+"flat": 0.0,
+"rolling": 10.0,
+"mountain": 294.9,
+"water": 0.0
+}
+},
+{
 "a": "US29460",
 "b": "US37340",
 "via": [],
@@ -6311,61 +6574,6 @@
 "flat": 126.0,
 "rolling": 0.0,
 "mountain": 0.0,
-"water": 0.0
-}
-},
-{
-"a": "MX_Oaxaca",
-"b": "MX_Orizaba",
-"via": [],
-"km": {
-"flat": 0.0,
-"rolling": 0.0,
-"mountain": 202.4,
-"water": 0.0
-}
-},
-{
-"a": "MX_Oaxaca",
-"b": "MX_Coatzacoalcos",
-"via": [],
-"km": {
-"flat": 120.0,
-"rolling": 40.0,
-"mountain": 105.0,
-"water": 0.0
-}
-},
-{
-"a": "MX_Reynosa",
-"b": "MX_Matamoros",
-"via": [],
-"km": {
-"flat": 83.0,
-"rolling": 0.0,
-"mountain": 0.0,
-"water": 0.0
-}
-},
-{
-"a": "MX_Reynosa",
-"b": "US15180",
-"via": [],
-"km": {
-"flat": 73.9,
-"rolling": 0.0,
-"mountain": 0.0,
-"water": 0.0
-}
-},
-{
-"a": "MX_Reynosa",
-"b": "MX_Ciudad_Victoria",
-"via": [],
-"km": {
-"flat": 172.2,
-"rolling": 98.4,
-"mountain": 4.9,
 "water": 0.0
 }
 },
@@ -6481,6 +6689,17 @@
 },
 {
 "a": "MX_Durango",
+"b": "MX_Zacatecas",
+"via": [],
+"km": {
+"flat": 34.4,
+"rolling": 132.5,
+"mountain": 88.3,
+"water": 0.0
+}
+},
+{
+"a": "MX_Durango",
 "b": "MX_Ciudad_Victoria",
 "via": [],
 "km": {
@@ -6498,6 +6717,17 @@
 "flat": 59.6,
 "rolling": 9.9,
 "mountain": 5.0,
+"water": 0.0
+}
+},
+{
+"a": "MX_Celaya",
+"b": "MX_Zamora",
+"via": [],
+"km": {
+"flat": 39.1,
+"rolling": 53.7,
+"mountain": 73.3,
 "water": 0.0
 }
 },
@@ -6569,6 +6799,17 @@
 "flat": 157.4,
 "rolling": 0.0,
 "mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "MX_Coatzacoalcos",
+"b": "MX_Tehuacan",
+"via": [],
+"km": {
+"flat": 164.8,
+"rolling": 59.9,
+"mountain": 89.9,
 "water": 0.0
 }
 },
@@ -6871,17 +7112,6 @@
 },
 {
 "a": "MX_Pachuca",
-"b": "MX_Orizaba",
-"via": [],
-"km": {
-"flat": 19.8,
-"rolling": 54.5,
-"mountain": 148.6,
-"water": 0.0
-}
-},
-{
-"a": "MX_Pachuca",
 "b": "MX_Ciudad_Victoria",
 "via": [],
 "km": {
@@ -7003,6 +7233,28 @@
 "flat": 4.9,
 "rolling": 29.6,
 "mountain": 360.6,
+"water": 0.0
+}
+},
+{
+"a": "MX_Irapuato",
+"b": "MX_Uruapan",
+"via": [],
+"km": {
+"flat": 34.1,
+"rolling": 29.3,
+"mountain": 87.8,
+"water": 0.0
+}
+},
+{
+"a": "MX_Irapuato",
+"b": "MX_Zamora",
+"via": [],
+"km": {
+"flat": 24.3,
+"rolling": 34.0,
+"mountain": 53.5,
 "water": 0.0
 }
 },
@@ -7610,6 +7862,49 @@
 }
 },
 {
+"a": "MX_Mazatlan",
+"b": "MX_Tepic",
+"via": [
+[
+22.754,
+-105.8941
+]
+],
+"km": {
+"flat": 184.0,
+"rolling": 39.7,
+"mountain": 24.8,
+"water": 0.0
+}
+},
+{
+"a": "MX_Mazatlan",
+"b": "MX_Puerto_Vallarta",
+"via": [
+[
+22.2668,
+-105.0233
+]
+],
+"km": {
+"flat": 113.9,
+"rolling": 108.9,
+"mountain": 133.7,
+"water": 0.0
+}
+},
+{
+"a": "MX_Mazatlan",
+"b": "MX_Zacatecas",
+"via": [],
+"km": {
+"flat": 19.8,
+"rolling": 118.9,
+"mountain": 257.5,
+"water": 0.0
+}
+},
+{
 "a": "US26620",
 "b": "US17980",
 "via": [],
@@ -7628,6 +7923,39 @@
 "flat": 68.8,
 "rolling": 122.9,
 "mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "MX_Tepic",
+"b": "MX_Puerto_Vallarta",
+"via": [],
+"km": {
+"flat": 14.9,
+"rolling": 14.9,
+"mountain": 69.7,
+"water": 0.0
+}
+},
+{
+"a": "MX_Tepic",
+"b": "MX_Zacatecas",
+"via": [],
+"km": {
+"flat": 0.0,
+"rolling": 93.5,
+"mountain": 182.0,
+"water": 0.0
+}
+},
+{
+"a": "MX_Tepic",
+"b": "MX_Colima",
+"via": [],
+"km": {
+"flat": 4.9,
+"rolling": 68.9,
+"mountain": 206.6,
 "water": 0.0
 }
 },
@@ -7710,6 +8038,17 @@
 "flat": 188.7,
 "rolling": 0.0,
 "mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "MX_Puerto_Vallarta",
+"b": "MX_Colima",
+"via": [],
+"km": {
+"flat": 0.0,
+"rolling": 24.6,
+"mountain": 201.9,
 "water": 0.0
 }
 },
@@ -7967,6 +8306,22 @@
 }
 },
 {
+"a": "MX_Los_Mochis",
+"b": "MX_Ciudad_Obregon",
+"via": [
+[
+26.3926,
+-109.0494
+]
+],
+"km": {
+"flat": 200.4,
+"rolling": 9.6,
+"mountain": 4.8,
+"water": 0.0
+}
+},
+{
 "a": "US49620",
 "b": "US25180",
 "via": [],
@@ -8191,6 +8546,17 @@
 }
 },
 {
+"a": "MX_Nuevo_Laredo",
+"b": "US29700",
+"via": [],
+"km": {
+"flat": 7.8,
+"rolling": 0.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
 "a": "US31700",
 "b": "US15540",
 "via": [],
@@ -8317,6 +8683,17 @@
 }
 },
 {
+"a": "MX_Zacatecas",
+"b": "MX_Ciudad_Victoria",
+"via": [],
+"km": {
+"flat": 54.7,
+"rolling": 149.2,
+"mountain": 164.1,
+"water": 0.0
+}
+},
+{
 "a": "US42340",
 "b": "US45220",
 "via": [],
@@ -8390,6 +8767,17 @@
 "flat": 29.7,
 "rolling": 247.8,
 "mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "MX_Tapachula",
+"b": "MX_Campeche",
+"via": [],
+"km": {
+"flat": 239.8,
+"rolling": 124.9,
+"mountain": 214.8,
 "water": 0.0
 }
 },
@@ -8636,22 +9024,6 @@
 }
 },
 {
-"a": "MX_Mazatlan",
-"b": "MX_Tepic",
-"via": [
-[
-22.754,
--105.8941
-]
-],
-"km": {
-"flat": 184.0,
-"rolling": 39.7,
-"mountain": 24.8,
-"water": 0.0
-}
-},
-{
 "a": "US25860",
 "b": "US43900",
 "via": [],
@@ -8745,6 +9117,50 @@
 }
 },
 {
+"a": "MX_Tehuacan",
+"b": "MX_Chilpancingo",
+"via": [],
+"km": {
+"flat": 0.0,
+"rolling": 39.3,
+"mountain": 206.2,
+"water": 0.0
+}
+},
+{
+"a": "MX_Uruapan",
+"b": "MX_Chilpancingo",
+"via": [],
+"km": {
+"flat": 5.0,
+"rolling": 54.5,
+"mountain": 282.2,
+"water": 0.0
+}
+},
+{
+"a": "MX_Uruapan",
+"b": "MX_Colima",
+"via": [],
+"km": {
+"flat": 0.0,
+"rolling": 59.8,
+"mountain": 114.6,
+"water": 0.0
+}
+},
+{
+"a": "MX_Uruapan",
+"b": "MX_Zamora",
+"via": [],
+"km": {
+"flat": 0.0,
+"rolling": 4.7,
+"mountain": 61.3,
+"water": 0.0
+}
+},
+{
 "a": "US43900",
 "b": "US27740",
 "via": [],
@@ -8778,17 +9194,6 @@
 }
 },
 {
-"a": "MX_Nuevo_Laredo",
-"b": "US29700",
-"via": [],
-"km": {
-"flat": 7.8,
-"rolling": 0.0,
-"mountain": 0.0,
-"water": 0.0
-}
-},
-{
 "a": "US30700",
 "b": "US43620",
 "via": [],
@@ -8807,17 +9212,6 @@
 "flat": 178.4,
 "rolling": 34.7,
 "mountain": 0.0,
-"water": 0.0
-}
-},
-{
-"a": "MX_Irapuato",
-"b": "MX_Uruapan",
-"via": [],
-"km": {
-"flat": 34.1,
-"rolling": 29.3,
-"mountain": 87.8,
 "water": 0.0
 }
 },
@@ -8889,6 +9283,17 @@
 "flat": 19.0,
 "rolling": 23.8,
 "mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "MX_Colima",
+"b": "MX_Zamora",
+"via": [],
+"km": {
+"flat": 0.0,
+"rolling": 24.6,
+"mountain": 147.8,
 "water": 0.0
 }
 },
@@ -9447,6 +9852,28 @@
 }
 },
 {
+"a": "MX_Nogales",
+"b": "US49740",
+"via": [],
+"km": {
+"flat": 144.0,
+"rolling": 149.0,
+"mountain": 84.4,
+"water": 0.0
+}
+},
+{
+"a": "MX_Nogales",
+"b": "US29740",
+"via": [],
+"km": {
+"flat": 109.2,
+"rolling": 163.8,
+"mountain": 139.0,
+"water": 0.0
+}
+},
+{
 "a": "US16580",
 "b": "US29200",
 "via": [],
@@ -9668,6 +10095,17 @@
 "flat": 192.0,
 "rolling": 0.0,
 "mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "MX_Nuevo_Laredo",
+"b": "MX_Monclova",
+"via": [],
+"km": {
+"flat": 137.6,
+"rolling": 39.3,
+"mountain": 19.7,
 "water": 0.0
 }
 },

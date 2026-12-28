@@ -4,6 +4,10 @@ and the rest of each state), both directions added, per day.
 
     python tools/build_od.py
 
+Only trips that were themselves 50 miles (80 km) or longer count: the survey gives each pair's trips by
+length, and between neighbouring metros most are short ones across the line (70% of Los Angeles - Riverside's),
+which no one makes by high-speed train.
+
 Reads data/raw/od.zip (download it from https://nhts.ornl.gov/od/assets/data/2022_Passenger_OD_Annual.zip)
 and data/zones/nextgen_zones.csv; writes data/flows/us_pairs.csv: every pair of zones in the lower 48
 at least MIN_KM apart, with daily trips in total, by car, by air and by today's rail, and the work share.
@@ -20,6 +24,7 @@ sys.path.insert(0, ROOT)
 from na.geo import km  # noqa: E402
 
 MIN_KM = 80
+LONG = ("50_75", "75_100", "100_150", "150_300", "gt300")   # the survey's trip-length bins, miles
 SKIP_STATES = {"AK", "HI", "PR"}
 
 
@@ -38,8 +43,11 @@ def main():
                 if a == b or a not in zones or b not in zones:
                     continue
                 d = acc[tuple(sorted((a, b)))]
-                for i, k in enumerate(("annual_total_trips", "mode_vehicle", "mode_air", "mode_rail", "purpose_work")):
-                    d[i] += float(r[k] or 0)
+                car, air, rail = (sum(float(r[f"{m}_{b}mi"] or 0) for b in LONG) for m in ("vehicle", "air", "rail"))
+                n = car + air + rail
+                work = float(r["purpose_work"] or 0) / max(float(r["annual_total_trips"] or 0), 1.0)   # of all the pair's trips
+                for i, v in enumerate((n, car, air, rail, n * work)):
+                    d[i] += v
     out = os.path.join(ROOT, "data", "flows", "us_pairs.csv")
     n = 0
     with open(out, "w", newline="", encoding="utf-8") as f:

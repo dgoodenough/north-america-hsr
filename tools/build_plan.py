@@ -1,14 +1,16 @@
 """Run the study and write the site's data.
 
-    python tools/build_plan.py
+    python tools/build_plan.py            # every plan, about 40 minutes on four cores
+    python tools/build_plan.py --reuse    # rewrite the outputs from the last runs (data/raw/runs/)
 
-For each yearly budget (Texas Transit's high-speed spend per resident across the three countries, and a
-quarter, half and twice that), na/plan.simulate builds the network year by year to 2100: the biggest
-cities take turns, each line valued at the travel of its own working life (people grow; na/growth.py).
-Then, for each plan: the network year by year (km, stations, riders at that year's travel), and the
-finished network's loads in 2100, link by link, which set each link's trains. Last, a sensitivity: the
-Texas-rate budget at central costs with a continental delivery office's learning, and with Texas's steeper
-short-trip penalty.
+Plans: the Texas-rate budget (Texas Transit's high-speed spend per resident across the three countries) and a
+quarter, half and twice that; then the Texas rate again with travellers keener or cooler on trains by the fit's
+error (study/calibrate.md), with lines half as dear again, and at central costs with a continental delivery
+office's learning. A line of the main plan is as sure as the number of these versions that also build it.
+
+For each plan: the network year by year (km, stations, riders at that year's travel), the finished network's
+loads and trains in 2100, and what the whole programme returns: every line's benefits, fares and running costs
+for 50 years from its opening, over what it costs to build, all discounted to the start.
 
 Writes docs/data/plan.json (the map's data) and study/results.md (the tables the README quotes).
 """
@@ -17,58 +19,148 @@ import os
 import sys
 import time
 
-import numpy as np
-from scipy.sparse import csr_matrix
-from scipy.sparse.csgraph import dijkstra
-
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 from na import plan  # noqa: E402
 from na.model import CLASSES, Model, load_params  # noqa: E402
 
+RUNS = os.path.join(ROOT, "data", "raw", "runs")
 BUDGETS = [("quarter", 0.25), ("half", 0.5), ("texas", 1.0), ("double", 2.0)]
-SEATS, LOAD_FACTOR = 400, 0.7
-HEADWAYS = [(120, 9), (60, 18), (30, 36), (15, 72), (10, 108), (6, 180), (4, 270), (3, 360)]   # minutes, trains each way over 18 hours
-DOUBLE_COST = 1.6   # a double-length train (two units, 800 seats) costs 1.6 times as much a km: one crew, twice the cars (assumption)
-LOAD_YEAR = 2100
+LOAD_YEAR, LIFE = 2100, 50
 
 
-def loads(M, built, ev):
-    """Rail trips a day on each built link (both directions), from each pair's fastest path."""
-    built = sorted(built)
-    stop = M.p["hsr"]["stop_min"]
-    w = M.mins[built] + stop
-    g = csr_matrix((np.concatenate([w, w]), (np.concatenate([M.la[built], M.lb[built]]),
-                                             np.concatenate([M.lb[built], M.la[built]]))), shape=(M.n_st, M.n_st))
-    lk = {}
-    for i in built:
-        lk[(M.la[i], M.lb[i])] = lk[(M.lb[i], M.la[i])] = i
-    origins = sorted(set(M.sa[ev["pair_rail"] > 0]))
-    _, pred = dijkstra(g, directed=False, indices=origins, return_predecessors=True)
-    row = {s: r for r, s in enumerate(origins)}
-    load = {i: 0.0 for i in built}
-    for k in np.nonzero(ev["pair_rail"] > 0)[0]:
-        a, b, t = M.sa[k], M.sb[k], ev["pair_rail"][k]
-        r, c = row[a], b
-        while c != a:
-            q = pred[r, c]
-            load[lk[(q, c)]] += t
-            c = q
-    return load
+def versions():
+    """{key: (title, parameters, cost case)} of the sensitivities, all at the Texas rate."""
+    def edit(change):
+        p = load_params()
+        change(p)
+        return p
+    err = load_params()["hsr"]["asc_error"]
+    return {
+        "keen": ("Travellers keener on trains", edit(lambda p: p["hsr"].update(asc_vs_car=p["hsr"]["asc_vs_car"] + err)), None),
+        "cool": ("Travellers cooler on trains", edit(lambda p: p["hsr"].update(asc_vs_car=p["hsr"]["asc_vs_car"] - err)), None),
+        "dear": ("Lines cost half as much again", edit(lambda p: p["costs"].update(multiplier=1.5)), None),
+        "cheap": ("Central costs, falling with experience", edit(lambda p: p["costs"]["learning"].update(on=True)), "central"),
+    }
 
 
-def trains(load_day):
-    """(minutes between trains, trains each way a day, cars: 1 single or 2 double, cost-weighted trains):
-    single 400-seat trains up to every 30 minutes, then double-length ones, as busy lines run them."""
-    need = load_day / 2 / (SEATS * LOAD_FACTOR)
-    for hw, n in HEADWAYS[:3]:
-        if need <= n:
-            return hw, n, 1, n
-    for hw, n in HEADWAYS[2:]:
-        if need / 2 <= n:
-            return hw, n, 2, n * DOUBLE_COST
-    hw, n = HEADWAYS[-1]
-    return hw, n, 2, n * DOUBLE_COST
+def projects_of(key, per_year, p=None, case=None):
+    """The plan's projects, simulated, or read back with --reuse."""
+    path = os.path.join(RUNS, f"{key}.json")
+    if "--reuse" in sys.argv and os.path.exists(path):
+        with open(path, encoding="utf-8") as f:
+            return Model(p=p, case=case), json.load(f)
+    t0 = time.time()
+    M, P = plan.simulate(per_year, p=p, case=case, log=(lambda s: print(s, flush=True)) if key == "texas" else (lambda s: None))
+    P = [{k: (float(v) if hasattr(v, "dtype") else [int(i) for i in v] if k == "links" else v) for k, v in q.items()} for q in P]
+    os.makedirs(RUNS, exist_ok=True)
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(P, f)
+    print(f"{key}: {len(P)} projects in {time.time() - t0:.0f}s", flush=True)
+    return M, P
+
+
+def programme(M, P, by_year, given):
+    """Dollars back for each dollar spent, over the whole programme, on top of the lines others build. After
+    LOAD_YEAR nothing grows. A line counts for LIFE years: a year's benefits are scaled by the share, by cost, of
+    the lines opened so far that are still within theirs."""
+    b, year = M.p["budget"], M.p["budget"]["start"]
+    d = 1 + b["discount"]
+    spent = sum(q["capital"] / q["years"] * d ** -(y - year) for q in P for y in range(q["start"], q["open"]))
+    back = 0.0
+    for y in range(min(q["open"] for q in P), max(q["open"] for q in P) + LIFE):
+        opened = [q for q in P if q["open"] <= y]
+        alive = sum(q["capital"] for q in opened if y < q["open"] + LIFE) / sum(q["capital"] for q in opened)
+        with_, without = by_year[min(y, LOAD_YEAR)], given[min(y, LOAD_YEAR)]
+        net = [((e["gain"] + e["wider"] + e["fares"]) * 365 / 1e6 - e["opex"]) for e in (with_, without)]
+        back += alive * (net[0] - net[1]) * d ** -(y - year)
+    return back / spent
+
+
+def describe(M, P):
+    """A plan's map and table data: projects, the network year by year, link loads and trains, and its summary."""
+    b, pl = M.p["budget"], M.p["plan"]
+    years = range(b["start"], b["end"] + 1)
+    others = plan.committed_links(M)
+    proj = [{"n": n + 1, "name": plan.name(M, q["links"]), "hub": q["hub"], "round": q["round"], "links": q["links"],
+             "start": q["start"], "open": q["open"], "ratio": round(q["ratio"], 2), "capital": round(q["capital"] / 1000, 1),
+             "km": round(float(M.track[q["links"]].sum())), "riders": round(q["rail_day"] * 365 / 1e6, 1)} for n, q in enumerate(P)]
+    rows, ev, given = [], {}, {}
+    for y in years:
+        theirs = {i for i, o in others.items() if o <= y}
+        open_ = theirs | {i for q in P if q["open"] <= y for i in q["links"]}
+        ev[y], given[y] = M.evaluate(open_, year=y), M.evaluate(theirs, year=y)
+        spent = sum(q["capital"] * min(1, max(0, (y + 1 - q["start"]) / q["years"])) for q in P)
+        rows.append({"year": y, "km": round(float(M.track[list(open_)].sum())) if open_ else 0, "stations": len(M.stations_of(open_)),
+                     "riders": round(ev[y]["rail"] * 365 / 1e6, 1), "spent": round(spent / 1000, 1)})
+    final = set(others) | {i for q in P for i in q["links"]}
+    last = ev[LOAD_YEAR]
+    n_trains, double, _ = M.trains(last["load"])
+    of = {i: n + 1 for n, q in enumerate(P) for i in q["links"]}
+    links = {int(i): {"p": of.get(i, 0), "open": others.get(i) or P[of[i] - 1]["open"], "load": round(float(last["load"][i])),
+                      "headway": round(M.p["costs"]["service_hours"] * 60 / float(n_trains[i])), "double": bool(double[i])} for i in final}
+    used, by_c, km_c = M.stations_of(final), {}, {}
+    for s in used:
+        c = M.st[M.sid[s]]["country"]
+        by_c[c] = by_c.get(c, 0) + 1
+    for i in final:
+        for s in (M.la[i], M.lb[i]):
+            c = M.st[M.sid[s]]["country"]
+            km_c[c] = km_c.get(c, 0) + float(M.track[i]) / 2
+    first = {}
+    for i, l in links.items():
+        for s in (M.la[i], M.lb[i]):
+            first[M.sid[s]] = min(first.get(M.sid[s], 9999), l["open"])
+    capital = sum(q["capital"] for q in P)
+    hubs = sorted((s for s in M.sid if M.st[s]["pop"] >= pl["hub_pop"]), key=lambda s: -M.st[s]["pop"])
+    summary = {"projects": len(P), "km": round(float(M.track[list(final)].sum())), "stations": len(used), "stations_by_country": by_c,
+               "km_by_country": {k: round(v) for k, v in km_c.items()},
+               "km_by_terrain": {k: round(sum(M.links[i]["km"][k] * M.p["costs"]["circuity"][k] for i in final)) for k in CLASSES},
+               "capital": round(capital / 1000), "done": max(q["open"] for q in P),
+               "riders": {y: rows[y - b["start"]]["riders"] for y in (2040, 2050, 2075, 2100)},
+               "km_open": {y: rows[y - b["start"]]["km"] for y in (2040, 2050, 2075, 2100)},
+               "air_trips_cut": round(last["air_trips"] * 365 / 1e6), "fares": round(last["fares"] * 365 / 1e9, 1), "opex": round(last["opex"] / 1000, 1),
+               "return": round(programme(M, P, ev, given), 2),
+               "under_1": round(sum(q["capital"] for q in P if q["ratio"] < 1) / capital, 2),
+               "first_line": {M.st[s]["name"]: first.get(s) for s in hubs}}
+    return {"projects": proj, "years": rows, "links": links, "summary": summary, "first": first}
+
+
+def run():
+    M = Model()
+    budget, rate = plan.per_resident_budget(M)
+    plans, sens = {}, {}
+    for k, f in sorted(BUDGETS, key=lambda x: x[0] != "texas"):
+        plans[k] = describe(*projects_of(k, budget * f))
+    for k, (title, p, case) in versions().items():
+        got = describe(*projects_of(k, budget, p=p, case=case))
+        sens[k] = {"title": title, **got["summary"], "links": sorted(got["links"])}
+    main = plans["texas"]
+    for i, l in main["links"].items():
+        l["sure"] = 1 + sum(i in s["links"] for s in sens.values())
+    sure = sum(round(float(M.track[i])) for i, l in main["links"].items() if l["sure"] == 1 + len(sens))
+    main["summary"]["km_in_every_version"] = sure
+
+    used = sorted({i for pl in plans.values() for i in pl["links"]})
+    links = [{"i": i, "a": M.links[i]["a"], "b": M.links[i]["b"], "path": coords(M, i), "km": round(float(M.track[i])),
+              "min": round(float(M.mins[i])), "terrain": {k: round(M.links[i]["km"][k]) for k in CLASSES if M.links[i]["km"][k] >= 1},
+              "capital": round(float(M.capital[i]) / 1000, 2), "border": round(float(M.border[i]))} for i in used]
+    stations = [{"id": s, "name": v["name"], "country": v["country"], "state": v["state"], "pop": v["pop"], "lat": v["lat"], "lon": v["lon"],
+                 "major": v["kind"] == "major"} for s, v in M.st.items()]
+    b = M.p["budget"]
+    meta = {"budget": round(budget / 1000, 1), "rate": round(rate), "people": b["population"],
+            "budgets": {k: round(budget * f / 1000, 1) for k, f in BUDGETS}, "load_year": LOAD_YEAR, "hub_pop": M.p["plan"]["hub_pop"],
+            "floor": b["floor_ratio"], "first_line_floor": b["first_line_floor"], "versions": 1 + len(sens), "fits": M.fits,
+            "candidates": len(plan.candidates(M)), "links": len(M.links), "ride_cap": M.p["hsr"]["max_ride_min"],
+            "sensitivity": {k: {x: y for x, y in v.items() if x != "links"} for k, v in sens.items()}}
+    os.makedirs(os.path.join(ROOT, "docs", "data"), exist_ok=True)
+    fares = {"fixed": M.p["hsr"]["fare_fixed"], "per_km": M.p["hsr"]["fare_per_km"], "factor": M.p["hsr"]["fare_factor"]}
+    with open(os.path.join(ROOT, "docs", "data", "plan.json"), "w", encoding="utf-8") as f:
+        json.dump({"meta": meta, "plans": plans, "links": links, "stations": stations, "stop_min": M.p["hsr"]["stop_min"], "fares": fares},
+                  f, separators=(",", ":"), ensure_ascii=False)
+    write_results(meta, plans, M)
+    print(json.dumps({k: v["summary"] for k, v in plans.items()}, indent=1, ensure_ascii=False))
+    print(json.dumps(meta["sensitivity"], indent=1, ensure_ascii=False))
 
 
 def coords(M, i):
@@ -77,158 +169,47 @@ def coords(M, i):
     return [[a["lat"], a["lon"]]] + [list(v) for v in l["via"]] + [[b["lat"], b["lon"]]]
 
 
-def describe(M, projects):
-    """A plan's map and table data: projects, the network year by year, link loads and trains in LOAD_YEAR,
-    and its summary."""
-    b = M.p["budget"]
-    years = list(range(b["start"], b["end"] + 1))
-    proj = []
-    for n, q in enumerate(projects):
-        proj.append({"n": n + 1, "name": plan.name(M, set(q["links"])), "hub": q["hub"], "round": q["round"],
-                     "links": q["links"], "start": q["start"], "open": q["open"], "years": q["years"],
-                     "ratio": round(q["ratio"], 2), "capital": round(q["capital"] / 1000, 1),
-                     "km": round(float(M.track[q["links"]].sum())), "appraise": q["appraise"],
-                     "riders": round(q["rail_day"] * 365 / 1e6, 1)})
-    rows = []
-    for y in years:
-        open_ = {i for q in projects if q["open"] <= y for i in q["links"]}
-        ev = M.evaluate(open_, year=y) if open_ else {"rail": 0.0}
-        spent = sum(q["capital"] * min(1, max(0, (y + 1 - q["start"]) / q["years"])) for q in projects)
-        rows.append({"year": y, "km": round(float(M.track[list(open_)].sum())) if open_ else 0,
-                     "stations": len(M.stations_of(open_)), "riders": round(ev["rail"] * 365 / 1e6, 1),
-                     "spent": round(spent / 1000, 1)})
-    built = {i for q in projects for i in q["links"]}
-    ev = M.evaluate(built, detail=True, year=LOAD_YEAR)
-    load = loads(M, built, ev)
-    tr = {i: trains(load[i]) for i in built}
-    link_rows = {int(i): {"p": next(n + 1 for n, q in enumerate(projects) if i in q["links"]), "load": round(load[i]),
-                          "headway": tr[i][0], "double": tr[i][2] == 2} for i in built}
-    used = M.stations_of(built)
-    by_c, km_c = {}, {}
-    for s in used:
-        c = M.st[M.sid[s]]["country"]
-        by_c[c] = by_c.get(c, 0) + 1
-    for i in built:
-        for s in (M.la[i], M.lb[i]):
-            c = M.st[M.sid[s]]["country"]
-            km_c[c] = km_c.get(c, 0) + float(M.track[i]) / 2
-    capital = sum(q["capital"] for q in projects)
-    yr = {r["year"]: r for r in rows}
-    first = {}
-    for q in projects:
-        for s in M.stations_of(q["links"]):
-            nm = M.sid[s]
-            if M.st[nm]["pop"] >= M.p["plan"]["hub_pop"] and nm not in first:
-                first[nm] = q["open"]
-    hubs = sorted((s for s in M.sid if M.st[s]["pop"] >= M.p["plan"]["hub_pop"]), key=lambda s: -M.st[s]["pop"])
-    summary = {"projects": len(projects), "km": round(float(M.track[list(built)].sum())), "stations": len(used),
-               "stations_by_country": by_c, "km_by_country": {k: round(v) for k, v in km_c.items()},
-               "km_by_terrain": {k: round(sum(M.links[i]["km"][k] * M.p["costs"]["circuity"][k] for i in built)) for k in CLASSES},
-               "capital": round(capital / 1000), "done": max((q["open"] for q in projects), default=None),
-               "riders_2050": yr[2050]["riders"], "riders_2100": yr[2100]["riders"],
-               "air_trips_cut_2100": round(ev["air_trips"] * 365 / 1e6),
-               "ratio": round(sum(q["ratio"] * q["capital"] for q in projects) / capital, 2) if capital else None,
-               "first_line": {M.st[s]["name"]: first.get(s) for s in hubs}}
-    return {"projects": proj, "years": rows, "links": link_rows, "summary": summary}
-
-
-def run():
-    M = Model()
-    budget, rate = plan.per_resident_budget(M)
-    plans, models = {}, {}
-    for k, f in BUDGETS:
-        t0 = time.time()
-        Mk, P = plan.simulate(budget * f, log=(lambda s: print(s, flush=True)) if k == "texas" else (lambda s: None))
-        plans[k] = describe(Mk, P)
-        models[k] = Mk
-        print(f"{k}: {len(P)} projects in {time.time() - t0:.0f}s", flush=True)
-    p2 = load_params()
-    p2["costs"]["learning"]["on"] = True
-    t0 = time.time()
-    M2, P2 = plan.simulate(budget, case="central", p=p2, log=lambda s: None)
-    sens = describe(M2, P2)
-    main = {i for q in plans["texas"]["projects"] for i in q["links"]}
-    sens["summary"]["extra"] = [q["name"] for q in sens["projects"] if not set(q["links"]) <= main][:15]
-    print(f"sensitivity: {len(P2)} projects in {time.time() - t0:.0f}s", flush=True)
-    p3 = load_params()
-    p3["hsr"]["asc_per_ln_km"] = 4.363
-    M3, P3 = plan.simulate(budget, p=p3, log=lambda s: None)
-    sens3 = describe(M3, P3)
-    sens3["summary"]["dropped"] = [q["name"] for q in plans["texas"]["projects"]
-                                   if not set(q["links"]) <= {i for x in sens3["projects"] for i in x["links"]}][:15]
-    print(f"Texas short-trip slope: {len(P3)} projects", flush=True)
-
-    used = sorted({int(i) for pl in plans.values() for i in pl["links"]})
-    links = [{"i": i, "a": M.links[i]["a"], "b": M.links[i]["b"], "path": coords(M, i),
-              "km": round(float(M.track[i])), "min": round(float(M.mins[i])),
-              "terrain": {k: round(M.links[i]["km"][k]) for k in CLASSES if M.links[i]["km"][k] >= 1},
-              "capital": round(float(M.capital[i]) / 1000, 2), "border": round(float(M.border[i]))} for i in used]
-    st_used = M.stations_of(used)
-    stations = [{"id": M.sid[s], "name": M.st[M.sid[s]]["name"], "country": M.st[M.sid[s]]["country"],
-                 "state": M.st[M.sid[s]]["state"], "pop": M.st[M.sid[s]]["pop"], "lat": M.st[M.sid[s]]["lat"],
-                 "lon": M.st[M.sid[s]]["lon"], "major": M.st[M.sid[s]]["kind"] == "major"} for s in sorted(st_used)]
-    meta = {"budget": round(budget / 1000, 1), "rate": round(rate), "people": M.p["budget"]["population"],
-            "budgets": {k: round(budget * f / 1000, 1) for k, f in BUDGETS}, "load_year": LOAD_YEAR,
-            "hub_pop": M.p["plan"]["hub_pop"], "floor": M.p["budget"]["floor_ratio"],
-            "fits": {k: v for k, v in M.fits.items()}, "candidates": len(plan.candidates(M)), "links": len(M.links),
-            "sensitivity": sens["summary"], "texas_slope": sens3["summary"]}
-    os.makedirs(os.path.join(ROOT, "docs", "data"), exist_ok=True)
-    with open(os.path.join(ROOT, "docs", "data", "plan.json"), "w", encoding="utf-8") as f:
-        json.dump({"meta": meta, "plans": plans, "links": links, "stations": stations,
-                   "hsr": {"stop_min": M.p["hsr"]["stop_min"], "fare_fixed": M.p["hsr"]["fare_fixed"],
-                           "fare_per_km": M.p["hsr"]["fare_per_km"]}}, f, separators=(",", ":"))
-    write_results(meta, plans, models["texas"])
-    print(json.dumps({k: v["summary"] for k, v in plans.items()}, indent=1))
-    print(json.dumps(sens["summary"], indent=1))
-
-
 def write_results(meta, plans, M):
-    s = plans["texas"]["summary"]
+    main = plans["texas"]
+    s = main["summary"]
+    by = lambda d: ", ".join(f"{k} {v:,}" for k, v in sorted(d.items()))  # noqa: E731
     L = ["# Results", "", "Written by `tools/build_plan.py`; the numbers the README and the map quote.", "",
-         f"## The plan at Texas Transit's rate (${meta['budget']}B a year)", "",
-         f"- {s['projects']} projects, {s['km']:,} km of track, {s['stations']} stations "
-         f"({', '.join(f'{v} in {k}' for k, v in sorted(s['stations_by_country'].items()))}); "
-         f"km by country: {', '.join(f'{k} {v:,}' for k, v in sorted(s['km_by_country'].items()))}",
+         f"## The main plan: Texas Transit's rate (${meta['budget']}B a year)", "",
+         f"- {s['projects']} projects, {s['km']:,} km of track ({by(s['km_by_country'])}), {s['stations']} stations ({by(s['stations_by_country'])})",
          f"- ${s['capital']:,}B to build (2025 dollars, high costs, no learning); the last line opens in {s['done']}",
-         f"- {s['riders_2050']}M riders a year in 2050, {s['riders_2100']}M in 2100; {s['air_trips_cut_2100']}M fewer air trips a year in 2100",
-         f"- the projects' benefit-cost ratios, weighted by capital: {s['ratio']}", "",
-         "## Budgets", "",
-         f"Texas Transit's high-speed plan spends about ${meta['rate']} a Texan a year; across the three countries' "
-         f"{sum(meta['people'].values()) / 1e6:.0f}M people that is ${meta['budget']}B a year.", "",
-         "| Budget | $B a year | Projects | km | $B | Last opens | km open 2040 | 2050 | 2075 | Riders 2100 (M) |",
-         "|---|---|---|---|---|---|---|---|---|---|"]
+         f"- {s['riders'][2050]:.0f}M riders a year in 2050, {s['riders'][2100]:.0f}M in 2100, with {s['air_trips_cut']}M fewer air trips",
+         f"- in 2100, ${s['fares']}B a year in fares against ${s['opex']}B in running costs",
+         f"- **each dollar spent returns ${s['return']:.2f}** over the whole programme; {s['under_1']:.0%} of the money goes to lines returning less than a dollar",
+         f"- {s['km_in_every_version']:,} km of it is built in all {meta['versions']} versions of the model below", "",
+         "## Budgets", "", f"Texas Transit's high-speed plan spends about ${meta['rate']} a Texan a year; across the three countries' "
+         f"{sum(meta['people'].values()) / 1e6:.0f}M people that is ${meta['budget']}B a year, reached over {M.p['budget']['ramp_years']} years.", "",
+         "| Budget | $B a year | Projects | km | $B | Last opens | km open 2040 | 2050 | 2075 | Riders 2100 (M) | Return per $1 |",
+         "|---|---|---|---|---|---|---|---|---|---|---|"]
     for k, _ in BUDGETS:
         x = plans[k]["summary"]
-        yr = {r["year"]: r for r in plans[k]["years"]}
-        L.append(f"| {k} | {meta['budgets'][k]} | {x['projects']} | {x['km']:,} | {x['capital']:,} | {x['done']} | "
-                 f"{yr[2040]['km']:,} | {yr[2050]['km']:,} | {yr[2075]['km']:,} | {x['riders_2100']} |")
-    L += ["", "## When each big city's first line opens", "", "| City | " + " | ".join(k for k, _ in BUDGETS) + " |",
-          "|---|" + "---|" * len(BUDGETS)]
+        L.append(f"| {k} | {meta['budgets'][k]} | {x['projects']} | {x['km']:,} | {x['capital']:,} | {x['done']} | {x['km_open'][2040]:,} | "
+                 f"{x['km_open'][2050]:,} | {x['km_open'][2075]:,} | {x['riders'][2100]:.0f} | {x['return']:.2f} |")
+    L += ["", "## How sure is it? The main plan under other assumptions", "",
+          "| Version | Projects | km | $B | Riders 2100 (M) | Return per $1 |", "|---|---|---|---|---|---|",
+          f"| Main plan | {s['projects']} | {s['km']:,} | {s['capital']:,} | {s['riders'][2100]:.0f} | {s['return']:.2f} |"]
+    for x in meta["sensitivity"].values():
+        L.append(f"| {x['title']} | {x['projects']} | {x['km']:,} | {x['capital']:,} | {x['riders'][2100]:.0f} | {x['return']:.2f} |")
+    cols = [(k, plans[k]["summary"]) for k, _ in BUDGETS] + [(k, v) for k, v in meta["sensitivity"].items()]
+    L += ["", "## When each big city's first line opens", "", "| City | " + " | ".join(k for k, _ in cols) + " |", "|---|" + "---|" * len(cols)]
     for c in s["first_line"]:
-        L.append(f"| {c} | " + " | ".join(str(plans[k]["summary"]["first_line"].get(c) or "never") for k, _ in BUDGETS) + " |")
-    L += ["", "## Projects at the Texas rate, in the order they start", "",
-          "| # | Project | Turn | Starts | Opens | km | $B | Ratio | Riders a year at appraisal (M) |",
-          "|---|---|---|---|---|---|---|---|---|"]
-    for p in plans["texas"]["projects"]:
+        L.append(f"| {c} | " + " | ".join(str(x["first_line"].get(c) or "never") for _, x in cols) + " |")
+    L += ["", "## Projects in the main plan, in the order they start", "", "Versions: how many of the model's versions also build all of it.", "",
+          "| # | Project | Turn | Starts | Opens | km | $B | Return per $1 | Riders added (M a year) | Versions |", "|---|---|---|---|---|---|---|---|---|---|"]
+    for p in main["projects"]:
         turn = f"{p['hub']} {p['round']}" if p["hub"] else "best left anywhere"
-        L.append(f"| {p['n']} | {p['name']} | {turn} | {p['start']} | {p['open']} | {p['km']} | {p['capital']} | {p['ratio']} | {p['riders']} |")
+        L.append(f"| {p['n']} | {p['name']} | {turn} | {p['start']} | {p['open']} | {p['km']} | {p['capital']} | {p['ratio']} | {p['riders']} | "
+                 f"{min(main['links'][i]['sure'] for i in p['links'])} of {meta['versions']} |")
     L += ["", f"## Busiest links in {LOAD_YEAR}", "", "| Link | Riders a day | Trains |", "|---|---|---|"]
-    lk = plans["texas"]["links"]
-    for i in sorted(lk, key=lambda i: -lk[i]["load"])[:15]:
-        l = M.links[i]
-        L.append(f"| {M.st[l['a']]['name']} - {M.st[l['b']]['name']} | {lk[i]['load']:,} | every {lk[i]['headway']} min"
-                 f"{', double-length' if lk[i]['double'] else ''} |")
-    se = meta["sensitivity"]
-    L += ["", "## Sensitivity: central costs with learning, Texas rate", "",
-          f"{se['projects']} projects, {se['km']:,} km, ${se['capital']:,}B, {se['riders_2100']}M riders a year in 2100, "
-          f"last opens {se['done']}. Projects it adds: {', '.join(se['extra']) or 'none'}.", ""]
-    s3 = meta["texas_slope"]
-    L += ["## Sensitivity: Texas's short-trip penalty (slope 4.363), Texas rate", "",
-          f"{s3['projects']} projects, {s3['km']:,} km, ${s3['capital']:,}B, {s3['riders_2100']}M riders a year in 2100, "
-          f"last opens {s3['done']}. Main-plan projects it leaves out: {', '.join(s3['dropped']) or 'none'}.", "",
-          "| City | first line opens |", "|---|---|"] + [f"| {c} | {y or 'never'} |" for c, y in s3["first_line"].items()] + [""]
+    for i in sorted(main["links"], key=lambda i: -main["links"][i]["load"])[:15]:
+        l, x = M.links[i], main["links"][i]
+        L.append(f"| {M.st[l['a']]['name']} - {M.st[l['b']]['name']} | {x['load']:,} | every {x['headway']} min{', double-length' if x['double'] else ''} |")
     with open(os.path.join(ROOT, "study", "results.md"), "w", encoding="utf-8") as f:
-        f.write("\n".join(L))
+        f.write("\n".join(L) + "\n")
 
 
 if __name__ == "__main__":

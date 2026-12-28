@@ -25,15 +25,15 @@
     "cost_per_vehicle_km": 0.12
   },
   "hsr": {
-    "access_min": 10,
-    "egress_min": 10,
+    "access_min": 25,
+    "egress_min": 20,
     "terminal_min": 15,
-    "headway_min": 30,
+    "headway_min": 60,
     "max_wait_min": 30,
     "fare_fixed": 15,
     "fare_per_km": 0.2,
-    "asc_vs_car": 0.461,
-    "asc_per_ln_km": 2.55,
+    "asc_vs_car": 1.1,
+    "asc_per_ln_km": 4.1,
     "asc_ref_km": 300,
     "max_ride_min": 300,
     "_max_ride": "Pairs more than 5 hours apart on the train (in-vehicle) are left to car and air: the mode model was calibrated on trips of about 300 km, and stretched to 1,500 km its time coefficients would move nearly every driver onto an 8-hour train. Five hours is about the outer edge of where high-speed rail holds a large share in Europe and China (Beijing-Shanghai 4.5 hours; assumption).",
@@ -48,36 +48,32 @@
       "water": 200
     },
     "_speed": "Average speed between stops by terrain (Texas's S1 standard, 320 km/h top speed, averages 260 between stops; assumption: curves and grades hold mountain sections to about 180).",
-    "today_kmh": 110,
-    "_today": "Today's trains stay in the base (NextGen's rail trips: 33M a year between the Northeast's metros alone). Where they run, the new train is valued as an improvement on them: today's share, plus the time it saves (data/flows/rail_today.csv: Amtrak's timetable between the Northeast's metros; elsewhere the straight line x 1.15 at today_kmh), or Texas's model against the car, whichever is higher. Fares count net of what today's riders already pay.",
-    "_asc": "Rail's constant against the car: asc_vs_car at asc_ref_km (300 km) and longer (Texas Transit's, calibrated to Brightline), falling by asc_per_ln_km per log of distance below it. Texas used 4.363; the main case here uses 2.55, the slope that reproduces today's rail shares between the Northeast's metros (NY-Philadelphia, Baltimore-Washington, NY-Boston ...: 33M riders a year, North America's largest observed intercity rail market) at today's train times and the model's fares and waits. Texas's slope is a sensitivity."
+    "_today": "Today's trains stay in the base (the survey's rail trips; Brightline's to Orlando from 2024, which the 2022 survey missed). Where they have a timetable (data/flows/rail_today.csv, approximate minutes) the new train is valued as an improvement on them: today's riders plus what the time saved draws; fully in the Northeast and for Brightline, and averaged with the fitted constant on corridors where the survey's count is thin (trust 0.5). The trains replaced take their fares and running costs with them, taken as equal.",
+    "_asc": "Rail's constant against the car at asc_ref_km (300 km) and longer, falling by asc_per_ln_km per log of distance below it: fitted on twelve corridors with trains today, outside Boston - Washington (study/calibrate.md). asc_error: two standard errors, for the sensitivities.",
+    "_access": "Getting to the station and from it, across the metro area: Texas Transit's own figures before it began counting the drive separately (this model doesn't).",
+    "_headway": "One train an hour, the least any line runs and what each is charged for. Busier lines run more, but their riders are not credited with the shorter wait (on the safe side).",
+    "fare_factor": {
+      "MX-MX": 0.4,
+      "MX-US": 0.7
+    },
+    "_fare_factor": "Inside Mexico fares are 40% of the US scale: about $23 Mexico City - Queretaro, in the range of today's first-class buses (reported at 296 to 537 pesos; the government's new train is reported at 150 to 200). Across the border, 70% (assumption).",
+    "asc_error": 0.42
   },
   "gravity": {
-    "fit_km": [
-      150,
-      1500
-    ],
     "fit_min_pop": 250000,
-    "factor": {
-      "US-US": 1.0,
-      "CA-CA": 1.0,
-      "MX-MX": 1.0,
-      "CA-US": 0.1,
-      "MX-US": 0.1,
-      "CA-MX": 0.05
-    },
     "border_min": {
       "CA-US": 30,
       "MX-US": 60,
       "CA-MX": 60
     },
-    "_doc": "US pairs are today's trips (NextGen). A Canadian or Mexican city makes the US rate of long trips per resident, times trip_rate, and spreads them over the cities and towns of the three countries the way US cities spread theirs (na/model.fit_destinations), a destination across a border counting at its factor. trip_rate: Canada 1; Mexico 0.4, about Mexico's domestic air trips per person against the US's (some 60M a year for 126M people against some 400M for 333M; buses carry most Mexican long trips, so the total is no lower than air suggests; assumption). Border factors: 0.1, which puts about one Canadian long trip in eight across the US border, as Statistics Canada's travel surveys find (about 37M Canadian trips to the US a year against some 275M domestic ones); the same for Mexico; 0.05 Canada-Mexico (assumptions). A pair across a border gets the foreign city's trips twice (there and back: the US survey has no foreign trips). bus_share_mx: the share of road trips with a Mexican end that go by bus (assumption). Crossing a border adds minutes to car and rail alike (rail with pre-clearance, as Amtrak Cascades).",
+    "_doc": "US pairs are the survey's (NextGen), trips of 50 miles or more. A Canadian or Mexican city makes long trips at the rate US cities with its accessibility make them, times trip_rate, spread over the three countries' cities and towns as US cities spread theirs (na/model.fit_destinations, foreign_trips). trip_rate: Canada 1; Mexico 0.4 (assumption: fewer cars, lower incomes; no national origin-destination survey was found). us_trip_share: the share of Canadians' long trips that go to the US, 27.1M of 302.5M in 2019 (Statistics Canada, National Travel Survey); the factor on destinations across a border is solved to give it, and used for Mexico too (assumption). bus_share_mx: the share of road trips with a Mexican end that go by bus (assumption). Crossing a border adds minutes to car and rail alike (rail with pre-clearance, as Amtrak Cascades).",
     "trip_rate": {
       "US": 1.0,
       "CA": 1.0,
       "MX": 0.4
     },
-    "bus_share_mx": 0.5
+    "bus_share_mx": 0.5,
+    "us_trip_share": 0.09
   },
   "value_factor": {
     "US": 1.0,
@@ -151,7 +147,7 @@
     "opex_per_train_km": 40.0,
     "maintenance_per_km": 0.25,
     "service_hours": 18,
-    "_opex": "Texas's: $40 a train-km for trains of about 400 seats, $0.25M a track km a year for upkeep, trains over 18 hours.",
+    "_opex": "Texas's: $40 a train-km for trains of about 400 seats, $0.25M a track km a year for upkeep, trains over 18 hours. Every link runs at least one train an hour, and enough to seat its riders at a 70% load, by single trains or double-length ones at 1.6 times the cost (one crew, twice the cars; assumption).",
     "country_factor": {
       "US": {
         "capital": 1.0,
@@ -166,7 +162,11 @@
         "opex": 0.7
       }
     },
-    "_country_factor": "Building and running costs as a share of US costs. Canada: the same (assumption; Alto's Toronto-Quebec City estimates are in the US range). Mexico: half to build (the 2014 Mexico City-Queretaro high-speed contract, 210 km for about 50.8B pesos, roughly $27M a km in 2025 dollars, against $62M a km on flat ground here) and 70% to run (wages; energy and trains at world prices) (assumptions from that evidence). A border link costs the average of its ends."
+    "_country_factor": "Building and running costs as a share of US costs. Canada: the same (assumption; Alto's Toronto-Quebec City estimates are in the US range). Mexico: half to build (the 2014 Mexico City-Queretaro high-speed contract, 210 km for about 50.8B pesos, roughly $27M a km in 2025 dollars, against $62M a km on flat ground here) and 70% to run (wages; energy and trains at world prices) (assumptions from that evidence). A border link costs the average of its ends.",
+    "multiplier": 1.0,
+    "seats": 400,
+    "load_factor": 0.7,
+    "double_cost": 1.6
   },
   "benefits": {
     "car_externality_per_vkm": 0.11,
@@ -186,14 +186,17 @@
       "per_100km": 0.5,
       "max": 10
     },
-    "floor_ratio": 0.25,
+    "floor_ratio": 0.5,
+    "first_line_floor": 0.25,
     "population": {
       "US": 331449281,
       "CA": 36991981,
       "MX": 126014024
     },
     "_population": "Census 2020 (US), 2021 (Canada), 2020 (Mexico, INEGI): the whole of each country, for the budget.",
-    "_doc": "per_resident_year: the yearly capital per resident (null: Texas Transit's high-speed rate, from its plan data). A project takes 6 years plus half a year per 100 km of new track, at most 10. floor_ratio: a candidate is never built if its ratio, given what's built before it, is below this (Texas's main plan built its branches down to 0.22)."
+    "_doc": "per_resident_year: the yearly capital per resident (null: Texas Transit's high-speed rate, from its plan data), reached in equal steps over ramp_years (no agency can start at full speed). A project takes 6 years plus half a year per 100 km of new track, at most 10; money spent before opening is carried at the discount rate. floor_ratio: a line is built only if it returns at least this many dollars for each one spent, given what's built before it. first_line_floor: the lower bar for the first line to reach a hub, so that every big city that can support one gets on the network early (a policy choice, not a finding).",
+    "ramp_years": 10,
+    "discount": 0.03
   },
   "growth": {
     "national_m": {
@@ -211,28 +214,53 @@
       },
       "CA": {
         "2020": 38.0,
-        "2050": 45.6,
-        "2100": 53.6
+        "2030": 41.656,
+        "2040": 43.951,
+        "2050": 45.622,
+        "2060": 47.145,
+        "2100": 53.612
       },
       "MX": {
         "2020": 126.0,
-        "2050": 148.9,
-        "2074": 146.6,
-        "2100": 130.2
+        "2030": 136.905,
+        "2040": 144.624,
+        "2050": 148.946,
+        "2060": 149.893,
+        "2074": 146.63,
+        "2100": 130.249
       }
     },
-    "_national": "People, millions. US: Census 2020, then the Census Bureau's 2023 National Population Projections, main series (np2023_d1_mid.csv). Canada and Mexico: 2020 estimates, then the UN World Population Prospects 2024 medium variant (as reported by its mirrors; the UN site was not reachable from the build).",
+    "_national": "People, millions. US: Census 2020, then the Census Bureau's 2023 National Population Projections, main series (np2023_d1_mid.csv). Canada and Mexico: UN World Population Prospects 2024, medium variant, as quoted by population sites (the UN's own site could not be reached from the build).",
     "us_trend_2010_2019": 0.0066,
     "fade_years": 30,
-    "_trend": "A US metro area grows at the national rate plus its own 2010-2019 lead or lag on the nation (0.66% a year), the lead fading by e every 30 years: Austin's 2.9% a year becomes 1.9% by 2040 and close to the nation's by 2100. Canadian and Mexican cities grow with their country (assumption).",
+    "_trend": "A US metro area grows at the national rate plus its own 2010-2019 lead or lag on the nation (0.66% a year), the lead fading by e every 30 years: Austin's 2.9% a year becomes about 1.4% by 2040. All US zones are then scaled together so they add up to the national projection. Canadian and Mexican cities grow with their country (assumption).",
     "appraise_after_opening": 20,
-    "_appraise": "A project is valued at the travel of 20 years after it opens: the middle, in present-value terms, of 50 years at 3%. Travel grows with the product of the two ends' people, at the gravity model's elasticity. Nothing grows after 2100.",
+    "_appraise": "A project is valued at the travel of 20 years after it opens: the middle, in present-value terms, of 50 years at 3%. Nothing grows after 2100.",
     "end": 2100
   },
   "plan": {
     "hub_pop": 2000000,
     "hub_reach_km": 350,
-    "_doc": "Hubs: cities of 2 million people or more (2020) take turns, biggest first, each building its best line leaving from its own network within 350 km of it, if that clears the floor ratio. After every 10 hub turns, the rest of the continent (lines with no station within 350 km of a hub) gets a turn for its best line (na/plan.py). So each big city starts early, its lines radiate outward, and places far from any big city are not left to the end.",
-    "rest_every": 10
+    "merge_km": 100,
+    "rest_every": 10,
+    "committed": [
+      [
+        "Merced",
+        "Fresno",
+        2033
+      ],
+      [
+        "Fresno",
+        "Visalia",
+        2033
+      ],
+      [
+        "Visalia",
+        "Bakersfield",
+        2033
+      ]
+    ],
+    "_committed": "Lines already being built with other money, open from the year given at no cost to this budget: California's Merced - Bakersfield, where track-laying began in December 2026 and service is planned for 2033. Not counted: Brightline West (still waiting on its federal loan in October 2026), Toronto - Quebec City and Alberta (planned, not funded to build), and Mexico's new conventional trains (Mexico City - Queretaro, due 2027, 160-200 km/h).",
+    "_doc": "Hubs: cities of 2 million people or more; one within merge_km of a bigger one shares its turns (Riverside with Los Angeles, Baltimore with Washington). Each takes a first turn, the city whose line does the most good a year going first; after that turns go in proportion to population (each to the hub with the most people per turn taken). At its turn a hub builds its best line leaving, by its new track, from its own network within 350 km of it, if that clears the floor. After every 10 hub turns the rest of the continent (lines with no station within 350 km of a hub) gets one."
   }
 }

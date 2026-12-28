@@ -3,6 +3,10 @@
 28 December 2026. This covers the code, data, assumptions, results, README and map as of `7cb680e`.
 It recommends changes and makes none. Tests ran in a scratch copy.
 
+**Since then:** the recommendations have been carried out, and the numbers below describe the version before that.
+The current results are in `study/results.md`. Not done: a licence (the owner's choice), Mexico's fares and
+trips from Mexican data, and original sources for the inputs marked in the README.
+
 ## Verdict
 
 The Northeast, Texas, Florida, Atlanta-Washington and Toronto-Montreal hold up under every correction

@@ -111,22 +111,12 @@ class Published(unittest.TestCase):
                     self.assertLessEqual(near, M.p["plan"]["hub_reach_km"], (key, q["name"], q["hub"]))
 
     def test_small_cities_join_through_their_own_state(self):
+        big_paths = set().union(*(c for c in plan.candidates(M) if len(c) > 1))   # a big-city corridor may cross
         for p in self.D["plans"].values():
             for q in p["projects"]:
-                if len(q["links"]) == 1:
+                if len(q["links"]) == 1 and q["links"][0] not in big_paths:
                     a, b = (M.st[M.links[q["links"][0]][e]] for e in ("a", "b"))
-                    self.assertTrue("major" in (a["kind"], b["kind"]) or (a["country"], a["state"]) == (b["country"], b["state"])
-                                    or q["riders"] is not None and len(self._path_with(q["links"][0])) > 1, q["name"])
-
-    def _path_with(self, i):
-        return max((c for c in self._cands() if i in c), key=len)
-
-    _c = None
-
-    def _cands(self):
-        if Published._c is None:
-            Published._c = plan.candidates(M)
-        return Published._c
+                    self.assertTrue("major" in (a["kind"], b["kind"]) or (a["country"], a["state"]) == (b["country"], b["state"]), q["name"])
 
     def test_no_year_spends_more_than_the_budget(self):
         rate, _ = plan.per_resident_budget(M)

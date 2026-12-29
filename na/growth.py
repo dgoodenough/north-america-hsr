@@ -19,6 +19,14 @@ def national(path, year):
     return path[str(ys[-1])]
 
 
+def ramp(path, year):
+    """A value rising in a straight line from nothing in path["from"] to path["add"] in path["to"], then steady
+    (0 today, or with no path)."""
+    if not path or year is None:
+        return 0.0
+    return path["add"] * min(1.0, max(0.0, (year - path["from"]) / (path["to"] - path["from"])))
+
+
 def zone_factors(zones, p, year):
     """Each zone's people in `year` as a multiple of 2020's."""
     g = p["growth"]

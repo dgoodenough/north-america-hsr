@@ -2,6 +2,7 @@
 
     python -m unittest discover tests        # about 15 seconds; needs only the files in git
 """
+import copy
 import json
 import os
 import re
@@ -13,9 +14,12 @@ import numpy as np
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 from na import growth, plan  # noqa: E402
+from na.geo import along, km  # noqa: E402
 from na.model import Model  # noqa: E402
+from na.terrain import _in_ring  # noqa: E402
+from tools.build_plan import rosy  # noqa: E402
 
-M = Model()
+M, BIG = Model(), Model(p=rosy())
 NAME = {M.st[s]["name"]: i for i, s in enumerate(M.sid)}
 
 
@@ -63,6 +67,25 @@ class Demand(unittest.TestCase):
         self.assertLess(sum(M.trips0["work"][k] + M.trips0["nonwork"][k]), 600_000)    # 1.66M with the short ones
 
 
+class GoBig(unittest.TestCase):
+    def test_the_brighter_outlook_is_the_one_described(self):
+        self.assertNotIn("rosy", BIG.p)
+        grow = BIG.p["hsr"]["appeal_growth"]
+        self.assertEqual([growth.ramp(grow, y) for y in (None, 2030)], [0, 0])
+        self.assertAlmostEqual(growth.ramp(grow, 2060), M.p["hsr"]["asc_error"])   # as params.json says
+        self.assertAlmostEqual(growth.ramp(BIG.p["growth"]["trips_a_person"], 2150), 0.25)
+        self.assertLess(BIG.capital.sum(), M.capital.sum())
+
+    def test_habit_fills_todays_trains_too(self):
+        """A new line on a corridor with trains today is credited with what it adds, not with the habit itself."""
+        L = route("Boston", "New York", "Washington")
+        same = copy.deepcopy(BIG.p)
+        same["hsr"].pop("appeal_growth")
+        a, b = BIG.evaluate(L, year=2100)["gain"], Model(p=same).evaluate(L, year=2100)["gain"]
+        self.assertGreater(a, b)
+        self.assertLess(a, 2 * b)
+
+
 class Lines(unittest.TestCase):
     def test_new_trains_keep_todays_riders(self):
         ev = M.evaluate(route("Boston", "New York", "Washington"), detail=True)
@@ -88,6 +111,25 @@ class Lines(unittest.TestCase):
         self.assertTrue((seats >= [0, 20_000 - 1e-6, 200_000 - 1e-6]).all())
         self.assertEqual(n[0], cp["service_hours"])
 
+    def test_south_florida_goes_round_the_everglades(self):
+        """No link has more than 2 km in protected land, stations' own surroundings aside."""
+        with open(os.path.join(ROOT, "data", "network", "florida_protected.json"), encoding="utf-8") as f:
+            units = json.load(f)
+        self.assertTrue({"Everglades National Park", "Big Cypress National Preserve"} <= {u["name"] for u in units})
+        rings = [[np.array(r) for r in p] for u in units for p in u["polygons"]]
+        cities = {M.sid[NAME[c]] for c in ("Miami", "Naples", "Cape Coral", "Port St. Lucie")}
+        south = [l for l in M.links if {l["a"], l["b"]} & cities]
+        self.assertGreater(len(south), 3)
+        for l in south:
+            pts = [(M.st[l["a"]]["lat"], M.st[l["a"]]["lon"]), *map(tuple, l["via"]), (M.st[l["b"]]["lat"], M.st[l["b"]]["lon"])]
+            inside = 0.0
+            for p, q in zip(pts, pts[1:]):
+                n = max(2, int(km(p, q) * 2))
+                for i in range(n):
+                    lat, lon = along(p, q, i / n)
+                    inside += any(sum(_in_ring(lon, lat, r) for r in poly) % 2 for poly in rings) * km(p, q) / n
+            self.assertLessEqual(inside, 2, (M.st[l["a"]]["name"], M.st[l["b"]]["name"]))
+
     def test_every_city_can_be_reached(self):
         for a, b in (("Salt Lake City", "Denver"), ("Laredo", "San Antonio"), ("New York", "Los Angeles")):
             self.assertTrue(route(a, b))
@@ -111,8 +153,9 @@ class Published(unittest.TestCase):
                     self.assertLessEqual(near, M.p["plan"]["hub_reach_km"], (key, q["name"], q["hub"]))
 
     def test_small_cities_join_through_their_own_state(self):
-        big_paths = set().union(*(c for c in plan.candidates(M) if len(c) > 1))   # a big-city corridor may cross
-        for p in self.D["plans"].values():
+        paths = {m: set().union(*(c for c in plan.candidates(m) if len(c) > 1)) for m in (M, BIG)}   # a big-city corridor may cross
+        for key, p in self.D["plans"].items():
+            big_paths = paths[BIG if key == "big" else M]
             for q in p["projects"]:
                 if len(q["links"]) == 1 and q["links"][0] not in big_paths:
                     a, b = (M.st[M.links[q["links"][0]][e]] for e in ("a", "b"))
@@ -120,7 +163,7 @@ class Published(unittest.TestCase):
 
     def test_no_year_spends_more_than_the_budget(self):
         rate, _ = plan.per_resident_budget(M)
-        for key, share in (("quarter", .25), ("half", .5), ("texas", 1), ("double", 2)):
+        for key, share in (("half", .25), ("main", .5), ("double", 1), ("big", 1)):
             left = plan.allowance(M, rate * share)
             for q in self.D["plans"][key]["projects"]:
                 for y in range(q["start"], q["open"]):
@@ -128,13 +171,14 @@ class Published(unittest.TestCase):
             self.assertGreaterEqual(min(left.values()), -100)    # rounding
 
     def test_the_readme_quotes_the_plan(self):
-        s = self.D["plans"]["texas"]["summary"]
+        s = self.D["plans"]["main"]["summary"]
         for number in (f"{s['projects']} lines", f"{s['km']:,} km", f"{s['stations']} stations", f"${s['capital'] / 1000:.2f} trillion",
                        f"${s['return']:.2f}", f"{s['km_in_every_version']:,} km"):
             self.assertIn(number, self.readme)
         for k, p in self.D["plans"].items():
             x = p["summary"]
-            row = re.search(rf"\| \**\${self.D['meta']['budgets'][k]:.0f}B[^\n]*", self.readme)
+            name = {"half": "Half", "main": "Main plan", "double": "Double", "big": "Go big"}[k]
+            row = re.search(rf"\| \**{name}, \${self.D['meta']['budgets'][k]:.0f}B[^\n]*", self.readme)
             self.assertTrue(row, k)
             for number in (x["projects"], f"{x['km']:,}", x["done"], f"${x['return']:.2f}"):
                 self.assertIn(str(number), row[0], k)

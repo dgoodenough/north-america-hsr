@@ -262,5 +262,26 @@
     ],
     "_committed": "Lines already being built with other money, open from the year given at no cost to this budget: California's Merced - Bakersfield, where track-laying began in December 2026 and service is planned for 2033. Not counted: Brightline West (still waiting on its federal loan in October 2026), Toronto - Quebec City and Alberta (planned, not funded to build), and Mexico's new conventional trains (Mexico City - Queretaro, due 2027, 160-200 km/h).",
     "_doc": "Hubs: cities of 2 million people or more; one within merge_km of a bigger one shares its turns (Riverside with Los Angeles, Baltimore with Washington). Each takes a first turn, the city whose line does the most good a year going first; after that turns go in proportion to population (each to the hub with the most people per turn taken). At its turn a hub builds its best line leaving, by its new track, from its own network within 350 km of it, if that clears the floor. After every 10 hub turns the rest of the continent (lines with no station within 350 km of a hub) gets one."
+  },
+ "rosy": {
+  "_doc": "The go-big case (tools/build_plan.py): what the plan becomes if things go rail's way, each within reason. Merged over the settings above for that case only. Not a forecast.",
+  "hsr": {
+   "appeal_growth": {"from": 2030, "to": 2090, "add": 0.84},
+   "_appeal_growth": "Rail's constant rises as people get used to trains: by the calibration's margin of error (0.42) by 2060 and twice that by 2090. At 0.84 a traveller torn evenly between car and train today picks the train about 70% of the time (assumption)."
+  },
+  "growth": {
+   "trips_a_person": {"from": 2030, "to": 2100, "add": 0.25},
+   "_trips_a_person": "Each person makes a quarter more long trips by 2100, about 0.3% a year, as incomes grow (assumption; the main plan holds them at today's)."
+  },
+  "gravity": {
+   "us_trip_share": 0.18,
+   "border_min": {"CA-US": 10, "MX-US": 60, "CA-MX": 60},
+   "_border": "Canada and the US on easy terms: twice today's share of Canadians' long trips go to the US, and pre-cleared trains lose 10 minutes at the border, not 30 (assumption)."
+  },
+  "costs": {
+   "case": "central",
+   "learning": {"on": true},
+   "_costs": "Central unit costs, falling with experience to 25% less, as in the study's cheaper version."
   }
+ }
 }

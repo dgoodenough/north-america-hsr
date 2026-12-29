@@ -243,11 +243,13 @@ class World(unittest.TestCase):
         self.assertEqual(compare_world.busy([("a", "b", 2000, 9)], pop, home)[0], 0)      # too far for a day
 
     def test_published_files_match_the_tool_and_the_readme(self):
-        self.assertEqual(json.loads(json.dumps(compare_world.tidy(compare_world.compare()))), self.W)
+        self.assertEqual(json.loads(json.dumps(compare_world.published()[0])), self.W)
         with open(os.path.join(ROOT, "README.md"), encoding="utf-8") as f:
             readme = f.read()
         for n in [*self.W["ours"].values(), *self.W["theirs"].values()]:
             self.assertIn(f"| {n['name']} | {len(n['lines'])} | {n['km']:,} | {n['middle']:,.0f} |", readme)
+        for r in self.W["left_out"]:      # the page says why the plan leaves them out
+            self.assertLess(r["return"], M.p["budget"]["floor_ratio"], r["name"])
         europe = self.W["theirs"]["Europe"]
         for n in self.W["ours"].values():
             self.assertIn(f"{100 * compare_world.share_above(n, europe['middle']):.0f}%", readme)

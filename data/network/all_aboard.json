@@ -1160,55 +1160,57 @@
 "Philadelphia",
 "Baltimore"
 ]
-},
-{
-"id": "US48260",
-"station": {
-"name": "Weirton",
-"state": "WV",
-"pop": 116903,
-"lat": 40.4039,
-"lon": -80.5763,
-"country": "US",
-"kind": "minor"
-},
-"between": [
-"Pittsburgh",
-"Columbus, OH"
-]
 }
 ],
 "lines": [
 [
-"Seattle",
-"Spokane",
-"Coeur d'Alene",
-"Missoula"
+"Oklahoma City",
+"Amarillo",
+"Colorado Springs",
+"Denver"
 ],
 [
-"Las Vegas",
-"St. George"
-],
-[
-"Tucson",
-"Las Cruces",
-"El Paso"
-],
-[
-"Rochester, MN",
-"Des Moines"
+"Denver",
+"Greeley",
+"Cheyenne",
+"Logan",
+"Ogden",
+"Salt Lake City"
 ],
 [
 "Rochester, MN",
+"Des Moines",
+"Omaha"
+],
+[
+"Amarillo",
+"Albuquerque"
+],
+[
+"Fargo",
+"Winnipeg"
+],
+[
+"Logan",
+"Pocatello",
+"Boise City"
+],
+[
+"Lexington",
+"Huntington"
+],
+[
+"Edmonton",
+"Saskatoon"
+],
+[
+"Omaha",
 "Sioux Falls"
 ],
 [
-"Sioux Falls",
-"Grand Island",
-"Cheyenne",
-"Fort Collins",
-"Greeley",
-"Denver"
+"Pocatello",
+"Idaho Falls",
+"Billings"
 ]
 ]
 }

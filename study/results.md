@@ -13,13 +13,13 @@ Written by `tools/build_plan.py`; the numbers the README and the map quote.
 
 ## The three plans
 
-The main plan spends $97 a year for each of the three countries' 494M people, half of what Texas Transit's plan spends on high-speed rail ($194 a Texan). Go Big and All 48 spend Texas's rate, with everything within reason going rail's way. Each rate is reached over 10 years.
+The main plan spends $97 a year for each of the three countries' 494M people, half of what Texas Transit's plan spends on high-speed rail ($194 a Texan). Go Big and All Aboard spend Texas's rate, with everything within reason going rail's way. Each rate is reached over 10 years.
 
-| Plan | $B a year | Projects | States | km | $B | Last opens | km open 2040 | 2050 | 2075 | Riders 2100 (M) | Return per $1 |
-|---|---|---|---|---|---|---|---|---|---|---|---|
-| Main Plan | 47.9 | 57 | 22 | 16,713 | 1,557 | 2073 | 1,539 | 5,525 | 16,713 | 403 | 0.77 |
-| Go Big | 95.8 | 160 | 39 | 43,877 | 2,418 | 2077 | 6,750 | 23,673 | 43,519 | 1251 | 1.29 |
-| All 48 | 95.8 | 166 | 48 | 47,081 | 2,615 | 2077 | 6,750 | 23,673 | 46,723 | 1264 | 1.24 |
+| Plan | $B a year | Projects | States | Provinces | km | $B | Last opens | km open 2040 | 2050 | 2075 | Riders 2100 (M) | Return per $1 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Main Plan | 47.9 | 57 | 22 | 3 | 16,713 | 1,557 | 2073 | 1,539 | 5,525 | 16,713 | 403 | 0.77 |
+| Go Big | 95.8 | 160 | 39 | 4 | 43,877 | 2,418 | 2077 | 6,750 | 23,673 | 43,519 | 1251 | 1.29 |
+| All Aboard | 95.8 | 170 | 48 | 6 | 49,200 | 2,720 | 2077 | 6,750 | 23,673 | 48,491 | 1274 | 1.21 |
 
 ## How sure is it? The main plan under other assumptions
 
@@ -33,7 +33,7 @@ The main plan spends $97 a year for each of the three countries' 494M people, ha
 
 ## When each big city's first line opens
 
-| City | Main Plan | Go Big | All 48 | keen | cool | dear | cheap |
+| City | Main Plan | Go Big | All Aboard | keen | cool | dear | cheap |
 |---|---|---|---|---|---|---|---|
 | Mexico City | 2051 | 2039 | 2039 | 2065 | 2053 | 2055 | 2041 |
 | New York | 2038 | 2037 | 2037 | 2038 | 2038 | 2039 | 2038 |
@@ -59,7 +59,7 @@ The main plan spends $97 a year for each of the three countries' 494M people, ha
 | Puebla | 2055 | 2044 | 2044 | 2066 | 2053 | 2060 | 2050 |
 | San Diego | 2048 | 2040 | 2040 | 2050 | 2047 | 2053 | 2045 |
 | Tampa | 2047 | 2041 | 2041 | 2049 | 2046 | 2052 | 2044 |
-| Denver | never | never | 2064 | never | never | never | never |
+| Denver | never | never | 2063 | never | never | never | never |
 | Baltimore | 2038 | 2037 | 2037 | 2038 | 2038 | 2039 | 2038 |
 | St. Louis | 2059 | 2047 | 2047 | 2068 | never | never | 2058 |
 | Charlotte | 2042 | 2039 | 2039 | 2042 | 2042 | 2044 | 2040 |
@@ -81,18 +81,22 @@ The main plan spends $97 a year for each of the three countries' 494M people, ha
 | Nashville | 2043 | 2040 | 2040 | 2043 | 2052 | 2061 | 2043 |
 | San Jose | never | 2045 | 2045 | 2069 | never | never | 2054 |
 
-## What All 48 adds to Go Big
+## What All Aboard adds to Go Big
 
 | Line | Starts | Opens | km | $B | Return per $1 | Riders added (M a year) |
 |---|---|---|---|---|---|---|
-| Des Moines - Rochester, MN | 2052 | 2060 | 303 | 11.9 | 0.42 | 2.1 |
-| Las Vegas - St. George | 2052 | 2059 | 204 | 16.6 | 0.2 | 1.4 |
-| Sioux Falls - Rochester, MN | 2053 | 2061 | 376 | 14.9 | 0.18 | 1.3 |
-| Seattle - Missoula | 2053 | 2063 | 734 | 69.9 | 0.15 | 4.7 |
-| Tucson - El Paso | 2054 | 2063 | 502 | 33.8 | 0.1 | 1.3 |
-| Denver - Sioux Falls | 2054 | 2064 | 1085 | 49.2 | 0.02 | 0.9 |
+| Omaha - Rochester, MN | 2052 | 2061 | 512 | 20.9 | 0.4 | 3.8 |
+| Lexington - Huntington | 2052 | 2059 | 200 | 10.4 | 0.23 | 1.2 |
+| Denver - Oklahoma City | 2053 | 2063 | 1031 | 51.9 | 0.16 | 3.6 |
+| Salt Lake City - Denver | 2053 | 2063 | 971 | 68.4 | 0.03 | 1.4 |
+| Boise City - Logan | 2054 | 2063 | 515 | 38.7 | 0.16 | 2.4 |
+| Edmonton - Saskatoon | 2054 | 2063 | 508 | 23.5 | 0.2 | 1.8 |
+| Sioux Falls - Omaha | 2054 | 2061 | 276 | 13.1 | 0.28 | 1.8 |
+| Albuquerque - Amarillo | 2055 | 2063 | 463 | 24.6 | 0.09 | 1.0 |
+| Pocatello - Billings | 2055 | 2063 | 496 | 36.1 | 0.19 | 2.6 |
+| Winnipeg - Fargo | 2069 | 2077 | 351 | 13.7 | 0.15 | 0.8 |
 
-And stops on lines that already pass: Wilmington, Delaware and Weirton, West Virginia.
+And a stop on a line that already passes: Wilmington, Delaware.
 
 ## Projects in the main plan, in the order they start
 

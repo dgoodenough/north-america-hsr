@@ -1,7 +1,7 @@
 # North America High-Speed Rail
 
 **Map:** [dgoodenough.github.io/north-america-hsr](https://dgoodenough.github.io/north-america-hsr/).
-It has a year slider, three plans (Main Plan, Go Big and All 48), a trip planner, a "when does my city get a train?" lookup, and a view of how
+It has a year slider, three plans (Main Plan, Go Big and All Aboard), a trip planner, a "when does my city get a train?" lookup, and a view of how
 sure each line is.
 
 Which high-speed lines the United States, Canada and Mexico could build, in what order, and what they would
@@ -61,18 +61,19 @@ least certain of the big cities': with cooler travellers or dearer lines it neve
 
 ### The other two plans
 
-| Plan | Lines | States | km | Last opens | km open in 2040 | 2050 | 2075 | Return per $1 |
-|---|---|---|---|---|---|---|---|---|
-| **Main Plan, $48B a year** | 57 | 22 | 16,713 | 2073 | 1,539 | 5,525 | 16,713 | $0.77 |
-| **Go Big, $96B a year** | 160 | 39 | 43,877 | 2077 | 6,750 | 23,673 | 43,519 | $1.29 |
-| **All 48, $96B a year** | 166 | 48 | 47,081 | 2077 | 6,750 | 23,673 | 46,723 | $1.24 |
+| Plan | Lines | States | Provinces | km | Last opens | km open in 2040 | 2050 | 2075 | Return per $1 |
+|---|---|---|---|---|---|---|---|---|---|
+| **Main Plan, $48B a year** | 57 | 22 | 3 | 16,713 | 2073 | 1,539 | 5,525 | 16,713 | $0.77 |
+| **Go Big, $96B a year** | 160 | 39 | 4 | 43,877 | 2077 | 6,750 | 23,673 | 43,519 | $1.29 |
+| **All Aboard, $96B a year** | 170 | 48 | 6 | 49,200 | 2077 | 6,750 | 23,673 | 48,491 | $1.21 |
 
 **Go Big** has twice the money and [everything within reason going rail's way](#go-big-everything-within-reason). It more than
 pays for itself, and carries 1.25 billion riders a year in 2100. Phoenix gets a train in 2041; Minneapolis, Seattle, Vancouver and
 Portland in 2047; Kansas City in 2048. New York–Montreal opens in 2052. Only Denver and Tijuana still miss out.
 
-**All 48** is Go Big plus [the cheapest lines to the states it misses](#all-48-a-station-in-every-mainland-state): six lines and two stops,
-for $197B more. Every mainland state has a station by 2064, and the network as a whole still returns more than it costs.
+**All Aboard** is Go Big plus [lines to the largest city of every mainland state it misses, and of Manitoba and
+Saskatchewan](#all-aboard-the-largest-city-in-every-state): ten lines and a stop, for $302B more. They are all open by
+2077, and the network as a whole still returns more than it costs.
 
 ## How it works
 
@@ -83,10 +84,10 @@ python tools/build_od.py      # today's US travel between NextGen zones  -> data
 python tools/build_zones.py   # zones and stations, three countries      -> data/zones/
 python tools/build_protected.py   # South Florida's protected land       -> data/network/florida_protected.json
 python tools/build_links.py   # candidate links and their terrain        -> data/network/links.json
-python tools/build_all48.py survey   # small cities in the states Go Big misses -> data/network/all48.json
+python tools/build_all_aboard.py survey   # small cities on the way to the states Go Big misses -> data/network/all_aboard.json
 python study/calibrate.py     # rail's appeal, from trains running today -> study/calibrate.md
 python tools/build_plan.py    # the plans (an hour or more)              -> docs/data/plan.json, study/results.md
-python tools/build_all48.py   # check All 48 still has the cheapest lines
+python tools/build_all_aboard.py   # check All Aboard still takes the cheapest way
 python -m unittest discover tests
 ```
 
@@ -186,28 +187,36 @@ The second button has Texas's full rate, $96B a year, and four things going rail
   minutes at the border, not 30.
 - **Building gets cheaper with practice:** central costs, falling to 25% less.
 
-### All 48: a station in every mainland state
+### All Aboard: the largest city in every state
 
-The third button is Go Big plus the cheapest lines to the states it misses: Colorado, Idaho, Montana, Nebraska, New Mexico,
-South Dakota, Utah and Wyoming. Delaware and West Virginia only need a stop, in Wilmington and Weirton, on lines that already pass.
+The third button is Go Big plus lines to the largest metro area of each mainland state it misses: Denver, Salt Lake City, Omaha,
+Albuquerque, Boise, Huntington, Sioux Falls, Billings and Cheyenne. Delaware's is Philadelphia's, so Wilmington gets a stop on the
+line that already passes. Des Moines joins too: Go Big reaches Iowa only at Davenport.
+
+In Canada it adds Winnipeg and Saskatoon. A province counts if it has more people than Wyoming, the smallest state, and isn't in the
+Maritimes, so there's no tunnel to Newfoundland and no line to Yellowknife.
 
 | Line it adds | Opens | km | Cost | Return per $1 |
 |---|---|---|---|---|
-| Rochester, Minnesota–Des Moines | 2060 | 303 | $12B | $0.42 |
-| Las Vegas–St. George, Utah | 2059 | 204 | $17B | $0.20 |
-| Rochester, Minnesota–Sioux Falls | 2061 | 376 | $15B | $0.18 |
-| Seattle–Spokane–Missoula | 2063 | 734 | $70B | $0.15 |
-| Tucson–Las Cruces–El Paso | 2063 | 502 | $34B | $0.10 |
-| Sioux Falls–Cheyenne–Denver | 2064 | 1,085 | $49B | $0.02 |
+| Rochester, Minnesota–Des Moines–Omaha | 2061 | 512 | $21B | $0.40 |
+| Lexington–Huntington, West Virginia | 2059 | 200 | $10B | $0.23 |
+| Oklahoma City–Colorado Springs–Denver | 2063 | 1,031 | $52B | $0.16 |
+| Denver–Cheyenne–Salt Lake City | 2063 | 971 | $68B | $0.03 |
+| Logan, Utah–Boise | 2063 | 515 | $39B | $0.16 |
+| Edmonton–Saskatoon | 2063 | 508 | $24B | $0.20 |
+| Omaha–Sioux Falls | 2061 | 276 | $13B | $0.28 |
+| Amarillo–Albuquerque | 2063 | 463 | $25B | $0.09 |
+| Pocatello–Idaho Falls–Billings | 2063 | 496 | $36B | $0.19 |
+| Fargo–Winnipeg | 2077 | 351 | $14B | $0.15 |
 
-- **How they were chosen:** in those states any metro area in the travel survey can have a station, however small. The cheapest set of
-  links joining every state to Go Big's network is then found exactly ([`tools/build_all48.py`](tools/build_all48.py)).
-- **Four hops go beyond the cheapest set,** for about $25B: to El Paso and Des Moines, the best next stops from the new lines,
-  and through Greeley to Denver, the biggest US city Go Big leaves out.
-- **Each line joins the nearest part of Go Big's network.** The West Coast's lines stay separate from the East's, so it isn't one
-  coast-to-coast network.
-- **They are there for reach, not return.** They use the money Go Big leaves over from 2052, best return first.
-- The two stops' riders aren't counted, and through trains aren't slowed for them.
+- **How they are joined:** by the cheapest set of links that reaches all of those cities from Go Big's network, found exactly
+  ([`tools/build_all_aboard.py`](tools/build_all_aboard.py)). It can pass through any metro area in the travel survey, however small.
+- **Order:** the largest city first, as soon as Go Big leaves the money, from 2052. Winnipeg waits for Go Big's own line to
+  Fargo, which opens in 2077.
+- **They are there for reach, not return.** Most cross a lot of open country between a few cities.
+- **It isn't one network.** The Rockies join the East through Oklahoma City, but California, the Pacific Northwest and
+  Alberta stay separate.
+- Wilmington's riders aren't counted, and through trains aren't slowed for the stop.
 
 ## What it leaves out
 

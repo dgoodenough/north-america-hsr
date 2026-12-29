@@ -66,9 +66,9 @@ def load_links():
         return json.load(f)["links"]
 
 
-def load_all48():
-    """What the all-48-states plan adds: stations, links and stops on lines already there (tools/build_all48.py)."""
-    with open(os.path.join(ROOT, "data", "network", "all48.json"), encoding="utf-8") as f:
+def load_all_aboard():
+    """What the All Aboard plan adds: stations, links and stops on lines already there (tools/build_all_aboard.py)."""
+    with open(os.path.join(ROOT, "data", "network", "all_aboard.json"), encoding="utf-8") as f:
         return json.load(f)
 
 
@@ -272,16 +272,16 @@ def learning(km_before, p):
 
 # ---------------------------------------------------------------- the network model
 class Model:
-    def __init__(self, p=None, case=None, all48=False):
+    def __init__(self, p=None, case=None, aboard=False):
         self.p = p or load_params()
         self.case = case
         self.st = load_stations()
-        if all48:       # its stations and links come after the rest, so every other number stays the same
-            self.st.update(load_all48()["stations"])
+        if aboard:       # its stations and links come after the rest, so every other number stays the same
+            self.st.update(load_all_aboard()["stations"])
         self.sid = list(self.st)
         self.si = {s: i for i, s in enumerate(self.sid)}
         self.zones = load_zones()
-        self.links = load_links() + (load_all48()["links"] if all48 else [])
+        self.links = load_links() + (load_all_aboard()["links"] if aboard else [])
         self.dem, self.fits = demand(self.zones, self.p)
         geo = [link_geometry(l, self.p) for l in self.links]
         self.track = np.array([g[0] for g in geo])

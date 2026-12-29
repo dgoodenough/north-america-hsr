@@ -36,6 +36,7 @@ from na.growth import ramp, zone_factors
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CLASSES = ("flat", "rolling", "mountain", "water")
+CITY_STATE = {"US19340": "IA"}      # Davenport: more of its metro area is in Illinois, but the city is in Iowa
 CASE = {"low": 0, "central": 1, "high": 2}
 
 
@@ -63,6 +64,12 @@ def load_zones():
 def load_links():
     with open(os.path.join(ROOT, "data", "network", "links.json"), encoding="utf-8") as f:
         return json.load(f)["links"]
+
+
+def load_all48():
+    """What the all-48-states plan adds: stations, links and stops on lines already there (tools/build_all48.py)."""
+    with open(os.path.join(ROOT, "data", "network", "all48.json"), encoding="utf-8") as f:
+        return json.load(f)
 
 
 def cpair(a, b):
@@ -265,14 +272,16 @@ def learning(km_before, p):
 
 # ---------------------------------------------------------------- the network model
 class Model:
-    def __init__(self, p=None, case=None):
+    def __init__(self, p=None, case=None, all48=False):
         self.p = p or load_params()
         self.case = case
         self.st = load_stations()
+        if all48:       # its stations and links come after the rest, so every other number stays the same
+            self.st.update(load_all48()["stations"])
         self.sid = list(self.st)
         self.si = {s: i for i, s in enumerate(self.sid)}
         self.zones = load_zones()
-        self.links = load_links()
+        self.links = load_links() + (load_all48()["links"] if all48 else [])
         self.dem, self.fits = demand(self.zones, self.p)
         geo = [link_geometry(l, self.p) for l in self.links]
         self.track = np.array([g[0] for g in geo])

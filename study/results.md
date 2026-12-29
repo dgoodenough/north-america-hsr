@@ -11,16 +11,15 @@ Written by `tools/build_plan.py`; the numbers the README and the map quote.
 - **each dollar spent returns $0.77** over the whole programme; 75% of the money goes to lines returning less than a dollar
 - 8,203 km of it is built in all 5 versions of the model below
 
-## Budgets
+## The three plans
 
-The main budget is $97 a year for each of the three countries' 494M people, half of what Texas Transit's plan spends on high-speed rail ($194 a Texan); double is Texas's rate. Each is reached over 10 years.
+The main plan spends $97 a year for each of the three countries' 494M people, half of what Texas Transit's plan spends on high-speed rail ($194 a Texan). Go Big and All 48 spend Texas's rate, with everything within reason going rail's way. Each rate is reached over 10 years.
 
-| Budget | $B a year | Projects | km | $B | Last opens | km open 2040 | 2050 | 2075 | Riders 2100 (M) | Return per $1 |
-|---|---|---|---|---|---|---|---|---|---|---|
-| half | 24.0 | 50 | 14,767 | 1,370 | 2100 | 993 | 3,212 | 8,293 | 378 | 0.88 |
-| main | 47.9 | 57 | 16,713 | 1,557 | 2073 | 1,539 | 5,525 | 16,713 | 403 | 0.77 |
-| double | 95.8 | 59 | 16,809 | 1,571 | 2073 | 4,084 | 14,081 | 16,809 | 404 | 0.73 |
-| big | 95.8 | 160 | 43,877 | 2,418 | 2077 | 6,750 | 23,673 | 43,519 | 1251 | 1.29 |
+| Plan | $B a year | Projects | States | km | $B | Last opens | km open 2040 | 2050 | 2075 | Riders 2100 (M) | Return per $1 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Main Plan | 47.9 | 57 | 22 | 16,713 | 1,557 | 2073 | 1,539 | 5,525 | 16,713 | 403 | 0.77 |
+| Go Big | 95.8 | 160 | 39 | 43,877 | 2,418 | 2077 | 6,750 | 23,673 | 43,519 | 1251 | 1.29 |
+| All 48 | 95.8 | 166 | 48 | 47,081 | 2,615 | 2077 | 6,750 | 23,673 | 46,723 | 1264 | 1.24 |
 
 ## How sure is it? The main plan under other assumptions
 
@@ -34,53 +33,66 @@ The main budget is $97 a year for each of the three countries' 494M people, half
 
 ## When each big city's first line opens
 
-| City | half | main | double | big | keen | cool | dear | cheap |
-|---|---|---|---|---|---|---|---|---|
-| Mexico City | 2074 | 2051 | 2044 | 2039 | 2065 | 2053 | 2055 | 2041 |
-| New York | 2040 | 2038 | 2037 | 2037 | 2038 | 2038 | 2039 | 2038 |
-| Los Angeles | 2058 | 2046 | 2040 | 2039 | 2047 | 2044 | 2048 | 2043 |
-| Chicago | 2075 | 2057 | 2046 | 2044 | 2058 | never | never | 2054 |
-| Dallas | 2048 | 2041 | 2038 | 2038 | 2041 | 2041 | 2044 | 2040 |
-| Houston | 2048 | 2041 | 2038 | 2038 | 2041 | 2041 | 2044 | 2040 |
-| Washington | 2040 | 2038 | 2037 | 2037 | 2038 | 2038 | 2039 | 2038 |
-| Philadelphia | 2040 | 2038 | 2037 | 2037 | 2038 | 2038 | 2039 | 2038 |
-| Toronto | 2042 | 2039 | 2037 | 2038 | 2039 | 2039 | 2040 | 2038 |
-| Miami | 2064 | 2047 | 2041 | 2041 | 2050 | 2046 | 2052 | 2044 |
-| Atlanta | 2050 | 2042 | 2039 | 2039 | 2042 | 2042 | 2044 | 2040 |
-| Monterrey | 2077 | 2052 | 2045 | 2039 | 2065 | 2054 | 2057 | 2041 |
-| Guadalajara | 2074 | 2051 | 2044 | 2044 | 2065 | 2053 | 2055 | 2050 |
-| Boston | 2040 | 2038 | 2037 | 2037 | 2038 | 2038 | 2039 | 2038 |
-| Phoenix | never | never | never | 2041 | 2056 | never | never | 2048 |
-| San Francisco | 2065 | 2048 | 2041 | 2041 | 2056 | 2045 | 2050 | 2049 |
-| Riverside | 2058 | 2046 | 2040 | 2039 | 2047 | 2044 | 2048 | 2043 |
-| Detroit | 2094 | 2060 | 2047 | 2038 | 2065 | never | never | 2052 |
-| Montreal | 2042 | 2039 | 2037 | 2038 | 2039 | 2039 | 2040 | 2038 |
-| Seattle | never | never | never | 2047 | never | never | never | never |
-| Minneapolis | never | never | never | 2047 | 2065 | never | never | 2063 |
-| Puebla | 2082 | 2055 | 2044 | 2044 | 2066 | 2053 | 2060 | 2050 |
-| San Diego | 2059 | 2048 | 2042 | 2040 | 2050 | 2047 | 2053 | 2045 |
-| Tampa | 2064 | 2047 | 2041 | 2041 | 2049 | 2046 | 2052 | 2044 |
-| Denver | never | never | never | never | never | never | never | never |
-| Baltimore | 2040 | 2038 | 2037 | 2037 | 2038 | 2038 | 2039 | 2038 |
-| St. Louis | 2097 | 2059 | 2046 | 2047 | 2068 | never | never | 2058 |
-| Charlotte | 2050 | 2042 | 2039 | 2039 | 2042 | 2042 | 2044 | 2040 |
-| Orlando | 2064 | 2047 | 2040 | 2041 | 2046 | 2046 | 2054 | 2047 |
-| Vancouver | never | never | never | 2047 | never | never | never | never |
-| San Antonio | 2049 | 2041 | 2037 | 2037 | 2041 | 2041 | 2046 | 2039 |
-| Portland, OR | never | never | never | 2047 | never | never | never | never |
-| Pittsburgh | 2082 | 2056 | 2045 | 2043 | 2059 | never | 2068 | 2048 |
-| Sacramento | 2059 | 2048 | 2042 | 2040 | 2050 | 2047 | 2053 | 2045 |
-| Toluca | 2081 | 2059 | 2046 | 2045 | 2071 | never | never | 2054 |
-| Austin | 2049 | 2041 | 2037 | 2037 | 2041 | 2041 | 2046 | 2039 |
-| Las Vegas | 2058 | 2046 | 2040 | 2039 | 2047 | 2044 | 2048 | 2043 |
-| Cincinnati | never | 2060 | 2048 | 2043 | 2058 | never | never | 2048 |
-| Kansas City | never | never | never | 2048 | never | never | never | 2055 |
-| Columbus, OH | never | 2060 | 2048 | 2043 | 2059 | never | never | 2048 |
-| Indianapolis | 2082 | 2055 | 2044 | 2045 | 2055 | never | never | 2053 |
-| Cleveland | never | 2062 | 2049 | 2045 | 2065 | never | never | 2054 |
-| Tijuana | never | never | never | never | never | never | never | never |
-| Nashville | 2056 | 2043 | 2039 | 2040 | 2043 | 2052 | 2061 | 2043 |
-| San Jose | never | never | never | 2045 | 2069 | never | never | 2054 |
+| City | Main Plan | Go Big | All 48 | keen | cool | dear | cheap |
+|---|---|---|---|---|---|---|---|
+| Mexico City | 2051 | 2039 | 2039 | 2065 | 2053 | 2055 | 2041 |
+| New York | 2038 | 2037 | 2037 | 2038 | 2038 | 2039 | 2038 |
+| Los Angeles | 2046 | 2039 | 2039 | 2047 | 2044 | 2048 | 2043 |
+| Chicago | 2057 | 2044 | 2044 | 2058 | never | never | 2054 |
+| Dallas | 2041 | 2038 | 2038 | 2041 | 2041 | 2044 | 2040 |
+| Houston | 2041 | 2038 | 2038 | 2041 | 2041 | 2044 | 2040 |
+| Washington | 2038 | 2037 | 2037 | 2038 | 2038 | 2039 | 2038 |
+| Philadelphia | 2038 | 2037 | 2037 | 2038 | 2038 | 2039 | 2038 |
+| Toronto | 2039 | 2038 | 2038 | 2039 | 2039 | 2040 | 2038 |
+| Miami | 2047 | 2041 | 2041 | 2050 | 2046 | 2052 | 2044 |
+| Atlanta | 2042 | 2039 | 2039 | 2042 | 2042 | 2044 | 2040 |
+| Monterrey | 2052 | 2039 | 2039 | 2065 | 2054 | 2057 | 2041 |
+| Guadalajara | 2051 | 2044 | 2044 | 2065 | 2053 | 2055 | 2050 |
+| Boston | 2038 | 2037 | 2037 | 2038 | 2038 | 2039 | 2038 |
+| Phoenix | never | 2041 | 2041 | 2056 | never | never | 2048 |
+| San Francisco | 2048 | 2041 | 2041 | 2056 | 2045 | 2050 | 2049 |
+| Riverside | 2046 | 2039 | 2039 | 2047 | 2044 | 2048 | 2043 |
+| Detroit | 2060 | 2038 | 2038 | 2065 | never | never | 2052 |
+| Montreal | 2039 | 2038 | 2038 | 2039 | 2039 | 2040 | 2038 |
+| Seattle | never | 2047 | 2047 | never | never | never | never |
+| Minneapolis | never | 2047 | 2047 | 2065 | never | never | 2063 |
+| Puebla | 2055 | 2044 | 2044 | 2066 | 2053 | 2060 | 2050 |
+| San Diego | 2048 | 2040 | 2040 | 2050 | 2047 | 2053 | 2045 |
+| Tampa | 2047 | 2041 | 2041 | 2049 | 2046 | 2052 | 2044 |
+| Denver | never | never | 2064 | never | never | never | never |
+| Baltimore | 2038 | 2037 | 2037 | 2038 | 2038 | 2039 | 2038 |
+| St. Louis | 2059 | 2047 | 2047 | 2068 | never | never | 2058 |
+| Charlotte | 2042 | 2039 | 2039 | 2042 | 2042 | 2044 | 2040 |
+| Orlando | 2047 | 2041 | 2041 | 2046 | 2046 | 2054 | 2047 |
+| Vancouver | never | 2047 | 2047 | never | never | never | never |
+| San Antonio | 2041 | 2037 | 2037 | 2041 | 2041 | 2046 | 2039 |
+| Portland, OR | never | 2047 | 2047 | never | never | never | never |
+| Pittsburgh | 2056 | 2043 | 2043 | 2059 | never | 2068 | 2048 |
+| Sacramento | 2048 | 2040 | 2040 | 2050 | 2047 | 2053 | 2045 |
+| Toluca | 2059 | 2045 | 2045 | 2071 | never | never | 2054 |
+| Austin | 2041 | 2037 | 2037 | 2041 | 2041 | 2046 | 2039 |
+| Las Vegas | 2046 | 2039 | 2039 | 2047 | 2044 | 2048 | 2043 |
+| Cincinnati | 2060 | 2043 | 2043 | 2058 | never | never | 2048 |
+| Kansas City | never | 2048 | 2048 | never | never | never | 2055 |
+| Columbus, OH | 2060 | 2043 | 2043 | 2059 | never | never | 2048 |
+| Indianapolis | 2055 | 2045 | 2045 | 2055 | never | never | 2053 |
+| Cleveland | 2062 | 2045 | 2045 | 2065 | never | never | 2054 |
+| Tijuana | never | never | never | never | never | never | never |
+| Nashville | 2043 | 2040 | 2040 | 2043 | 2052 | 2061 | 2043 |
+| San Jose | never | 2045 | 2045 | 2069 | never | never | 2054 |
+
+## What All 48 adds to Go Big
+
+| Line | Starts | Opens | km | $B | Return per $1 | Riders added (M a year) |
+|---|---|---|---|---|---|---|
+| Des Moines - Rochester, MN | 2052 | 2060 | 303 | 11.9 | 0.42 | 2.1 |
+| Las Vegas - St. George | 2052 | 2059 | 204 | 16.6 | 0.2 | 1.4 |
+| Sioux Falls - Rochester, MN | 2053 | 2061 | 376 | 14.9 | 0.18 | 1.3 |
+| Seattle - Missoula | 2053 | 2063 | 734 | 69.9 | 0.15 | 4.7 |
+| Tucson - El Paso | 2054 | 2063 | 502 | 33.8 | 0.1 | 1.3 |
+| Denver - Sioux Falls | 2054 | 2064 | 1085 | 49.2 | 0.02 | 0.9 |
+
+And stops on lines that already pass: Wilmington, Delaware and Weirton, West Virginia.
 
 ## Projects in the main plan, in the order they start
 

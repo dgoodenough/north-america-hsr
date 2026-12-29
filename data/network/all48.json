@@ -1,0 +1,1214 @@
+{
+"stations": {
+"US13740": {
+"name": "Billings",
+"country": "US",
+"state": "MT",
+"pop": 176027,
+"lat": 45.7645,
+"lon": -108.5808,
+"kind": "minor"
+},
+"US16220": {
+"name": "Casper",
+"country": "US",
+"state": "WY",
+"pop": 79955,
+"lat": 42.8422,
+"lon": -106.3353,
+"kind": "minor"
+},
+"US16940": {
+"name": "Cheyenne",
+"country": "US",
+"state": "WY",
+"pop": 100512,
+"lat": 41.1539,
+"lon": -104.7713,
+"kind": "minor"
+},
+"US17660": {
+"name": "Coeur d'Alene",
+"country": "US",
+"state": "ID",
+"pop": 171362,
+"lat": 47.7386,
+"lon": -116.8374,
+"kind": "minor"
+},
+"US22140": {
+"name": "Farmington",
+"country": "US",
+"state": "NM",
+"pop": 121661,
+"lat": 36.724,
+"lon": -108.2202,
+"kind": "minor"
+},
+"US24260": {
+"name": "Grand Island",
+"country": "US",
+"state": "NE",
+"pop": 86467,
+"lat": 40.9518,
+"lon": -98.3173,
+"kind": "minor"
+},
+"US24300": {
+"name": "Grand Junction",
+"country": "US",
+"state": "CO",
+"pop": 155703,
+"lat": 39.0929,
+"lon": -108.5467,
+"kind": "minor"
+},
+"US24500": {
+"name": "Great Falls",
+"country": "US",
+"state": "MT",
+"pop": 84414,
+"lat": 47.4916,
+"lon": -111.3066,
+"kind": "minor"
+},
+"US26820": {
+"name": "Idaho Falls",
+"country": "US",
+"state": "ID",
+"pop": 157429,
+"lat": 43.5359,
+"lon": -112.0089,
+"kind": "minor"
+},
+"US30300": {
+"name": "Lewiston",
+"country": "US",
+"state": "ID",
+"pop": 64375,
+"lat": 46.392,
+"lon": -116.9922,
+"kind": "minor"
+},
+"US30860": {
+"name": "Logan",
+"country": "US",
+"state": "UT",
+"pop": 147348,
+"lat": 41.7794,
+"lon": -111.8428,
+"kind": "minor"
+},
+"US33540": {
+"name": "Missoula",
+"country": "US",
+"state": "MT",
+"pop": 117922,
+"lat": 46.8755,
+"lon": -114.0215,
+"kind": "minor"
+},
+"US38540": {
+"name": "Pocatello",
+"country": "US",
+"state": "ID",
+"pop": 87018,
+"lat": 42.8711,
+"lon": -112.4251,
+"kind": "minor"
+},
+"US39380": {
+"name": "Pueblo",
+"country": "US",
+"state": "CO",
+"pop": 168162,
+"lat": 38.2658,
+"lon": -104.647,
+"kind": "minor"
+},
+"US39660": {
+"name": "Rapid City",
+"country": "US",
+"state": "SD",
+"pop": 147392,
+"lat": 44.0904,
+"lon": -103.2421,
+"kind": "minor"
+},
+"US41100": {
+"name": "St. George",
+"country": "US",
+"state": "UT",
+"pop": 180279,
+"lat": 37.1302,
+"lon": -113.524,
+"kind": "minor"
+},
+"US42140": {
+"name": "Santa Fe",
+"country": "US",
+"state": "NM",
+"pop": 154823,
+"lat": 35.6326,
+"lon": -106.0048,
+"kind": "minor"
+}
+},
+"links": [
+{
+"a": "US10740",
+"b": "US22140",
+"via": [],
+"km": {
+"flat": 10.0,
+"rolling": 209.1,
+"mountain": 10.0,
+"water": 0.0
+}
+},
+{
+"a": "US10740",
+"b": "US42140",
+"via": [],
+"km": {
+"flat": 0.0,
+"rolling": 54.3,
+"mountain": 24.7,
+"water": 0.0
+}
+},
+{
+"a": "US11100",
+"b": "US39380",
+"via": [],
+"km": {
+"flat": 149.8,
+"rolling": 254.7,
+"mountain": 20.0,
+"water": 0.0
+}
+},
+{
+"a": "US11100",
+"b": "US42140",
+"via": [],
+"km": {
+"flat": 119.8,
+"rolling": 184.7,
+"mountain": 74.9,
+"water": 0.0
+}
+},
+{
+"a": "US13380",
+"b": "US30300",
+"via": [],
+"km": {
+"flat": 64.7,
+"rolling": 139.3,
+"mountain": 288.6,
+"water": 0.0
+}
+},
+{
+"a": "US13740",
+"b": "US14260",
+"via": [],
+"km": {
+"flat": 19.9,
+"rolling": 114.7,
+"mountain": 528.7,
+"water": 0.0
+}
+},
+{
+"a": "US13740",
+"b": "US16220",
+"via": [],
+"km": {
+"flat": 19.8,
+"rolling": 133.5,
+"mountain": 217.5,
+"water": 0.0
+}
+},
+{
+"a": "US13740",
+"b": "US24500",
+"via": [],
+"km": {
+"flat": 5.0,
+"rolling": 193.7,
+"mountain": 84.5,
+"water": 0.0
+}
+},
+{
+"a": "US13740",
+"b": "US26820",
+"via": [],
+"km": {
+"flat": 54.6,
+"rolling": 198.5,
+"mountain": 114.2,
+"water": 0.0
+}
+},
+{
+"a": "US13740",
+"b": "US30860",
+"via": [],
+"km": {
+"flat": 5.0,
+"rolling": 84.9,
+"mountain": 424.7,
+"water": 0.0
+}
+},
+{
+"a": "US13740",
+"b": "US33540",
+"via": [],
+"km": {
+"flat": 29.7,
+"rolling": 163.3,
+"mountain": 242.5,
+"water": 0.0
+}
+},
+{
+"a": "US13740",
+"b": "US39660",
+"via": [],
+"km": {
+"flat": 15.0,
+"rolling": 399.6,
+"mountain": 45.0,
+"water": 0.0
+}
+},
+{
+"a": "US14260",
+"b": "US26820",
+"via": [],
+"km": {
+"flat": 83.8,
+"rolling": 54.2,
+"mountain": 217.0,
+"water": 0.0
+}
+},
+{
+"a": "US14260",
+"b": "US30300",
+"via": [],
+"km": {
+"flat": 9.9,
+"rolling": 79.2,
+"mountain": 222.7,
+"water": 0.0
+}
+},
+{
+"a": "US14260",
+"b": "US30860",
+"via": [],
+"km": {
+"flat": 128.7,
+"rolling": 118.8,
+"mountain": 178.3,
+"water": 0.0
+}
+},
+{
+"a": "US14260",
+"b": "US33540",
+"via": [],
+"km": {
+"flat": 9.9,
+"rolling": 24.9,
+"mountain": 372.9,
+"water": 0.0
+}
+},
+{
+"a": "US14260",
+"b": "US38540",
+"via": [],
+"km": {
+"flat": 124.5,
+"rolling": 124.5,
+"mountain": 84.7,
+"water": 0.0
+}
+},
+{
+"a": "US14500",
+"b": "US24300",
+"via": [],
+"km": {
+"flat": 0.0,
+"rolling": 19.9,
+"mountain": 288.1,
+"water": 0.0
+}
+},
+{
+"a": "US16220",
+"b": "US16940",
+"via": [],
+"km": {
+"flat": 5.0,
+"rolling": 133.8,
+"mountain": 89.2,
+"water": 0.0
+}
+},
+{
+"a": "US16220",
+"b": "US22660",
+"via": [],
+"km": {
+"flat": 60.0,
+"rolling": 164.9,
+"mountain": 55.0,
+"water": 0.0
+}
+},
+{
+"a": "US16220",
+"b": "US24260",
+"via": [],
+"km": {
+"flat": 372.7,
+"rolling": 298.2,
+"mountain": 24.8,
+"water": 0.0
+}
+},
+{
+"a": "US16220",
+"b": "US24300",
+"via": [],
+"km": {
+"flat": 9.9,
+"rolling": 257.9,
+"mountain": 188.5,
+"water": 0.0
+}
+},
+{
+"a": "US16220",
+"b": "US26820",
+"via": [],
+"km": {
+"flat": 34.7,
+"rolling": 238.1,
+"mountain": 193.5,
+"water": 0.0
+}
+},
+{
+"a": "US16220",
+"b": "US30860",
+"via": [
+[
+41.9957,
+-110.1622
+]
+],
+"km": {
+"flat": 89.3,
+"rolling": 301.6,
+"mountain": 78.2,
+"water": 0.0
+}
+},
+{
+"a": "US16220",
+"b": "US38540",
+"via": [],
+"km": {
+"flat": 19.9,
+"rolling": 263.0,
+"mountain": 213.4,
+"water": 0.0
+}
+},
+{
+"a": "US16220",
+"b": "US39660",
+"via": [],
+"km": {
+"flat": 29.5,
+"rolling": 226.5,
+"mountain": 29.5,
+"water": 0.0
+}
+},
+{
+"a": "US16940",
+"b": "US22660",
+"via": [],
+"km": {
+"flat": 38.5,
+"rolling": 38.5,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US16940",
+"b": "US24260",
+"via": [],
+"km": {
+"flat": 392.5,
+"rolling": 149.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US16940",
+"b": "US24540",
+"via": [],
+"km": {
+"flat": 29.2,
+"rolling": 63.3,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US16940",
+"b": "US30860",
+"via": [],
+"km": {
+"flat": 44.9,
+"rolling": 433.6,
+"mountain": 114.6,
+"water": 0.0
+}
+},
+{
+"a": "US16940",
+"b": "US36260",
+"via": [],
+"km": {
+"flat": 54.9,
+"rolling": 324.1,
+"mountain": 224.4,
+"water": 0.0
+}
+},
+{
+"a": "US16940",
+"b": "US38540",
+"via": [],
+"km": {
+"flat": 139.0,
+"rolling": 327.6,
+"mountain": 193.6,
+"water": 0.0
+}
+},
+{
+"a": "US16940",
+"b": "US39660",
+"via": [],
+"km": {
+"flat": 84.9,
+"rolling": 234.8,
+"mountain": 30.0,
+"water": 0.0
+}
+},
+{
+"a": "US17660",
+"b": "US24500",
+"via": [],
+"km": {
+"flat": 14.8,
+"rolling": 123.6,
+"mountain": 276.9,
+"water": 0.0
+}
+},
+{
+"a": "US17660",
+"b": "US30300",
+"via": [],
+"km": {
+"flat": 14.5,
+"rolling": 96.9,
+"mountain": 38.8,
+"water": 0.0
+}
+},
+{
+"a": "US17660",
+"b": "US33540",
+"via": [],
+"km": {
+"flat": 9.9,
+"rolling": 5.0,
+"mountain": 218.1,
+"water": 0.0
+}
+},
+{
+"a": "US17660",
+"b": "US44060",
+"via": [],
+"km": {
+"flat": 9.4,
+"rolling": 23.4,
+"mountain": 9.4,
+"water": 0.0
+}
+},
+{
+"a": "US17820",
+"b": "US22140",
+"via": [],
+"km": {
+"flat": 5.0,
+"rolling": 109.1,
+"mountain": 272.7,
+"water": 0.0
+}
+},
+{
+"a": "US17820",
+"b": "US24260",
+"via": [],
+"km": {
+"flat": 387.4,
+"rolling": 208.6,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US17820",
+"b": "US24300",
+"via": [],
+"km": {
+"flat": 5.0,
+"rolling": 74.5,
+"mountain": 248.3,
+"water": 0.0
+}
+},
+{
+"a": "US17820",
+"b": "US39380",
+"via": [],
+"km": {
+"flat": 4.9,
+"rolling": 64.1,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US19740",
+"b": "US22140",
+"via": [],
+"km": {
+"flat": 9.9,
+"rolling": 129.2,
+"mountain": 298.2,
+"water": 0.0
+}
+},
+{
+"a": "US19740",
+"b": "US24300",
+"via": [],
+"km": {
+"flat": 4.9,
+"rolling": 19.8,
+"mountain": 291.5,
+"water": 0.0
+}
+},
+{
+"a": "US22020",
+"b": "US39660",
+"via": [
+[
+45.4021,
+-100.0073
+]
+],
+"km": {
+"flat": 339.0,
+"rolling": 249.3,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US22140",
+"b": "US24300",
+"via": [],
+"km": {
+"flat": 5.0,
+"rolling": 85.0,
+"mountain": 175.0,
+"water": 0.0
+}
+},
+{
+"a": "US22140",
+"b": "US38060",
+"via": [],
+"km": {
+"flat": 59.5,
+"rolling": 332.2,
+"mountain": 109.1,
+"water": 0.0
+}
+},
+{
+"a": "US22140",
+"b": "US39140",
+"via": [],
+"km": {
+"flat": 29.9,
+"rolling": 329.2,
+"mountain": 74.8,
+"water": 0.0
+}
+},
+{
+"a": "US22140",
+"b": "US39340",
+"via": [
+[
+39.5504,
+-110.1069
+]
+],
+"km": {
+"flat": 5.0,
+"rolling": 184.8,
+"mountain": 326.7,
+"water": 0.0
+}
+},
+{
+"a": "US22140",
+"b": "US39380",
+"via": [],
+"km": {
+"flat": 54.8,
+"rolling": 139.5,
+"mountain": 164.5,
+"water": 0.0
+}
+},
+{
+"a": "US22140",
+"b": "US41100",
+"via": [
+[
+36.8987,
+-111.9414
+]
+],
+"km": {
+"flat": 19.8,
+"rolling": 272.0,
+"mountain": 182.9,
+"water": 0.0
+}
+},
+{
+"a": "US22140",
+"b": "US42140",
+"via": [],
+"km": {
+"flat": 5.0,
+"rolling": 153.6,
+"mountain": 74.3,
+"water": 0.0
+}
+},
+{
+"a": "US22140",
+"b": "US46060",
+"via": [],
+"km": {
+"flat": 39.7,
+"rolling": 302.6,
+"mountain": 218.2,
+"water": 0.0
+}
+},
+{
+"a": "US22660",
+"b": "US26820",
+"via": [],
+"km": {
+"flat": 104.7,
+"rolling": 309.2,
+"mountain": 249.4,
+"water": 0.0
+}
+},
+{
+"a": "US22660",
+"b": "US30860",
+"via": [],
+"km": {
+"flat": 39.9,
+"rolling": 308.9,
+"mountain": 234.1,
+"water": 0.0
+}
+},
+{
+"a": "US24260",
+"b": "US24540",
+"via": [],
+"km": {
+"flat": 432.6,
+"rolling": 119.3,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US24260",
+"b": "US30700",
+"via": [],
+"km": {
+"flat": 137.5,
+"rolling": 0.0,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US24260",
+"b": "US36540",
+"via": [],
+"km": {
+"flat": 183.5,
+"rolling": 9.9,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US24260",
+"b": "US39660",
+"via": [],
+"km": {
+"flat": 319.0,
+"rolling": 214.4,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US24260",
+"b": "US43620",
+"via": [],
+"km": {
+"flat": 273.7,
+"rolling": 39.8,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US24260",
+"b": "US45820",
+"via": [],
+"km": {
+"flat": 253.1,
+"rolling": 54.6,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US24260",
+"b": "US48620",
+"via": [],
+"km": {
+"flat": 362.7,
+"rolling": 9.9,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US24300",
+"b": "US30860",
+"via": [],
+"km": {
+"flat": 5.0,
+"rolling": 184.4,
+"mountain": 219.3,
+"water": 0.0
+}
+},
+{
+"a": "US24300",
+"b": "US39140",
+"via": [],
+"km": {
+"flat": 9.9,
+"rolling": 278.5,
+"mountain": 308.4,
+"water": 0.0
+}
+},
+{
+"a": "US24300",
+"b": "US39340",
+"via": [],
+"km": {
+"flat": 19.9,
+"rolling": 69.7,
+"mountain": 214.2,
+"water": 0.0
+}
+},
+{
+"a": "US24300",
+"b": "US39380",
+"via": [],
+"km": {
+"flat": 4.9,
+"rolling": 59.3,
+"mountain": 286.5,
+"water": 0.0
+}
+},
+{
+"a": "US24300",
+"b": "US41100",
+"via": [],
+"km": {
+"flat": 9.9,
+"rolling": 213.7,
+"mountain": 263.4,
+"water": 0.0
+}
+},
+{
+"a": "US24300",
+"b": "US42140",
+"via": [],
+"km": {
+"flat": 4.9,
+"rolling": 128.7,
+"mountain": 311.8,
+"water": 0.0
+}
+},
+{
+"a": "US24500",
+"b": "US26820",
+"via": [],
+"km": {
+"flat": 79.7,
+"rolling": 184.3,
+"mountain": 179.3,
+"water": 0.0
+}
+},
+{
+"a": "US24500",
+"b": "US33540",
+"via": [],
+"km": {
+"flat": 4.9,
+"rolling": 83.6,
+"mountain": 127.8,
+"water": 0.0
+}
+},
+{
+"a": "US26820",
+"b": "US30300",
+"via": [],
+"km": {
+"flat": 64.9,
+"rolling": 89.9,
+"mountain": 349.6,
+"water": 0.0
+}
+},
+{
+"a": "US26820",
+"b": "US30860",
+"via": [],
+"km": {
+"flat": 39.2,
+"rolling": 63.6,
+"mountain": 93.0,
+"water": 0.0
+}
+},
+{
+"a": "US26820",
+"b": "US33540",
+"via": [],
+"km": {
+"flat": 69.7,
+"rolling": 59.8,
+"mountain": 273.9,
+"water": 0.0
+}
+},
+{
+"a": "US26820",
+"b": "US38540",
+"via": [],
+"km": {
+"flat": 43.0,
+"rolling": 23.9,
+"mountain": 14.3,
+"water": 0.0
+}
+},
+{
+"a": "US28420",
+"b": "US30300",
+"via": [],
+"km": {
+"flat": 24.6,
+"rolling": 88.7,
+"mountain": 59.1,
+"water": 0.0
+}
+},
+{
+"a": "US29420",
+"b": "US41100",
+"via": [],
+"km": {
+"flat": 14.8,
+"rolling": 64.3,
+"mountain": 163.2,
+"water": 0.0
+}
+},
+{
+"a": "US29820",
+"b": "US41100",
+"via": [],
+"km": {
+"flat": 9.9,
+"rolling": 113.3,
+"mountain": 59.1,
+"water": 0.0
+}
+},
+{
+"a": "US30300",
+"b": "US33540",
+"via": [],
+"km": {
+"flat": 5.0,
+"rolling": 24.8,
+"mountain": 203.3,
+"water": 0.0
+}
+},
+{
+"a": "US30300",
+"b": "US38540",
+"via": [],
+"km": {
+"flat": 64.7,
+"rolling": 99.6,
+"mountain": 368.4,
+"water": 0.0
+}
+},
+{
+"a": "US30300",
+"b": "US44060",
+"via": [],
+"km": {
+"flat": 39.5,
+"rolling": 98.7,
+"mountain": 14.8,
+"water": 0.0
+}
+},
+{
+"a": "US30860",
+"b": "US36260",
+"via": [],
+"km": {
+"flat": 9.5,
+"rolling": 19.0,
+"mountain": 42.7,
+"water": 0.0
+}
+},
+{
+"a": "US30860",
+"b": "US38540",
+"via": [],
+"km": {
+"flat": 24.2,
+"rolling": 29.0,
+"mountain": 77.3,
+"water": 0.0
+}
+},
+{
+"a": "US31180",
+"b": "US42140",
+"via": [],
+"km": {
+"flat": 218.8,
+"rolling": 184.0,
+"mountain": 39.8,
+"water": 0.0
+}
+},
+{
+"a": "US36540",
+"b": "US39660",
+"via": [],
+"km": {
+"flat": 463.8,
+"rolling": 204.5,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US39140",
+"b": "US41100",
+"via": [],
+"km": {
+"flat": 14.8,
+"rolling": 206.6,
+"mountain": 78.7,
+"water": 0.0
+}
+},
+{
+"a": "US39380",
+"b": "US42140",
+"via": [],
+"km": {
+"flat": 0.0,
+"rolling": 138.5,
+"mountain": 178.1,
+"water": 0.0
+}
+},
+{
+"a": "US39380",
+"b": "US48620",
+"via": [],
+"km": {
+"flat": 585.5,
+"rolling": 59.5,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US39660",
+"b": "US43620",
+"via": [],
+"km": {
+"flat": 294.4,
+"rolling": 229.5,
+"mountain": 0.0,
+"water": 0.0
+}
+},
+{
+"a": "US39900",
+"b": "US41100",
+"via": [],
+"km": {
+"flat": 39.9,
+"rolling": 179.5,
+"mountain": 388.9,
+"water": 0.0
+}
+}
+],
+"stops": [
+{
+"id": "US37980DE",
+"station": {
+"name": "Wilmington, DE",
+"state": "DE",
+"pop": 570719,
+"lat": 39.7366,
+"lon": -75.5511,
+"country": "US",
+"kind": "minor"
+},
+"between": [
+"Philadelphia",
+"Baltimore"
+]
+},
+{
+"id": "US48260",
+"station": {
+"name": "Weirton",
+"state": "WV",
+"pop": 116903,
+"lat": 40.4039,
+"lon": -80.5763,
+"country": "US",
+"kind": "minor"
+},
+"between": [
+"Pittsburgh",
+"Columbus, OH"
+]
+}
+],
+"lines": [
+[
+"Seattle",
+"Spokane",
+"Coeur d'Alene",
+"Missoula"
+],
+[
+"Las Vegas",
+"St. George"
+],
+[
+"Tucson",
+"Las Cruces",
+"El Paso"
+],
+[
+"Rochester, MN",
+"Des Moines"
+],
+[
+"Rochester, MN",
+"Sioux Falls"
+],
+[
+"Sioux Falls",
+"Grand Island",
+"Cheyenne",
+"Fort Collins",
+"Greeley",
+"Denver"
+]
+]
+}

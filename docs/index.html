@@ -92,8 +92,8 @@ tr.p.later td{color:var(--muted)}
   <div class="year"><output id="yo" for="yr">2075</output><button id="play" type="button">Play</button></div>
   <input id="yr" type="range" min="2027" max="2100" value="2075" aria-label="Year">
   <dl id="stats"></dl>
-  <h2>Money each year</h2>
-  <div class="seg" id="budget" role="group" aria-label="Budget"></div>
+  <h2>Choose a plan</h2>
+  <div class="seg" id="budget" role="group" aria-label="Plan"></div>
   <p class="note" id="bnote"></p>
   <h2>When does my city get a train?</h2>
   <select id="city" aria-label="City"></select>
@@ -123,7 +123,7 @@ tr.p.later td{color:var(--muted)}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
 <script>
 const $ = id => document.getElementById(id);
-const BUDGETS = [["half", "Half"], ["main", "Main plan"], ["double", "Double"], ["big", "Go big"]];
+const BUDGETS = [["main", "Main Plan"], ["big", "Go Big"], ["all48", "All 48"]];
 const DECADES = [[2040, "--d0", "Open by 2040"], [2050, "--d1", "2040s"], [2060, "--d2", "2050s"], [2075, "--d3", "2060 to 2074"], [2101, "--d4", "2075 to 2100"]];
 const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
 const fmt = (x, d = 0) => x.toLocaleString("en-US", {maximumFractionDigits: d, minimumFractionDigits: d});
@@ -204,8 +204,8 @@ function stats() {
   $("yo").textContent = year; $("yr").value = year;
   $("stats").innerHTML = `<dt>Track open</dt><dd>${dist(r.km)}</dd><dt>Cities with a station</dt><dd>${r.stations}</dd>
     <dt>Riders that year</dt><dd>${fmt(r.riders)}M</dd><dt>Spent so far</dt><dd>$${fmt(r.spent)}B</dd>`;
-  $("bnote").textContent = (budget === "big" ? "If things go rail's way: people take to trains as they get used to them and travel more, Canada and the US are on easy terms, and lines get cheaper with practice. " : "")
-    + `$${fmt(D.meta.budgets[budget])}B a year, all three countries together. It builds ${S.projects} lines for $${fmt(S.capital)}B, the last in ${S.done}, and returns $${S.return.toFixed(2)} for each dollar.`;
+  $("bnote").textContent = (budget === "all48" ? "Go Big, plus the cheapest lines to the states it misses, so that each of the 48 mainland states has a station. " : budget === "big" ? "If things go rail's way: people take to trains as they get used to them and travel more, Canada and the US are on easy terms, and lines get cheaper with practice. " : "")
+    + `$${fmt(D.meta.budgets[budget])}B a year, all three countries together. It builds ${S.projects} lines for $${fmt(S.capital)}B, the last in ${S.done}, with stations in ${S.states} states, and returns $${S.return.toFixed(2)} for each dollar.`;
 }
 function legend() {
   const sure = showSure(), n = D.meta.versions;
@@ -224,7 +224,7 @@ function table() {
     tr.classList.toggle("on", sel === p.n);
   });
 }
-const turn = p => p.hub === "rest of the continent" ? "Turn of places far from a big city" : p.hub ? `${p.hub}${p.hub.endsWith("s") ? "'" : "'s"} turn` : "Best left anywhere";
+const turn = p => p.hub === "rest of the continent" ? "Turn of places far from a big city" : p.hub === "all 48" ? "To reach all 48 states" : p.hub ? `${p.hub}${p.hub.endsWith("s") ? "'" : "'s"} turn` : "Best left anywhere";
 function fillTable() {
   $("plist").innerHTML = P.projects.map(p => `<tr class="p" data-p="${p.n}" tabindex="0"><td class="n">${p.n}</td>
     <td>${esc(p.name)}<br><span class="small">${esc(turn(p))}</span></td><td class="n">${p.open}</td>
@@ -255,6 +255,17 @@ function graph() {
     const w = (r.min ?? l.min) + D.stop_min;
     (g[l.a] ??= []).push([l.b, w]); (g[l.b] ??= []).push([l.a, w]);
   }
+  // a stop on a line that passes: the same train, part of the way
+  for (const s of P.stops || []) {
+    const l = D.links.find(l => l.i === s.link), r = lrow(l), at = ST[s.id];
+    if (r.open > year) continue;
+    const da = km(ST[l.a], at), db = km(ST[l.b], at);
+    g[s.id] = [];
+    for (const [end, d] of [[l.a, da], [l.b, db]]) {
+      const w = (r.min ?? l.min) * d / (da + db) + D.stop_min;
+      g[s.id].push([end, w]); g[end].push([s.id, w]);
+    }
+  }
   return g;
 }
 function shortest(g, a, b) {
@@ -283,7 +294,7 @@ function trip() {
 
 function popLink(l) {
   const r = lrow(l); if (!r) return "";
-  const min = r.min ?? l.min, capital = r.capital ?? l.capital, border = r.border ?? l.border;   // Go big has its own
+  const min = r.min ?? l.min, capital = r.capital ?? l.capital, border = r.border ?? l.border;   // each plan but the main one has its own
   const p = P.projects[r.p - 1], A = ST[l.a], B = ST[l.b];
   const ter = Object.entries(l.terrain).map(([k, v]) => `${dist(v)} ${k}`).join(", ");
   return `<div class="pop"><b>${esc(A.name)} &ndash; ${esc(B.name)}</b><br><span class="m">${p ? `Line ${p.n}, ${esc(p.name)}. ${esc(turn(p))}.` : "Already being built, with other money."}</span><br>
@@ -335,7 +346,7 @@ fetch("data/plan.json").then(r => r.json()).then(data => {
     stLayers[s.id] = L.circleMarker([s.lat, s.lon], {renderer, radius: 3, color: css("--ink"), weight: 1.5, fillColor: css("--surface")})
       .bindPopup(() => popSt(s)).addTo(map);
   }
-  $("budget").innerHTML = BUDGETS.map(([k, n]) => `<button type="button" data-b="${k}">${n}<small>$${fmt(D.meta.budgets[k])}B</small></button>`).join("");
+  $("budget").innerHTML = BUDGETS.map(([k, n]) => `<button type="button" data-b="${k}">${n}<small>$${fmt(D.meta.budgets[k])}B a year</small></button>`).join("");
   $("budget").addEventListener("click", e => { const b = e.target.closest("button"); if (b) setPlan(b.dataset.b); });
   $("colour").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { by = b.dataset.c; legend(); draw(); } });
   $("city").innerHTML = D.az.map(option).join("");
@@ -345,7 +356,7 @@ fetch("data/plan.json").then(r => r.json()).then(data => {
   $("plist").addEventListener("click", pick);
   $("plist").addEventListener("keydown", e => { if (e.key === "Enter") pick(e); });
   const M = D.meta;
-  $("about").innerHTML = `The main plan spends $${M.rate} a year for each of the three countries' ${Math.round(Object.values(M.people).reduce((a, b) => a + b) / 1e6)}M people, half of Texas Transit's high-speed rate. Double is Texas's rate: it builds nearly the same lines, sooner. Go big has the same money as Double, and everything within reason going rail's way: a picture of what could be, not a forecast.
+  $("about").innerHTML = `The main plan spends $${M.rate} a year for each of the three countries' ${Math.round(Object.values(M.people).reduce((a, b) => a + b) / 1e6)}M people, half of Texas Transit's high-speed rate. Go Big spends Texas's full rate, with everything within reason going rail's way: a picture of what could be, not a forecast. All 48 adds ${D.plans.all48.summary.projects - D.plans.big.summary.projects} lines and two stops to Go Big, for $${fmt(D.plans.all48.summary.capital - D.plans.big.summary.capital)}B more. Those lines are there to reach every state and carry fewer people than most; the network as a whole still more than pays for itself.
     Cities of ${M.hub_pop / 1e6} million or more take turns; at its turn a city builds its best line out from its own network.
     A city's first line has to return at least $${M.first_line_floor.toFixed(2)} for each dollar, and later ones $${M.floor.toFixed(2)}.
     Roads don't pay their own way either: fuel taxes, vehicle taxes and tolls covered <a href="https://www.fhwa.dot.gov/policyinformation/statistics/2022/hf10.cfm">51% of US highway spending in 2022</a>, while these trains' fares cover what they cost to run.

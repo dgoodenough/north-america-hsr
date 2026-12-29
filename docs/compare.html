@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>North America's high-speed plans beside the world's lines</title>
+<meta name="description" content="How three high-speed rail plans for the US, Canada and Mexico compare with the lines running in Europe, China, Japan and elsewhere.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Public+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap">
+<style>
+:root{
+  --bg:#f3f4f1; --surface:#fbfbf9; --ink:#1d2421; --muted:#5d6762; --rule:#d5d9d3; --focus:#1f5fbf; --ours:#1f5fbf; --theirs:#c05a12;
+  --display:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
+  --body:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:light}
+@media (prefers-color-scheme: dark){:root{
+  --bg:#141917; --surface:#1b211f; --ink:#e6ebe8; --muted:#9ba6a0; --rule:#2e3633; --focus:#6aa3ff; --ours:#4a8ee8; --theirs:#d9731f; color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--body)}
+main{max-width:860px;margin:0 auto;padding:22px 16px 48px}
+h1{font:700 32px/1.08 var(--display);margin:6px 0 10px}
+h2{font:700 21px/1.2 var(--display);margin:30px 0 6px}
+h3{font:600 15px/1.3 var(--body);margin:16px 0 4px}
+p{margin:0 0 10px;max-width:68ch} a{color:var(--focus)}
+.lead{font-size:17px}
+.small{font-size:13px;color:var(--muted)}
+.card{background:var(--surface);border:1px solid var(--rule);border-radius:8px;padding:14px;margin:12px 0;position:relative}
+.key{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;margin:0 0 6px}
+.key span{display:flex;align-items:center;gap:7px}
+.key i{width:10px;height:10px;border-radius:50%;flex:none} .key i.m{width:3px;height:16px;border-radius:1px;background:var(--ink)}
+svg{display:block;width:100%;overflow:visible;font:12.5px var(--body)}
+svg text{fill:var(--ink)} svg .ax{fill:var(--muted);font-size:12px}
+svg .grid{stroke:var(--rule);stroke-width:1} svg .ref{stroke:var(--muted);stroke-width:1;stroke-dasharray:3 3} svg .mid{stroke:var(--ink);stroke-width:3;stroke-linecap:round}
+svg circle{stroke:var(--surface);stroke-width:1.5} svg circle.on{stroke:var(--ink);stroke-width:2}
+#tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--surface);font-size:13px;line-height:1.35;padding:6px 9px;border-radius:6px;max-width:230px;display:none;z-index:5}
+#tip b{display:block}
+.pick{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin:8px 0}
+.seg{display:flex;border:1px solid var(--rule);border-radius:6px;overflow:hidden;background:var(--surface)}
+.seg button{border:0;background:transparent;color:var(--ink);font:600 13px/1.2 var(--body);padding:9px 12px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--surface)}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:4px 28px}
+ul{margin:4px 0 8px;padding-left:18px} li{margin:2px 0}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13.5px;font-variant-numeric:tabular-nums}
+th{font-weight:600;color:var(--muted);text-align:left;border-bottom:1px solid var(--rule);padding:5px 8px 5px 0;vertical-align:bottom}
+td{padding:5px 8px 5px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+td.n,th.n{text-align:right}
+summary{cursor:pointer;font-weight:600;padding:6px 0}
+@media (max-width:640px){.two{grid-template-columns:1fr} h1{font-size:27px} .lead{font-size:16px}}
+</style>
+</head>
+<body>
+<main>
+<p class="small"><a href="./">← The map</a></p>
+<h1>How the plans compare with lines the world already runs</h1>
+<p class="lead" id="lead">Loading…</p>
+<div class="card" id="card">
+  <div class="key"><span><i style="background:var(--ours)"></i>A line in our plans</span><span><i style="background:var(--theirs)"></i>A line running today</span><span><i class="m"></i><b style="font-weight:400">The middle: half the <span class="unit" style="display:inline">miles</span> score higher</b></span></div>
+  <div id="chart"></div><div id="tip" role="status"></div>
+</div>
+<p class="small">Each dot is a line. Further right means it joins more people, closer together; Paris–Lyon, Europe's first, is 100. Each step on the scale is ten times the last.</p>
+
+<h2>Who would build what?</h2>
+<div class="pick"><div class="seg" id="plan" role="group" aria-label="Plan"></div><div class="seg" id="place" role="group" aria-label="Compared with"></div></div>
+<p id="share"></p>
+<div class="two"><div><h3 id="h1"></h3><div id="l1"></div></div><div><h3 id="h2"></h3><div id="l2"></div></div></div>
+
+<h2>What Europe would add to the Main Plan</h2>
+<p id="addtext"></p><ul id="add"></ul>
+
+<h2>The networks</h2>
+<div class="scroll"><table><thead><tr><th>Network</th><th class="n">Lines</th><th class="n unitcap">Miles</th><th class="n">Middle score</th><th>Strongest line</th><th>Weakest line</th></tr></thead><tbody id="nets"></tbody></table></div>
+<details><summary>Every line and its score</summary><div class="pick"><label>Network <select id="which"></select></label></div>
+<div class="scroll"><table><thead><tr><th>Line</th><th class="n unitcap">Miles</th><th class="n">Opens or opened</th><th class="n">Score</th></tr></thead><tbody id="all"></tbody></table></div></details>
+
+<h2>How it works</h2>
+<p><b>Which lines count.</b> Lines carrying passengers today on track built new for 250 km/h (155 mph) or more, like the ones these plans propose. Older lines upgraded for faster trains don't count, so Uzbekistan's Tashkent–Bukhara and Turkey's Ankara–Istanbul aren't here. Europe includes Turkey. China's list has its trunk lines and most of its regional ones, not every one.</p>
+<p><b>The score.</b> Every pair of cities up to five hours apart by train counts by how many people live near the two stations and how far apart they are, the same shape as the demand model behind the plans. Pairs in two countries count a quarter as much. A line's score is the average along it, counting trips that go on to other lines.</p>
+<p><b>What it isn't.</b> It isn't a forecast of riders. It leaves out hills, cost, fares, and how much people already take the train, which helps lines in Europe and Asia. The <a href="./">map</a> has what each of our lines would cost and return.</p>
+<p><b>People.</b> Everyone living within 40 km (25 miles) of a station, from Meta and Columbia University's settlement map. It has no China, Canada or Morocco: those use the UN's city sizes and Canada's census, so compare them more loosely. Monterrey uses its metro area, because the map overcounts it.</p>
+<p><b>Elsewhere.</b> I found no line like these running yet in South America, Australia, or the rest of Africa. India and Thailand are building.</p>
+<p class="small">Lines: Wikipedia's lists of <a href="https://en.wikipedia.org/wiki/List_of_high-speed_railway_lines">high-speed lines</a> and <a href="https://en.wikipedia.org/wiki/List_of_high-speed_railway_lines_in_China">China's lines</a>, December 2026. People: <a href="https://registry.opendata.aws/dataforgood-fb-hrsl/">High Resolution Settlement Layer</a> (CC BY 4.0), <a href="https://population.un.org/wup/">UN World Urbanization Prospects</a>. <a href="https://github.com/dgoodenough/north-america-hsr/blob/main/study/world.md">Tables, and the same with other settings</a>.</p>
+</main>
+<script>
+const $ = id => document.getElementById(id), NS = "http://www.w3.org/2000/svg";
+const MI = (navigator.language || "en-US").toLowerCase() === "en-us";
+const len = km => Math.round(MI ? km / 1.609344 : km).toLocaleString("en-US"), unit = MI ? "miles" : "km";
+const num = s => s < 1 ? "under 1" : Math.round(s).toLocaleString("en-US");
+const nice = n => n.replace(/ - /g, "–").replace(/^([^ ]+)-(?=[A-Z])/, "$1–");
+const IN = {"Europe": "Europe", "China": "China", "Japan": "Japan"};
+let W, plan = "main", place = "Europe";
+const el = (tag, attrs, parent, text) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (text != null) e.textContent = text; if (parent) parent.append(e); return e; };
+const above = (n, s) => { let a = 0, t = 0; for (const l of n.lines) { t += l.km; if (l.score > s) a += l.km; } return a / t; };
+const nets = () => [...Object.values(W.ours).map(n => ({...n, ours: true})), ...Object.values(W.theirs)];
+
+function chart() {
+  const box = $("chart"), w = box.clientWidth, narrow = w < 560, left = narrow ? 4 : 112, right = 10, r = narrow ? 3.5 : 5, step = narrow ? 5 : 7, lo = 0.3, hi = 30000;
+  const x = s => left + (w - left - right) * Math.log(Math.max(s, lo) / lo) / Math.log(hi / lo);
+  box.textContent = "";
+  const svg = el("svg", {role: "img", "aria-label": "Strip chart of every line's score, by network. The table below has the same numbers."}, box);
+  const grid = el("g", {}, svg), marks = el("g", {}, svg), dots = [];
+  let y = 26;
+  for (const n of nets()) {
+    // stack dots that would overlap
+    const placed = [];
+    for (const l of [...n.lines].sort((a, b) => a.score - b.score)) {
+      const cx = x(l.score);
+      let k = 0;
+      for (; k < 40; k++) { const o = (k % 2 ? 1 : -1) * Math.ceil(k / 2) * step; if (!placed.some(p => (p.cx - cx) ** 2 + (p.o - o) ** 2 < 1.46 * step * step)) { placed.push({cx, o, l}); break; } }
+    }
+    const half = Math.max(...placed.map(p => Math.abs(p.o))) + r + 4, top = y + (narrow ? 18 : 0), mid = top + half;
+    el("text", narrow ? {x: left, y: y + 12, "font-weight": 600} : {x: 0, y: mid + 4, "font-weight": 600}, marks, n.name);
+    for (const p of placed) dots.push({...p, cy: mid + p.o, n, e: el("circle", {cx: p.cx, cy: mid + p.o, r, fill: n.ours ? "var(--ours)" : "var(--theirs)"}, marks)});
+    if (n.lines.length > 1) el("line", {class: "mid", x1: x(n.middle), x2: x(n.middle), y1: mid - half + 1, y2: mid + half - 1}, marks);
+    y = mid + half + (narrow ? 6 : 8);
+    if (n.name === "All Aboard") { el("line", {class: "grid", x1: 0, x2: w, y1: y, y2: y}, grid); y += 8; }
+  }
+  for (const v of [1, 10, 100, 1000, 10000]) {
+    el("line", {class: v === 100 ? "ref" : "grid", x1: x(v), x2: x(v), y1: 20, y2: y}, grid);
+    el("text", {class: "ax", x: x(v), y: 12, "text-anchor": "middle"}, grid, v === 100 ? (narrow ? "100" : "100 = Paris–Lyon") : v.toLocaleString("en-US"));
+  }
+  svg.setAttribute("viewBox", `0 0 ${w} ${y}`); svg.setAttribute("height", y);
+  let on = null;
+  const tip = $("tip"), hide = () => { tip.style.display = "none"; if (on) on.e.classList.remove("on"); on = null; };
+  svg.onpointerleave = e => { if (e.pointerType === "mouse") hide(); };
+  svg.onpointermove = svg.onpointerdown = e => {
+    const b = svg.getBoundingClientRect(), px = e.clientX - b.left, py = e.clientY - b.top;
+    let best = null, d = 16 * 16;
+    for (const q of dots) { const z = (q.cx - px) ** 2 + (q.cy - py) ** 2; if (z < d) { d = z; best = q; } }
+    if (best === on) return;
+    hide(); if (!best) return;
+    on = best; best.e.classList.add("on");
+    tip.textContent = "";
+    const t = document.createElement("b"); t.textContent = nice(best.l.name); tip.append(t, `${best.n.name} · ${len(best.l.km)} ${unit} · ${best.n.ours ? "opens" : "opened"} ${best.l.opened} · score ${num(best.l.score)}`);
+    tip.style.display = "block";
+    const c = $("card").getBoundingClientRect(), tx = b.left - c.left + best.cx, ty = b.top - c.top + best.cy;
+    tip.style.left = Math.max(6, Math.min(tx - tip.offsetWidth / 2, c.width - tip.offsetWidth - 6)) + "px";
+    tip.style.top = (ty - tip.offsetHeight - 12) + "px";
+  };
+}
+
+function list(box, rows, none) {
+  box.textContent = "";
+  if (!rows.length) { const p = document.createElement("p"); p.className = "small"; p.textContent = none; box.append(p); return; }
+  const ul = document.createElement("ul");
+  for (const l of rows) { const li = document.createElement("li"), s = document.createElement("span"); s.className = "small"; s.textContent = ` ${len(l.km)} ${unit}, score ${num(l.score)}`; li.append(nice(l.name), s); ul.append(li); }
+  box.append(ul);
+}
+
+function sets() {
+  const us = W.ours[plan], them = W.theirs[place], pct = Math.round(100 * above(us, them.middle));
+  for (const [id, v] of [["plan", plan], ["place", place]]) $(id).querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.v === v)));
+  const weak = us.lines.filter(l => l.score < them.bar);
+  $("share").textContent = `By this score, ${us.lines.length - weak.length} of ${plan === "main" ? "the " : ""}${us.name}'s ${us.lines.length} lines do as well as lines already running in ${IN[place]}, and ${pct}% of its ${unit} beat ${IN[place]}'s middle.`;
+  $("h1").textContent = `We'd build it; ${IN[place]} likely wouldn't`;
+  list($("l1"), weak, `None. Every line here has its equal in ${IN[place]}.`);
+  $("h2").textContent = `${IN[place]} built it; ${plan === "main" ? "the " : ""}${us.name} wouldn't`;
+  list($("l2"), them.lines.filter(l => l.score < us.bar), "None. This plan reaches for lines as thin as any there.");
+}
+
+function table() {
+  const n = nets()[+$("which").value];
+  $("all").textContent = "";
+  for (const l of n.lines) { const tr = $("all").insertRow(); [nice(l.name), len(l.km), l.opened, num(l.score)].forEach((v, i) => { const td = tr.insertCell(); td.textContent = v; if (i) td.className = "n"; }); }
+}
+
+fetch("data/world.json").then(r => r.json()).then(data => {
+  W = data;
+  const E = W.theirs.Europe, M = W.ours.main;
+  document.querySelectorAll(".unit").forEach(e => e.textContent = unit);
+  document.querySelectorAll(".unitcap").forEach(e => e.textContent = MI ? "Miles" : "km");
+  const ok = M.lines.filter(l => l.score >= E.bar).length;
+  $("lead").textContent = `The Main Plan would sit comfortably in Europe. ${ok} of its ${M.lines.length} lines score as high as lines Europe already runs, and ${Math.round(100 * above(M, E.middle))}% of its ${unit} beat the middle of Europe's. Go Big and All Aboard reach further, to places with fewer people. China, Japan and South Korea are in a league of their own: their big cities are larger and closer together.`;
+  const seg = (id, items, f) => { for (const [v, t] of items) { const b = document.createElement("button"); b.type = "button"; b.dataset.v = v; b.textContent = t; b.onclick = () => { f(v); sets(); }; $(id).append(b); } };
+  seg("plan", Object.entries(W.ours).map(([k, n]) => [k, n.name]), v => plan = v);
+  seg("place", Object.keys(IN).map(k => [k, k]), v => place = v);
+  sets();
+  const long = W.left_out.filter(l => l.km >= 150);
+  $("addtext").textContent = `Go Big has ${W.left_out.length} lines outside the Main Plan that would score above Europe's middle. These are the ones over ${MI ? "93 miles" : "150 km"}:`;
+  for (const l of long) { const li = document.createElement("li"), s = document.createElement("span"); s.className = "small"; s.textContent = ` ${len(l.km)} ${unit}, score ${num(l.score)}`; li.append(nice(l.name), s); $("add").append(li); }
+  for (const n of nets()) {
+    const tr = $("nets").insertRow(), a = n.lines[0], z = n.lines[n.lines.length - 1];
+    [n.name, n.lines.length, len(n.km), num(n.middle), `${nice(a.name)} (${num(a.score)})`, n.lines.length > 1 ? `${nice(z.name)} (${num(z.score)})` : ""].forEach((v, i) => { const td = tr.insertCell(); td.textContent = v; if (i > 0 && i < 4) td.className = "n"; });
+  }
+  nets().forEach((n, i) => $("which").add(new Option(n.name, i)));
+  $("which").onchange = table; table();
+  chart();
+  let w = $("chart").clientWidth;
+  new ResizeObserver(() => { if ($("chart").clientWidth !== w) { w = $("chart").clientWidth; $("tip").style.display = "none"; chart(); } }).observe($("chart"));
+}).catch(() => { $("lead").textContent = "The comparison didn't load. Try refreshing the page."; });
+</script>
+</body>
+</html>

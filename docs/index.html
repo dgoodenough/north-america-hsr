@@ -361,6 +361,7 @@ fetch("data/plan.json").then(r => r.json()).then(data => {
     A city's first line has to return at least $${M.first_line_floor.toFixed(2)} for each dollar, and later ones $${M.floor.toFixed(2)}.
     Roads don't pay their own way either: fuel taxes, vehicle taxes and tolls covered <a href="https://www.fhwa.dot.gov/policyinformation/statistics/2022/hf10.cfm">51% of US highway spending in 2022</a>, while these trains' fares cover what they cost to run.
     Trips come from the US government's 2022 travel survey, and are estimated for Canada and Mexico.
+    <a href="compare.html">How the plans compare with lines in Europe, China, Japan and elsewhere</a>.
     <a href="https://github.com/dgoodenough/north-america-hsr#readme">How it works, and what it leaves out</a>.`;
   if (+hash.get("y") >= 2027 && +hash.get("y") <= 2100) year = +hash.get("y");
   if (hash.get("c") === "sure") by = "sure";

@@ -3,6 +3,7 @@
     python -m unittest discover tests        # about 15 seconds; needs only the files in git
 """
 import copy
+import csv
 import json
 import os
 import re
@@ -17,6 +18,7 @@ from na import growth, plan  # noqa: E402
 from na.geo import along, km  # noqa: E402
 from na.model import Model  # noqa: E402
 from na.terrain import _in_ring  # noqa: E402
+from tools import compare_world  # noqa: E402
 from tools.build_all_aboard import MARITIMES, PROVINCES, STATES, WYOMING  # noqa: E402
 from tools.build_plan import rosy  # noqa: E402
 
@@ -206,6 +208,49 @@ class Published(unittest.TestCase):
             self.assertTrue(row, k)
             for number in (x["projects"], f"{x['km']:,}", x["done"], f"${x['return']:.2f}"):
                 self.assertIn(str(number), row[0], k)
+
+
+class World(unittest.TestCase):
+    """The comparison with lines built elsewhere."""
+    @classmethod
+    def setUpClass(cls):
+        cls.lines = [r for r in compare_world.world_lines() if r["line"]]
+        with open(os.path.join(ROOT, "docs", "data", "world.json"), encoding="utf-8") as f:
+            cls.W = json.load(f)
+
+    def test_only_fast_lines_open_today_count(self):
+        for r in self.lines:
+            self.assertGreaterEqual(int(r["speed"]), 250, r["line"])
+            self.assertLessEqual(int(r["opened"]), 2026, r["line"])
+        self.assertEqual({r["region"] for r in self.lines}, set(compare_world.PLACES[1:]) | set(compare_world.EUROPE))
+        self.assertEqual(sum(len(n["lines"]) for n in self.W["theirs"].values()), len(self.lines))
+
+    def test_cities_are_where_their_lines_say(self):
+        with open(os.path.join(ROOT, "data", "world", "cities.csv"), encoding="utf-8") as f:
+            at = {r["city"]: (float(r["lat"]), float(r["lon"])) for r in csv.DictReader(f)}
+        for r in self.lines:       # a namesake in the wrong province would make the route far longer than the line
+            crow = sum(km(at[a], at[b]) for c in r["chains"] for a, b in zip(c, c[1:]))
+            self.assertLess(crow, float(r["km"]) * 1.45 + 60, r["line"])
+            self.assertGreater(crow, float(r["km"]) * 0.55, r["line"])
+
+    def test_the_score(self):
+        pop, home = {"a": 2e6, "b": 1e6, "c": 1e6}, {"a": 1, "b": 1, "c": 2}
+        one = compare_world.busy([("a", "b", 200, 1)], pop, home)[0]
+        self.assertAlmostEqual(one, 2 ** compare_world.POWER / 200 ** compare_world.DISTANCE)
+        both = compare_world.busy([("a", "b", 200, 1), ("b", "c", 200, 1)], pop, home)
+        self.assertGreater(both[0], one)       # trips to c use it too
+        self.assertAlmostEqual(compare_world.busy([("a", "c", 200, 1)], pop, home)[0], one * compare_world.CROSS_BORDER)
+        self.assertEqual(compare_world.busy([("a", "b", 2000, 9)], pop, home)[0], 0)      # too far for a day
+
+    def test_published_files_match_the_tool_and_the_readme(self):
+        self.assertEqual(json.loads(json.dumps(compare_world.tidy(compare_world.compare()))), self.W)
+        with open(os.path.join(ROOT, "README.md"), encoding="utf-8") as f:
+            readme = f.read()
+        for n in [*self.W["ours"].values(), *self.W["theirs"].values()]:
+            self.assertIn(f"| {n['name']} | {len(n['lines'])} | {n['km']:,} | {n['middle']:,.0f} |", readme)
+        europe = self.W["theirs"]["Europe"]
+        for n in self.W["ours"].values():
+            self.assertIn(f"{100 * compare_world.share_above(n, europe['middle']):.0f}%", readme)
 
 
 if __name__ == "__main__":

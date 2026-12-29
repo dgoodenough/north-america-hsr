@@ -75,6 +75,34 @@ Portland in 2047; Kansas City in 2048. New York–Montreal opens in 2052. Only D
 Saskatchewan](#all-aboard-the-largest-city-in-every-state): ten lines and a stop, for $302B more. They are all open by
 2077, and the network as a whole still returns more than it costs.
 
+### Beside the world's lines
+
+[The comparison page](https://dgoodenough.github.io/north-america-hsr/compare.html) puts the plans next to the lines running today
+that were built new for 250 km/h or more. One score covers them all: how many people a line joins and how far apart they are,
+with Paris–Lyon at 100.
+
+| Network | Lines | km | Middle score |
+|---|---|---|---|
+| Main Plan | 57 | 16,713 | 73 |
+| Go Big | 160 | 43,877 | 55 |
+| All Aboard | 170 | 49,200 | 49 |
+| Europe | 42 | 8,933 | 90 |
+| China | 67 | 29,237 | 354 |
+| Japan | 7 | 2,891 | 385 |
+| South Korea | 4 | 847 | 1,127 |
+| Taiwan | 1 | 351 | 699 |
+| Morocco | 1 | 186 | 35 |
+| Saudi Arabia | 1 | 453 | 54 |
+| Indonesia | 1 | 143 | 2,869 |
+
+- **The Main Plan would sit comfortably in Europe.** 56 of its 57 lines score as high as lines Europe already runs, and
+  45% of its length beats the middle of Europe's. For Go Big it is 30%, and for All Aboard 27%.
+- **China, Japan and South Korea are in a league of their own,** with larger cities closer together.
+- **It isn't a forecast of riders.** It leaves out terrain, cost, fares and how much people already take the train. China's,
+  Canada's and Morocco's people are counted differently from everyone else's, because the settlement map lacks them.
+  The result moves with how near a station people have to live: counting only those within 15 km, the Main Plan's share falls to
+  23%. [Tables and other settings](study/world.md).
+
 ## How it works
 
 ```
@@ -241,6 +269,9 @@ Maritimes, so there's no tunnel to Newfoundland and no line to Yellowknife.
 | Canadians' trips to the US | [Statistics Canada, National Travel Survey 2019](https://www150.statcan.gc.ca/n1/daily-quotidien/201209/dq201209e-eng.htm) |
 | Mexican bus fares | [Telediario, 2024](https://www.telediario.mx/comunidad/autobus-de-cdmx-a-queretaro-cuanto-cuesta-en-2024) |
 | California's line | [Governor's office, December 2026](https://www.gov.ca.gov/2026/12/23/governor-newsom-advances-nations-first-high-speed-rail-into-next-phase-of-construction-with-track-installation/) |
+| High-speed lines elsewhere | Wikipedia's lists of [high-speed lines](https://en.wikipedia.org/wiki/List_of_high-speed_railway_lines) and [China's](https://en.wikipedia.org/wiki/List_of_high-speed_railway_lines_in_China), and the articles on China's regional lines (December 2026) |
+| People near stations, here and abroad | [High Resolution Settlement Layer](https://registry.opendata.aws/dataforgood-fb-hrsl/) (Meta and CIESIN, Columbia University; CC BY 4.0) |
+| Chinese and Moroccan cities | [UN World Urbanization Prospects](https://population.un.org/wup/), 2018 and 2025 editions (CC BY 3.0 IGO) |
 | Elevation | AWS Terrain Tiles ([attribution](https://github.com/tilezen/joerd/blob/master/docs/attribution.md)) |
 | Coastline, lakes, city points | [Natural Earth](https://www.naturalearthdata.com/) (public domain) |
 | Travellers' choices, costs, benefits | [Texas Transit](https://github.com/dgoodenough/texas-transit) |

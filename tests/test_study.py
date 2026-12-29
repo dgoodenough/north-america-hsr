@@ -120,7 +120,7 @@ class Published(unittest.TestCase):
 
     def test_no_year_spends_more_than_the_budget(self):
         rate, _ = plan.per_resident_budget(M)
-        for key, share in (("quarter", .25), ("half", .5), ("texas", 1), ("double", 2)):
+        for key, share in (("half", .25), ("main", .5), ("double", 1)):
             left = plan.allowance(M, rate * share)
             for q in self.D["plans"][key]["projects"]:
                 for y in range(q["start"], q["open"]):
@@ -128,7 +128,7 @@ class Published(unittest.TestCase):
             self.assertGreaterEqual(min(left.values()), -100)    # rounding
 
     def test_the_readme_quotes_the_plan(self):
-        s = self.D["plans"]["texas"]["summary"]
+        s = self.D["plans"]["main"]["summary"]
         for number in (f"{s['projects']} lines", f"{s['km']:,} km", f"{s['stations']} stations", f"${s['capital'] / 1000:.2f} trillion",
                        f"${s['return']:.2f}", f"{s['km_in_every_version']:,} km"):
             self.assertIn(number, self.readme)

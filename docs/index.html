@@ -123,19 +123,19 @@ tr.p.later td{color:var(--muted)}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
 <script>
 const $ = id => document.getElementById(id);
-const BUDGETS = [["quarter", "Quarter"], ["half", "Half"], ["texas", "Main plan"], ["double", "Double"]];
+const BUDGETS = [["half", "Half"], ["main", "Main plan"], ["double", "Double"]];
 const DECADES = [[2040, "--d0", "Open by 2040"], [2050, "--d1", "2040s"], [2060, "--d2", "2050s"], [2075, "--d3", "2060 to 2074"], [2101, "--d4", "2075 to 2100"]];
 const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
 const fmt = (x, d = 0) => x.toLocaleString("en-US", {maximumFractionDigits: d, minimumFractionDigits: d});
 const hm = m => m < 60 ? `${Math.round(m)} min` : `${Math.floor(Math.round(m) / 60)} h ${String(Math.round(m) % 60).padStart(2, "0")} min`;
 const esc = t => String(t).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
 const dist = km => $("miles").checked ? `${fmt(km / 1.609344)} miles` : `${fmt(km)} km`;
-let D, P, budget = "texas", year = 2050, sel = null, by = "year";
+let D, P, budget = "main", year = 2050, sel = null, by = "year";
 
 // the address remembers the view, so a link shows someone else the same thing
 const hash = new URLSearchParams(location.hash.slice(1));
 function remember() {
-  const q = new URLSearchParams({y: year, b: budget, c: by, city: $("city").value, from: $("from").value, to: $("to").value});
+  const q = new URLSearchParams({y: year, m: budget, c: by, city: $("city").value, from: $("from").value, to: $("to").value});
   try { history.replaceState(null, "", "#" + q); } catch (e) { /* a page opened from a file can't */ }
 }
 
@@ -167,7 +167,7 @@ matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => {
 
 const linkLayers = [], stLayers = {}, ST = {};
 const lrow = l => P.links[l.i];
-const showSure = () => by === "sure" && budget === "texas";
+const showSure = () => by === "sure" && budget === "main";
 function colour(r) {
   if (showSure()) return css(`--s${r.sure}`);
   for (const [lim, v] of DECADES) if (r.open < lim) return css(v);
@@ -343,14 +343,14 @@ fetch("data/plan.json").then(r => r.json()).then(data => {
   $("plist").addEventListener("click", pick);
   $("plist").addEventListener("keydown", e => { if (e.key === "Enter") pick(e); });
   const M = D.meta;
-  $("about").innerHTML = `The money is Texas Transit's high-speed spend, $${M.rate} a resident a year, across the three countries' ${Math.round(Object.values(M.people).reduce((a, b) => a + b) / 1e6)}M people.
+  $("about").innerHTML = `The main plan spends $${M.rate} a year for each of the three countries' ${Math.round(Object.values(M.people).reduce((a, b) => a + b) / 1e6)}M people, half of Texas Transit's high-speed rate. Double is Texas's rate: it builds nearly the same lines, sooner.
     Cities of ${M.hub_pop / 1e6} million or more take turns; at its turn a city builds its best line out from its own network.
     A city's first line has to return at least $${M.first_line_floor.toFixed(2)} for each dollar, and later ones $${M.floor.toFixed(2)}.
     Trips come from the US government's 2022 travel survey, and are estimated for Canada and Mexico.
     <a href="https://github.com/dgoodenough/north-america-hsr#readme">How it works, and what it leaves out</a>.`;
   if (+hash.get("y") >= 2027 && +hash.get("y") <= 2100) year = +hash.get("y");
   if (hash.get("c") === "sure") by = "sure";
-  setPlan(D.plans[hash.get("b")] ? hash.get("b") : "texas");
+  setPlan(D.plans[hash.get("m")] ? hash.get("m") : "main");
   map.fitBounds(L.featureGroup(linkLayers.filter(x => lrow(x.l)).map(x => x.line)).getBounds(), {padding: [24, 24]});
 }).catch(() => { $("bnote").textContent = "The plan's data didn't load. Try refreshing the page."; });
 $("yr").addEventListener("input", e => { year = +e.target.value; draw(); });

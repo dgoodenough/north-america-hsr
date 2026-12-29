@@ -1,10 +1,11 @@
 """Run the study and write the site's data.
 
     python tools/build_plan.py            # every plan, about 40 minutes on four cores
+    python tools/build_plan.py KEY ...    # only simulate these (one core each: run several at once), then --reuse
     python tools/build_plan.py --reuse    # rewrite the outputs from the last runs (data/raw/runs/)
 
-Plans: the Texas-rate budget (Texas Transit's high-speed spend per resident across the three countries) and a
-quarter, half and twice that; then the Texas rate again with travellers keener or cooler on trains by the fit's
+Plans: the main budget, half of Texas Transit's high-speed spend per resident across the three countries, which
+spreads the lines worth building over most of the century; half and twice that; then the main budget again with travellers keener or cooler on trains by the fit's
 error (study/calibrate.md), with lines half as dear again, and at central costs with a continental delivery
 office's learning. A line of the main plan is as sure as the number of these versions that also build it.
 
@@ -25,12 +26,13 @@ from na import plan  # noqa: E402
 from na.model import CLASSES, Model, load_params  # noqa: E402
 
 RUNS = os.path.join(ROOT, "data", "raw", "runs")
-BUDGETS = [("quarter", 0.25), ("half", 0.5), ("texas", 1.0), ("double", 2.0)]
+BUDGETS = [("half", 0.25), ("main", 0.5), ("double", 1.0)]   # shares of Texas Transit's spend a resident
+MAIN = dict(BUDGETS)["main"]
 LOAD_YEAR, LIFE = 2100, 50
 
 
 def versions():
-    """{key: (title, parameters, cost case)} of the sensitivities, all at the Texas rate."""
+    """{key: (title, parameters, cost case)} of the sensitivities, all at the main budget."""
     def edit(change):
         p = load_params()
         change(p)
@@ -51,7 +53,7 @@ def projects_of(key, per_year, p=None, case=None):
         with open(path, encoding="utf-8") as f:
             return Model(p=p, case=case), json.load(f)
     t0 = time.time()
-    M, P = plan.simulate(per_year, p=p, case=case, log=(lambda s: print(s, flush=True)) if key == "texas" else (lambda s: None))
+    M, P = plan.simulate(per_year, p=p, case=case, log=(lambda s: print(s, flush=True)) if key == "main" else (lambda s: None), workers=1 if len(sys.argv) > 1 else 4)
     P = [{k: (float(v) if hasattr(v, "dtype") else [int(i) for i in v] if k == "links" else v) for k, v in q.items()} for q in P]
     os.makedirs(RUNS, exist_ok=True)
     with open(path, "w", encoding="utf-8") as f:
@@ -130,12 +132,12 @@ def run():
     M = Model()
     budget, rate = plan.per_resident_budget(M)
     plans, sens = {}, {}
-    for k, f in sorted(BUDGETS, key=lambda x: x[0] != "texas"):
+    for k, f in sorted(BUDGETS, key=lambda x: x[0] != "main"):
         plans[k] = describe(*projects_of(k, budget * f))
     for k, (title, p, case) in versions().items():
-        got = describe(*projects_of(k, budget, p=p, case=case))
+        got = describe(*projects_of(k, budget * MAIN, p=p, case=case))
         sens[k] = {"title": title, **got["summary"], "links": sorted(got["links"])}
-    main = plans["texas"]
+    main = plans["main"]
     for i, l in main["links"].items():
         l["sure"] = 1 + sum(i in s["links"] for s in sens.values())
     sure = sum(round(float(M.track[i])) for i, l in main["links"].items() if l["sure"] == 1 + len(sens))
@@ -148,7 +150,7 @@ def run():
     stations = [{"id": s, "name": v["name"], "country": v["country"], "state": v["state"], "pop": v["pop"], "lat": v["lat"], "lon": v["lon"],
                  "major": v["kind"] == "major"} for s, v in M.st.items()]
     b = M.p["budget"]
-    meta = {"budget": round(budget / 1000, 1), "rate": round(rate), "people": b["population"],
+    meta = {"budget": round(budget * MAIN / 1000, 1), "rate": round(rate * MAIN), "texas_rate": round(rate), "people": b["population"],
             "budgets": {k: round(budget * f / 1000, 1) for k, f in BUDGETS}, "load_year": LOAD_YEAR, "hub_pop": M.p["plan"]["hub_pop"],
             "floor": b["floor_ratio"], "first_line_floor": b["first_line_floor"], "versions": 1 + len(sens), "fits": M.fits,
             "candidates": len(plan.candidates(M)), "links": len(M.links), "ride_cap": M.p["hsr"]["max_ride_min"],
@@ -170,19 +172,20 @@ def coords(M, i):
 
 
 def write_results(meta, plans, M):
-    main = plans["texas"]
+    main = plans["main"]
     s = main["summary"]
     by = lambda d: ", ".join(f"{k} {v:,}" for k, v in sorted(d.items()))  # noqa: E731
     L = ["# Results", "", "Written by `tools/build_plan.py`; the numbers the README and the map quote.", "",
-         f"## The main plan: Texas Transit's rate (${meta['budget']}B a year)", "",
+         f"## The main plan: ${meta['budget']}B a year", "",
          f"- {s['projects']} projects, {s['km']:,} km of track ({by(s['km_by_country'])}), {s['stations']} stations ({by(s['stations_by_country'])})",
          f"- ${s['capital']:,}B to build (2025 dollars, high costs, no learning); the last line opens in {s['done']}",
          f"- {s['riders'][2050]:.0f}M riders a year in 2050, {s['riders'][2100]:.0f}M in 2100, with {s['air_trips_cut']}M fewer air trips",
          f"- in 2100, ${s['fares']}B a year in fares against ${s['opex']}B in running costs",
          f"- **each dollar spent returns ${s['return']:.2f}** over the whole programme; {s['under_1']:.0%} of the money goes to lines returning less than a dollar",
          f"- {s['km_in_every_version']:,} km of it is built in all {meta['versions']} versions of the model below", "",
-         "## Budgets", "", f"Texas Transit's high-speed plan spends about ${meta['rate']} a Texan a year; across the three countries' "
-         f"{sum(meta['people'].values()) / 1e6:.0f}M people that is ${meta['budget']}B a year, reached over {M.p['budget']['ramp_years']} years.", "",
+         "## Budgets", "", f"The main budget is ${meta['rate']} a year for each of the three countries' {sum(meta['people'].values()) / 1e6:.0f}M people, half of what "
+         f"Texas Transit's plan spends on high-speed rail (${meta['texas_rate']} a Texan); double is Texas's rate. Each is reached over "
+         f"{M.p['budget']['ramp_years']} years.", "",
          "| Budget | $B a year | Projects | km | $B | Last opens | km open 2040 | 2050 | 2075 | Riders 2100 (M) | Return per $1 |",
          "|---|---|---|---|---|---|---|---|---|---|---|"]
     for k, _ in BUDGETS:
@@ -212,5 +215,16 @@ def write_results(meta, plans, M):
         f.write("\n".join(L) + "\n")
 
 
+def simulate_only(key):
+    budget, _ = plan.per_resident_budget(Model())
+    _, p, case = versions().get(key, (None, None, None))
+    projects_of(key, budget * dict(BUDGETS).get(key, MAIN), p=p, case=case)
+
+
 if __name__ == "__main__":
-    run()
+    keys = [a for a in sys.argv[1:] if not a.startswith("-")]
+    if keys:
+        for k in keys:
+            simulate_only(k)
+    else:
+        run()

@@ -52,9 +52,32 @@ Written by `tools/compare_world.py`, which says how the score works: people join
   - We'd build, weaker than nearly anything there: Omaha - Rochester, MN (10); Oklahoma City - Wichita (10); Yuma - Phoenix (10); Fort Smith - Fayetteville, AR (8); Denver - Oklahoma City (8); Jackson - Memphis (8); Charleston, SC - Myrtle Beach (8); Jackson - Gulfport (7); Shreveport - Lake Charles (7); Calgary - Edmonton (7); Minneapolis - Duluth (3); Fargo - Minneapolis (3); Boise City - Logan (3); Sioux Falls - Omaha (1); Albuquerque - Amarillo (1); Pocatello - Billings (1); Edmonton - Saskatoon (1); Winnipeg - Fargo (0).
   - They built, weaker than nearly anything in the plan: none.
 
-## Lines outside the Main Plan that would score above Europe's middle
+## Lines that, added to the Main Plan, would score above Europe's middle
 
-Cuernavaca - Mexico City (1328); Allentown - Philadelphia (432); Leon - Irapuato (409); San Francisco - San Jose (401); Lancaster - Philadelphia (356); Puebla - Orizaba (330); Oxnard - Los Angeles (326); York - Baltimore (258); York - Lancaster (197); Ann Arbor - Detroit (181); Orizaba - Veracruz (166); Hartford - Springfield, MA (164); Aguascalientes - Leon (162); Lancaster - Reading (160); Manchester - Boston (159); Cleveland - Akron (151); Monterrey - Mexico City (144); Vallejo - Stockton (138); San Jose - Merced (128); Riverside - San Diego (125); Santa Cruz - San Jose (120); Trenton - Atlantic City (112); Dayton - Columbus, OH (112); Gainesville, GA - Athens (104); Tampa - North Port (100); Flint - Detroit (99); Rockford - Milwaukee (95); Akron - Canton (95); New York - Albany (94); Xalapa - Veracruz (93); Akron - Youngstown (93); Leon - San Luis Potosi (92); Minneapolis - Indianapolis (92); Elkhart - Ann Arbor (92).
+Each is added by itself. The plan leaves them out because they'd return less than $0.50 for each dollar.
+
+| Line | km | Score | Return per $1 |
+|---|---|---|---|
+| Cuernavaca - Mexico City | 68 | 1288 | $0.27 |
+| San Francisco - San Jose | 61 | 349 | $0.42 |
+| Oxnard - Los Angeles | 93 | 305 | $0.14 |
+| Allentown - Philadelphia | 84 | 278 | $0.32 |
+| York - Baltimore | 78 | 238 | $0.23 |
+| Lancaster - Philadelphia | 95 | 232 | $0.18 |
+| Puebla - Orizaba | 130 | 188 | $0.14 |
+| Manchester - Boston | 65 | 144 | $0.15 |
+| Leon - Irapuato | 63 | 142 | $0.01 |
+| Hartford - Springfield, MA | 57 | 136 | $0.18 |
+| Monterrey - Mexico City | 843 | 127 | $0.03 |
+| Riverside - San Diego | 138 | 118 | $0.04 |
+| Cleveland - Akron | 43 | 117 | $0.25 |
+| Aguascalientes - Leon | 111 | 111 | $0.40 |
+| San Jose - Merced | 126 | 102 | $0.29 |
+| Trenton - Atlantic City | 96 | 99 | $0.22 |
+| Vallejo - Stockton | 80 | 98 | $0.23 |
+| Gainesville, GA - Athens | 60 | 94 | $0.24 |
+| Ann Arbor - Detroit | 53 | 91 | $0.14 |
+| Akron - Youngstown | 71 | 90 | $0.28 |
 
 ## The same with other settings
 

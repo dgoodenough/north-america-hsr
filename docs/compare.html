@@ -66,8 +66,10 @@ summary{cursor:pointer;font-weight:600;padding:6px 0}
 <p id="share"></p>
 <div class="two"><div><h3 id="h1"></h3><div id="l1"></div></div><div><h3 id="h2"></h3><div id="l2"></div></div></div>
 
-<h2>What Europe would add to the Main Plan</h2>
-<p id="addtext"></p><ul id="add"></ul>
+<h2>What Europe might add to the Main Plan</h2>
+<p id="addtext"></p>
+<div class="scroll"><table><thead><tr><th>Line</th><th class="n unitcap">Miles</th><th class="n">Score</th><th class="n">Return per $1</th></tr></thead><tbody id="add"></tbody></table></div>
+<p class="small">Monterrey–Mexico City would be a second route: the Main Plan already joins them through San Luis Potosí.</p>
 
 <h2>The networks</h2>
 <div class="scroll"><table><thead><tr><th>Network</th><th class="n">Lines</th><th class="n unitcap">Miles</th><th class="n">Middle score</th><th>Strongest line</th><th>Weakest line</th></tr></thead><tbody id="nets"></tbody></table></div>
@@ -176,9 +178,9 @@ fetch("data/world.json").then(r => r.json()).then(data => {
   seg("plan", Object.entries(W.ours).map(([k, n]) => [k, n.name]), v => plan = v);
   seg("place", Object.keys(IN).map(k => [k, k]), v => place = v);
   sets();
-  const long = W.left_out.filter(l => l.km >= 150);
-  $("addtext").textContent = `Go Big has ${W.left_out.length} lines outside the Main Plan that would score above Europe's middle. These are the ones over ${MI ? "93 miles" : "150 km"}:`;
-  for (const l of long) { const li = document.createElement("li"), s = document.createElement("span"); s.className = "small"; s.textContent = ` ${len(l.km)} ${unit}, score ${num(l.score)}`; li.append(nice(l.name), s); $("add").append(li); }
+  const best = Math.max(...W.left_out.map(l => l.return));
+  $("addtext").textContent = `Added to the Main Plan one at a time, ${W.left_out.length} of Go Big's lines would score above Europe's middle. Most are short hops from a big city. The score ignores cost, and that's why the plan skips them: it needs a line to return 50¢ for each dollar, and the best of these returns ${Math.round(best * 100)}¢. Go Big, with cheaper building and more people taking trains, builds them all.`;
+  for (const l of W.left_out) { const tr = $("add").insertRow(); [nice(l.name), len(l.km), num(l.score), "$" + l.return.toFixed(2)].forEach((v, i) => { const td = tr.insertCell(); td.textContent = v; if (i) td.className = "n"; }); }
   for (const n of nets()) {
     const tr = $("nets").insertRow(), a = n.lines[0], z = n.lines[n.lines.length - 1];
     [n.name, n.lines.length, len(n.km), num(n.middle), `${nice(a.name)} (${num(a.score)})`, n.lines.length > 1 ? `${nice(z.name)} (${num(z.score)})` : ""].forEach((v, i) => { const td = tr.insertCell(); td.textContent = v; if (i > 0 && i < 4) td.className = "n"; });

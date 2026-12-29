@@ -241,11 +241,31 @@ def compare(**kw):
         out["theirs"][place] = network(place, rows)
     for k, n in out["ours"].items():
         n["km"] = D["plans"][k]["summary"]["km"]       # with track the plan takes as built
-    # Go Big's lines that share no track with the Main Plan and would be busier than most of Europe's
-    main = {int(i) for i in D["plans"]["main"]["links"]}
-    new = {q["name"] for q in D["plans"]["big"]["projects"] if not main & set(q["links"])}
-    out["left_out"] = [r for r in out["ours"]["big"]["lines"] if r["name"] in new and r["score"] > out["theirs"]["Europe"]["middle"]]
     return out
+
+
+def left_out(R):
+    """Go Big's lines that share no track with the Main Plan and that, added to it one at a time, would score above Europe's
+    middle, with what each would return on top of it in the plan's own model (the bar is $0.50)."""
+    from na import plan
+    from na.model import Model
+    counts, D = load(), plan_data()
+    st, links = {s["id"]: s for s in D["stations"]}, {x["i"]: x for x in D["links"]}
+    unit = next(r[5] for r in world(counts) if r[1] == "Paris-Lyon") / 100
+    main = {int(i) for i in D["plans"]["main"]["links"]}
+    M = Model()
+    given, out = frozenset(plan.committed_links(M)), []
+    for q in D["plans"]["big"]["projects"]:
+        if main & set(q["links"]):
+            continue
+        ids = sorted(main | set(q["links"]))
+        on = {links[i][e] for i in ids for e in "ab"}
+        pop = people({s: (st[s]["lat"], st[s]["lon"], st[s]["country"], st[s]["pop"]) for s in on}, counts)
+        y = dict(zip(ids, busy([(links[i]["a"], links[i]["b"], links[i]["km"], links[i]["km"] / FAST) for i in ids], pop, {s: st[s]["country"] for s in on})))
+        score = sum(links[i]["km"] * y[i] for i in q["links"]) / sum(links[i]["km"] for i in q["links"]) / unit
+        if score > R["theirs"]["Europe"]["middle"]:
+            out.append({"name": q["name"], "km": q["km"], "score": score, "return": round(plan.value(M, main | given, set(q["links"]), 2075, {}, given)[0], 2)})
+    return sorted(out, key=lambda r: -r["score"])
 
 
 def weaker(net, than):
@@ -264,10 +284,16 @@ def tidy(x):
     return x if isinstance(x, (str, int)) else round(float(x), 1)
 
 
-def main():
+def published():
     R = compare()
+    out = left_out(R)
+    return {**tidy(R), "left_out": [{**tidy(r), "return": r["return"]} for r in out]}, R
+
+
+def main():
+    P, R = published()
     with open(os.path.join(ROOT, "docs", "data", "world.json"), "w", encoding="utf-8") as f:
-        json.dump(tidy(R), f, ensure_ascii=False, separators=(",", ":"))
+        json.dump(P, f, ensure_ascii=False, separators=(",", ":"))
     md = ["# The plans beside the world's high-speed lines", "", "Written by `tools/compare_world.py`, which says how the score works: people joined and how far apart, Paris-Lyon = 100.", "",
           "| Network | km | Lines | Middle score | All but the weakest 5% of km score | Weakest line |", "|---|---|---|---|---|---|"]
     for n in [*R["ours"].values(), *R["theirs"].values()]:
@@ -281,7 +307,9 @@ def main():
             md += [f"- **{n['name']}:** {100 * share_above(n, them['middle']):.0f}% of its km score above {place}'s middle.",
                    f"  - We'd build, weaker than nearly anything there: {say(weaker(n, them))}.",
                    f"  - They built, weaker than nearly anything in the plan: {say(weaker(them, n))}."]
-    md += ["", "## Lines outside the Main Plan that would score above Europe's middle", "", say(R["left_out"]) + ".", "",
+    md += ["", "## Lines that, added to the Main Plan, would score above Europe's middle", "",
+           "Each is added by itself. The plan leaves them out because they'd return less than $0.50 for each dollar.", "",
+           "| Line | km | Score | Return per $1 |", "|---|---|---|---|", *(f"| {r['name']} | {r['km']} | {r['score']:.0f} | ${r['return']:.2f} |" for r in P["left_out"]), "",
            "## The same with other settings", "", "Share of each plan's km that score above the middle of Europe's:", "",
            "| Version | Main Plan | Go Big | All Aboard |", "|---|---|---|---|"]
     for name, kw in (("As above", {}), ("Trips across a border count fully", {"border": 1.0}), ("Trips across a border count a tenth", {"border": 0.1}),

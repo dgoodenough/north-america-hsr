@@ -1,7 +1,7 @@
 # North America High-Speed Rail
 
 **Map:** [dgoodenough.github.io/north-america-hsr](https://dgoodenough.github.io/north-america-hsr/).
-It has a year slider, four plans, a trip planner, a "when does my city get a train?" lookup, and a view of how
+It has a year slider, three plans (Main Plan, Go Big and All 48), a trip planner, a "when does my city get a train?" lookup, and a view of how
 sure each line is.
 
 Which high-speed lines the United States, Canada and Mexico could build, in what order, and what they would
@@ -26,7 +26,7 @@ The main plan spends $48B a year across the three countries, half of Texas Trans
   - By 2043: the Northeast, Toronto, Montreal, Texas, Atlanta, Charlotte and Nashville.
   - By 2048: Los Angeles, Las Vegas, San Diego, San Francisco, Sacramento, Miami, Tampa and Orlando.
   - By 2062: Mexico City, Guadalajara, Monterrey, Puebla, Toluca, Indianapolis, Pittsburgh, Chicago (2057), St. Louis, Detroit,
-    Cincinnati, Columbus and Cleveland. Doubling the budget brings Chicago forward to 2046.
+    Cincinnati, Columbus and Cleveland.
 - **Canada and Mexico have about 1,500 km each.** Canada also gets Calgary–Edmonton (2048) and Montreal–Quebec City (2055).
 
 ### The cities that miss out
@@ -35,7 +35,7 @@ Nine big cities get no line in the main plan: Seattle, Vancouver, Portland, Phoe
 Tijuana. It isn't mainly their size: Phoenix is as big as Boston. What counts is how many people live within about 500 km, how
 many of them travel there, and the ground between. A city's first line has to return $0.25 for each dollar, and later ones $0.50.
 
-| Line | Returns, main plan | Returns, Go big | What holds it back |
+| Line | Returns, main plan | Returns, Go Big | What holds it back |
 |---|---|---|---|
 | Las Vegas–Phoenix–Tucson | $0.24 | $1.01 | Mountains: about 30% of the way |
 | Chicago–Minneapolis | $0.20 | $0.72 | 620 km with little on the way |
@@ -59,20 +59,20 @@ least certain of the big cities': with cooler travellers or dearer lines it neve
 | Lines cost half as much again | 31 | 10,816 | $1,562B | $0.59 |
 | Central costs, falling with experience | 83 | 27,359 | $1,524B | $0.99 |
 
-### Other budgets
+### The other two plans
 
-| Budget a year | Lines | km | Last opens | km open in 2040 | 2050 | 2075 | Return per $1 |
-|---|---|---|---|---|---|---|---|
-| Half, $24B | 50 | 14,767 | 2100 | 993 | 3,212 | 8,293 | $0.88 |
-| **Main plan, $48B** | **57** | **16,713** | **2073** | **1,539** | **5,525** | **16,713** | **$0.77** |
-| Double, $96B | 59 | 16,809 | 2073 | 4,084 | 14,081 | 16,809 | $0.73 |
-| **Go big, $96B** | **160** | **43,877** | **2077** | **6,750** | **23,673** | **43,519** | **$1.29** |
+| Plan | Lines | States | km | Last opens | km open in 2040 | 2050 | 2075 | Return per $1 |
+|---|---|---|---|---|---|---|---|---|
+| **Main Plan, $48B a year** | 57 | 22 | 16,713 | 2073 | 1,539 | 5,525 | 16,713 | $0.77 |
+| **Go Big, $96B a year** | 160 | 39 | 43,877 | 2077 | 6,750 | 23,673 | 43,519 | $1.29 |
+| **All 48, $96B a year** | 166 | 48 | 47,081 | 2077 | 6,750 | 23,673 | 46,723 | $1.24 |
 
-Doubling the money builds nearly the same network sooner. After 2073 the main plan finds nothing more worth building.
-
-**Go big** has Double's money and [everything within reason going rail's way](#go-big-everything-within-reason). It more than
+**Go Big** has twice the money and [everything within reason going rail's way](#go-big-everything-within-reason). It more than
 pays for itself, and carries 1.25 billion riders a year in 2100. Phoenix gets a train in 2041; Minneapolis, Seattle, Vancouver and
 Portland in 2047; Kansas City in 2048. New York–Montreal opens in 2052. Only Denver and Tijuana still miss out.
+
+**All 48** is Go Big plus [the cheapest lines to the states it misses](#all-48-a-station-in-every-mainland-state): six lines and two stops,
+for $197B more. Every mainland state has a station by 2064, and the network as a whole still returns more than it costs.
 
 ## How it works
 
@@ -83,8 +83,10 @@ python tools/build_od.py      # today's US travel between NextGen zones  -> data
 python tools/build_zones.py   # zones and stations, three countries      -> data/zones/
 python tools/build_protected.py   # South Florida's protected land       -> data/network/florida_protected.json
 python tools/build_links.py   # candidate links and their terrain        -> data/network/links.json
+python tools/build_all48.py survey   # small cities in the states Go Big misses -> data/network/all48.json
 python study/calibrate.py     # rail's appeal, from trains running today -> study/calibrate.md
-python tools/build_plan.py    # the plans (about an hour and a half)     -> docs/data/plan.json, study/results.md
+python tools/build_plan.py    # the plans (an hour or more)              -> docs/data/plan.json, study/results.md
+python tools/build_all48.py   # check All 48 still has the cheapest lines
 python -m unittest discover tests
 ```
 
@@ -169,12 +171,12 @@ This is Texas Transit's model of how travellers choose between car, plane, bus a
 - **The bar:** a line must return $0.50 for each dollar. A big city's first line needs only $0.25, so that more of them get
   on the network early. That is a policy choice, not a finding.
 - **The budget:** half of what Texas Transit's plan spends on high-speed rail, which is $194 a Texan a year. Across 494M
-  people half is $48B, reached over 10 years. Texas's full rate builds nearly the same lines, sooner. While the line whose turn it is waits for money, nothing jumps ahead.
+  people half is $48B, reached over 10 years. At Texas's full rate the same assumptions build nearly the same lines, only sooner. While the line whose turn it is waits for money, nothing jumps ahead.
 - **Already being built:** California's Merced–Bakersfield is taken as open from 2033 at no cost to this budget.
 
-### Go big: everything within reason
+### Go Big: everything within reason
 
-The fourth button has Double's budget and four things going rail's way. It is a picture of what could be, not a forecast.
+The second button has Texas's full rate, $96B a year, and four things going rail's way. It is a picture of what could be, not a forecast.
 
 - **People take to trains.** Rail's appeal rises from 2030 as people get used to it: by the calibration's margin of
   error by 2060, and twice that by 2090. A traveller torn evenly between car and train today would pick the train about
@@ -183,6 +185,29 @@ The fourth button has Double's budget and four things going rail's way. It is a 
 - **Canada and the US are on easy terms:** twice today's share of Canadians' long trips go to the US, and a train loses 10
   minutes at the border, not 30.
 - **Building gets cheaper with practice:** central costs, falling to 25% less.
+
+### All 48: a station in every mainland state
+
+The third button is Go Big plus the cheapest lines to the states it misses: Colorado, Idaho, Montana, Nebraska, New Mexico,
+South Dakota, Utah and Wyoming. Delaware and West Virginia only need a stop, in Wilmington and Weirton, on lines that already pass.
+
+| Line it adds | Opens | km | Cost | Return per $1 |
+|---|---|---|---|---|
+| Rochester, Minnesota–Des Moines | 2060 | 303 | $12B | $0.42 |
+| Las Vegas–St. George, Utah | 2059 | 204 | $17B | $0.20 |
+| Rochester, Minnesota–Sioux Falls | 2061 | 376 | $15B | $0.18 |
+| Seattle–Spokane–Missoula | 2063 | 734 | $70B | $0.15 |
+| Tucson–Las Cruces–El Paso | 2063 | 502 | $34B | $0.10 |
+| Sioux Falls–Cheyenne–Denver | 2064 | 1,085 | $49B | $0.02 |
+
+- **How they were chosen:** in those states any metro area in the travel survey can have a station, however small. The cheapest set of
+  links joining every state to Go Big's network is then found exactly ([`tools/build_all48.py`](tools/build_all48.py)).
+- **Four hops go beyond the cheapest set,** for about $25B: to El Paso and Des Moines, the best next stops from the new lines,
+  and through Greeley to Denver, the biggest US city Go Big leaves out.
+- **Each line joins the nearest part of Go Big's network.** The West Coast's lines stay separate from the East's, so it isn't one
+  coast-to-coast network.
+- **They are there for reach, not return.** They use the money Go Big leaves over from 2052, best return first.
+- The two stops' riders aren't counted, and through trains aren't slowed for them.
 
 ## What it leaves out
 

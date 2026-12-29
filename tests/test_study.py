@@ -17,6 +17,7 @@ from na import growth, plan  # noqa: E402
 from na.geo import along, km  # noqa: E402
 from na.model import Model  # noqa: E402
 from na.terrain import _in_ring  # noqa: E402
+from tools.build_all48 import STATES  # noqa: E402
 from tools.build_plan import rosy  # noqa: E402
 
 M, BIG = Model(), Model(p=rosy())
@@ -155,20 +156,39 @@ class Published(unittest.TestCase):
     def test_small_cities_join_through_their_own_state(self):
         paths = {m: set().union(*(c for c in plan.candidates(m) if len(c) > 1)) for m in (M, BIG)}   # a big-city corridor may cross
         for key, p in self.D["plans"].items():
-            big_paths = paths[BIG if key == "big" else M]
+            big_paths = paths[M if key == "main" else BIG]
             for q in p["projects"]:
+                if q["hub"] == "all 48":        # there to reach the states, whatever the rule
+                    continue
                 if len(q["links"]) == 1 and q["links"][0] not in big_paths:
                     a, b = (M.st[M.links[q["links"][0]][e]] for e in ("a", "b"))
                     self.assertTrue("major" in (a["kind"], b["kind"]) or (a["country"], a["state"]) == (b["country"], b["state"]), q["name"])
 
     def test_no_year_spends_more_than_the_budget(self):
         rate, _ = plan.per_resident_budget(M)
-        for key, share in (("half", .25), ("main", .5), ("double", 1), ("big", 1)):
+        for key, share in (("main", .5), ("big", 1), ("all48", 1)):
             left = plan.allowance(M, rate * share)
             for q in self.D["plans"][key]["projects"]:
                 for y in range(q["start"], q["open"]):
                     left[y] -= q["capital"] * 1000 / (q["open"] - q["start"])
             self.assertGreaterEqual(min(left.values()), -100)    # rounding
+
+    def test_all48_is_go_big_and_every_mainland_state(self):
+        big, all48 = self.D["plans"]["big"], self.D["plans"]["all48"]
+        key = lambda q: (q["name"], q["start"], q["open"], q["capital"])  # noqa: E731
+        self.assertEqual([key(q) for q in big["projects"]], [key(q) for q in all48["projects"] if q["hub"] != "all 48"])
+        st = {s["id"]: s for s in self.D["stations"]}
+        self.assertEqual({st[s]["state"] for s in all48["first"] if st[s]["country"] == "US"}, set(STATES))
+        # each added line opens onto a network already running, and each added stop is on its line
+        links = {l["i"]: l for l in self.D["links"]}
+        for q in all48["projects"]:
+            if q["hub"] == "all 48":
+                ends = {links[i][e] for i in q["links"] for e in "ab"}
+                self.assertTrue(any(r["open"] <= q["open"] and i not in {str(x) for x in q["links"]} and {links[int(i)]["a"], links[int(i)]["b"]} & ends
+                                    for i, r in all48["links"].items()), q["name"])
+        for x in all48["stops"]:
+            path, at = links[x["link"]]["path"], (st[x["id"]]["lat"], st[x["id"]]["lon"])
+            self.assertLessEqual(min(km(along(p, q, i / 200), at) for p, q in zip(path, path[1:]) for i in range(201)), 15, x["id"])
 
     def test_the_readme_quotes_the_plan(self):
         s = self.D["plans"]["main"]["summary"]
@@ -177,7 +197,7 @@ class Published(unittest.TestCase):
             self.assertIn(number, self.readme)
         for k, p in self.D["plans"].items():
             x = p["summary"]
-            name = {"half": "Half", "main": "Main plan", "double": "Double", "big": "Go big"}[k]
+            name = {"main": "Main Plan", "big": "Go Big", "all48": "All 48"}[k]
             row = re.search(rf"\| \**{name}, \${self.D['meta']['budgets'][k]:.0f}B[^\n]*", self.readme)
             self.assertTrue(row, k)
             for number in (x["projects"], f"{x['km']:,}", x["done"], f"${x['return']:.2f}"):

@@ -6,8 +6,8 @@
 
 Plans: the main budget, half of Texas Transit's high-speed spend per resident across the three countries, which
 spreads the lines worth building over most of the century; go big, at twice that, with everything within reason
-going rail's way (params.json rosy); and all 48, which is go big plus the cheapest lines to the mainland states it
-misses, built with the money it leaves (tools/build_all48.py). Then the main plan again with travellers keener or
+going rail's way (params.json rosy); and all aboard, which is go big plus lines to the largest city of each
+mainland state and most provinces it misses, built with the money it leaves (tools/build_all_aboard.py). Then the main plan again with travellers keener or
 cooler on trains by the fit's error (study/calibrate.md), with lines half as dear again, and at central costs with a
 continental delivery office's learning. A line of the main plan is as sure as the number of these versions that also
 build it.
@@ -26,11 +26,11 @@ import time
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 from na import plan  # noqa: E402
-from na.model import CITY_STATE, CLASSES, Model, load_all48, load_params  # noqa: E402
+from na.model import CITY_STATE, CLASSES, Model, load_all_aboard, load_params  # noqa: E402
 
 RUNS = os.path.join(ROOT, "data", "raw", "runs")
-BUDGETS = [("main", 0.5), ("big", 1.0), ("all48", 1.0)]   # shares of Texas Transit's spend a resident
-TITLE = {"main": "Main Plan", "big": "Go Big", "all48": "All 48"}
+BUDGETS = [("main", 0.5), ("big", 1.0), ("aboard", 1.0)]   # shares of Texas Transit's spend a resident
+TITLE = {"main": "Main Plan", "big": "Go Big", "aboard": "All Aboard"}
 MAIN = dict(BUDGETS)["main"]
 LOAD_YEAR, LIFE = 2100, 50
 
@@ -63,40 +63,33 @@ def versions():
     }
 
 
-def reach_all48(P, per_year):
-    """Go big's projects and, with the money they leave, the lines to the states they miss (tools/build_all48.py):
-    best return first, each opening no sooner than the line it leaves from. Returns (Model, projects)."""
-    M, extra = Model(p=rosy(), all48=True), load_all48()
+def reach_all_aboard(P, per_year):
+    """Go big's projects and, with the money they leave, the lines to the states they miss (tools/build_all_aboard.py):
+    in the order listed, the largest city first, each as soon as there is money for it and opening no sooner than the
+    line it leaves from. Returns (Model, projects)."""
+    M, extra = Model(p=rosy(), aboard=True), load_all_aboard()
     left = plan.allowance(M, per_year)
     for q in P:
         for y in range(q["start"], q["open"]):
             left[y] -= q["capital"] / q["years"]
     link = {frozenset((M.st[l["a"]]["name"], M.st[l["b"]]["name"])): i for i, l in enumerate(M.links)}
-    todo = [[link[frozenset(x)] for x in zip(c, c[1:])] for c in extra["lines"]]
     committed, P = plan.committed_links(M), list(P)
-    while todo:
-        at, options = {}, []        # at: when each station so far gets its first line
-        for i, y in [*committed.items(), *((i, q["open"]) for q in P for i in q["links"])]:
-            for s in (int(M.la[i]), int(M.lb[i])):
-                at[s] = min(y, at.get(s, 9999))
-        for links in todo:
-            joins = min((at[s] for s in (int(M.la[links[0]]), int(M.lb[links[0]])) if s in at), default=None)
-            if joins is None:
-                continue
-            by = plan.build_years(M, links)
-            for t in range(max(joins - by, M.p["budget"]["start"]), M.p["budget"]["end"] - by + 1):
-                built = set(committed) | {i for q in P if q["start"] <= t for i in q["links"]}
-                cap = M.capital_of(links, built, float(M.track[list(built - set(committed))].sum()))
-                if all(left[y] >= cap / by for y in range(t, t + by)):
-                    v = plan.value(M, built, set(links), plan.appraisal_year(M, t, by), {}, frozenset(committed))
-                    options.append((v, t, by, links))
-                    break
-        v, t, by, links = max(options, key=lambda x: x[0][0])
+    for c in extra["lines"]:
+        links, at = [link[frozenset(x)] for x in zip(c, c[1:])], M.si[next(s for s in M.sid if M.st[s]["name"] == c[0])]
+        joins = min(y for i, y in [*committed.items(), *((i, q["open"]) for q in P for i in q["links"])] if at in (M.la[i], M.lb[i]))
+        by = plan.build_years(M, links)
+        for t in range(max(joins - by, M.p["budget"]["start"]), M.p["budget"]["end"] - by + 1):
+            built = set(committed) | {i for q in P if q["start"] <= t for i in q["links"]}
+            cap = M.capital_of(links, built, float(M.track[list(built - set(committed))].sum()))
+            if all(left[y] >= cap / by for y in range(t, t + by)):
+                break
+        else:
+            raise SystemExit(f"no money for {c[0]} - {c[-1]}")
+        v = plan.value(M, built, set(links), plan.appraisal_year(M, t, by), {}, frozenset(committed))
         for y in range(t, t + by):
             left[y] -= v[1] / by
         P.append({"links": sorted(links), "ratio": v[0], "capital": v[1], "gain": v[2], "margin": v[3], "rail_day": v[4], "start": t,
-                  "open": t + by, "years": by, "appraise": plan.appraisal_year(M, t, by), "hub": "all 48", "round": None})
-        todo.remove(links)
+                  "open": t + by, "years": by, "appraise": plan.appraisal_year(M, t, by), "hub": "all aboard", "round": None})
     return M, sorted(P, key=lambda q: q["start"])
 
 
@@ -105,7 +98,7 @@ def add_stops(M, got):
     model, so their riders are not counted and through trains are not slowed."""
     cost = M.p["costs"]["station_musd"]["minor"] * M.p["costs"]["learning"]["floor"] / 1000
     s, stops = got["summary"], []
-    for x in load_all48()["stops"]:
+    for x in load_all_aboard()["stops"]:
         i = next(i for i in got["links"] if {M.st[M.links[i][e]]["name"] for e in "ab"} == set(x["between"]))
         year = got["first"][x["id"]] = got["links"][i]["open"]
         for r in got["years"]:
@@ -206,8 +199,8 @@ def run():
     budget, rate = plan.per_resident_budget(M)
     plans, sens = {}, {}
     for k, f in sorted(BUDGETS, key=lambda x: x[0] != "main"):
-        if k == "all48":
-            Mk, P = reach_all48(projects_of("big", budget * f, p=rosy())[1], budget * f)
+        if k == "aboard":
+            Mk, P = reach_all_aboard(projects_of("big", budget * f, p=rosy())[1], budget * f)
         else:
             Mk, P = projects_of(k, budget * f, p=rosy() if k == "big" else None)
         plans[k] = describe(Mk, P)
@@ -217,7 +210,7 @@ def run():
                 for i in q["links"]:
                     plans[k]["links"][i].update(capital=round(float(Mk.capital[i]) * share / 1000, 2), min=round(float(Mk.mins[i])),
                                                 border=round(float(Mk.border[i])))
-        if k == "all48":
+        if k == "aboard":
             add_stops(Mk, plans[k])
     for k, (title, p, case) in versions().items():
         got = describe(*projects_of(k, budget * MAIN, p=p, case=case))
@@ -229,15 +222,16 @@ def run():
     main["summary"]["km_in_every_version"] = sure
 
     used = sorted({i for pl in plans.values() for i in pl["links"]})
-    W = Model(all48=True)      # every link and station there is, M's first
+    W = Model(aboard=True)      # every link and station there is, M's first
     links = [{"i": i, "a": W.links[i]["a"], "b": W.links[i]["b"], "path": coords(W, i), "km": round(float(W.track[i])),
               "min": round(float(W.mins[i])), "terrain": {k: round(W.links[i]["km"][k]) for k in CLASSES if W.links[i]["km"][k] >= 1},
               "capital": round(float(W.capital[i]) / 1000, 2), "border": round(float(W.border[i]))} for i in used]
-    places = {**W.st, **{x["id"]: x["station"] for x in load_all48()["stops"]}}
+    places = {**W.st, **{x["id"]: x["station"] for x in load_all_aboard()["stops"]}}
     served = {s for pl in plans.values() for s in pl["first"]}
     stations = [{"id": s, "name": v["name"], "country": v["country"], "state": CITY_STATE.get(s, v["state"]), "pop": v["pop"],
                  "lat": v["lat"], "lon": v["lon"], "major": v["kind"] == "major"} for s, v in places.items() if s in M.si or s in served]
     for pl in plans.values():
+        pl["summary"]["provinces"] = len({x["state"] for x in stations if x["country"] == "CA" and x["id"] in pl["first"]})
         pl["summary"]["states"] = len({x["state"] for x in stations if x["country"] == "US" and x["id"] in pl["first"]})
     b = M.p["budget"]
     meta = {"budget": round(budget * MAIN / 1000, 1), "rate": round(rate * MAIN), "texas_rate": round(rate), "people": b["population"],
@@ -274,13 +268,13 @@ def write_results(meta, plans, M):
          f"- **each dollar spent returns ${s['return']:.2f}** over the whole programme; {s['under_1']:.0%} of the money goes to lines returning less than a dollar",
          f"- {s['km_in_every_version']:,} km of it is built in all {meta['versions']} versions of the model below", "",
          "## The three plans", "", f"The main plan spends ${meta['rate']} a year for each of the three countries' {sum(meta['people'].values()) / 1e6:.0f}M people, half of what "
-         f"Texas Transit's plan spends on high-speed rail (${meta['texas_rate']} a Texan). Go Big and All 48 spend Texas's rate, with everything within reason going rail's way. Each rate is reached over "
+         f"Texas Transit's plan spends on high-speed rail (${meta['texas_rate']} a Texan). Go Big and All Aboard spend Texas's rate, with everything within reason going rail's way. Each rate is reached over "
          f"{M.p['budget']['ramp_years']} years.", "",
-         "| Plan | $B a year | Projects | States | km | $B | Last opens | km open 2040 | 2050 | 2075 | Riders 2100 (M) | Return per $1 |",
-         "|---|---|---|---|---|---|---|---|---|---|---|---|"]
+         "| Plan | $B a year | Projects | States | Provinces | km | $B | Last opens | km open 2040 | 2050 | 2075 | Riders 2100 (M) | Return per $1 |",
+         "|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
     for k, _ in BUDGETS:
         x = plans[k]["summary"]
-        L.append(f"| {TITLE[k]} | {meta['budgets'][k]} | {x['projects']} | {x['states']} | {x['km']:,} | {x['capital']:,} | {x['done']} | {x['km_open'][2040]:,} | "
+        L.append(f"| {TITLE[k]} | {meta['budgets'][k]} | {x['projects']} | {x['states']} | {x['provinces']} | {x['km']:,} | {x['capital']:,} | {x['done']} | {x['km_open'][2040]:,} | "
                  f"{x['km_open'][2050]:,} | {x['km_open'][2075]:,} | {x['riders'][2100]:.0f} | {x['return']:.2f} |")
     L += ["", "## How sure is it? The main plan under other assumptions", "",
           "| Version | Projects | km | $B | Riders 2100 (M) | Return per $1 |", "|---|---|---|---|---|---|",
@@ -291,12 +285,12 @@ def write_results(meta, plans, M):
     L += ["", "## When each big city's first line opens", "", "| City | " + " | ".join(k for k, _ in cols) + " |", "|---|" + "---|" * len(cols)]
     for c in s["first_line"]:
         L.append(f"| {c} | " + " | ".join(str(x["first_line"].get(c) or "never") for _, x in cols) + " |")
-    L += ["", "## What All 48 adds to Go Big", "", "| Line | Starts | Opens | km | $B | Return per $1 | Riders added (M a year) |",
+    L += ["", "## What All Aboard adds to Go Big", "", "| Line | Starts | Opens | km | $B | Return per $1 | Riders added (M a year) |",
           "|---|---|---|---|---|---|---|"]
-    for p in plans["all48"]["projects"]:
-        if p["hub"] == "all 48":
+    for p in plans["aboard"]["projects"]:
+        if p["hub"] == "all aboard":
             L.append(f"| {p['name']} | {p['start']} | {p['open']} | {p['km']} | {p['capital']} | {p['ratio']} | {p['riders']} |")
-    L += ["", "And stops on lines that already pass: Wilmington, Delaware and Weirton, West Virginia."]
+    L += ["", "And a stop on a line that already passes: Wilmington, Delaware."]
     L += ["", "## Projects in the main plan, in the order they start", "", "Versions: how many of the model's versions also build all of it.", "",
           "| # | Project | Turn | Starts | Opens | km | $B | Return per $1 | Riders added (M a year) | Versions |", "|---|---|---|---|---|---|---|---|---|---|"]
     for p in main["projects"]:

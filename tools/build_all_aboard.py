@@ -1,17 +1,23 @@
-"""The cheapest lines that take the go-big plan to all 48 mainland states.
+"""The lines that take the go-big plan to every mainland state and most provinces: to the largest metro area of each it misses.
 
-    python tools/build_all48.py survey     # links to the added stations and the terrain along them (a minute)
-    python tools/build_all48.py            # after build_plan.py: check that LINES is still the cheapest choice (seconds)
+    python tools/build_all_aboard.py survey     # links to the added stations and the terrain along them (a minute)
+    python tools/build_all_aboard.py            # after build_plan.py: check LINES against the choice below (seconds)
 
-In the states go big misses, every metro area in the travel survey may have a station here, however small (the other
-plans stop at 200,000 people, which leaves Montana and Wyoming with none). Delaware and West Virginia have a go-big line running through or past them, so a stop
-does (STOPS). For the rest, the go-big network is taken as one point and the cheapest tree of links from it that
-touches every missing state is found exactly, as a mixed-integer programme: one unit of flow to each state over
-the links bought. HOPS then go on to cities next door: El Paso and Des Moines, which now clear the plan's own bar of
-$0.50 for each dollar, and Denver, the biggest US city left without a line, though it returns about $0.20.
+A metro area belongs to the state with most of its people, so Delaware's is Philadelphia's, already on the network: a
+stop in Wilmington, on the line that passes, serves it (STOPS). ALSO adds Des Moines: go big reaches Iowa only at Davenport,
+most of whose metro area is in Illinois, and going through Des Moines to Omaha costs little more.
 
-Writes data/network/all48.json: stations, links (both kept apart from the rest, so no other plan sees them), the
-stops, and the chosen lines.
+Canada's provinces count too, if they have more people than Wyoming (577,000), the smallest state, and aren't in the
+Maritimes. That leaves out Newfoundland and Labrador and the three territories by size, and so a tunnel to
+Newfoundland and a line to Yellowknife. Winnipeg and Saskatoon are the ones go big misses.
+
+How they are joined: the go-big network is taken as one point, and the cheapest tree of links from it that touches every
+one of those cities is found exactly, as a mixed-integer programme: one unit of flow to each city over the links
+bought. Any metro area in the travel survey in these states may be a stop on the way, however small (the other plans stop
+at 200,000 people, which leaves Montana and Wyoming with none).
+
+Writes data/network/all_aboard.json: stations, links (both kept apart from the rest, so no other plan sees them), the
+stop, and the lines, in the order they are built: the largest city first.
 """
 import csv
 import json
@@ -29,20 +35,32 @@ from na import model, terrain  # noqa: E402
 from na.geo import km  # noqa: E402
 from tools.build_plan import rosy  # noqa: E402
 
-OUT = os.path.join(ROOT, "data", "network", "all48.json")
+OUT = os.path.join(ROOT, "data", "network", "all_aboard.json")
 STATES = ("AL AZ AR CA CO CT DE FL GA ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI "
           "SC SD TN TX UT VT VA WA WV WI WY").split()
 MISSING = {"CO", "ID", "MT", "NE", "NM", "SD", "UT", "WY"}      # where metro areas too small for the other plans get a station
-HOPS = [("Las Cruces", "El Paso"), ("Rochester, MN", "Des Moines"), ("Fort Collins", "Greeley"), ("Greeley", "Denver")]
-LINES = [   # the chosen links and the hops, as lines to build, each from the network outwards
-    ["Seattle", "Spokane", "Coeur d'Alene", "Missoula"], ["Las Vegas", "St. George"], ["Tucson", "Las Cruces", "El Paso"],
-    ["Rochester, MN", "Des Moines"], ["Rochester, MN", "Sioux Falls"],
-    ["Sioux Falls", "Grand Island", "Cheyenne", "Fort Collins", "Greeley", "Denver"],
+ALSO = ["Des Moines"]
+WYOMING = 576_851                                        # people, 2020 Census
+PROVINCES = {"Ontario": 14_223_942, "Québec": 8_501_833, "British Columbia": 5_000_879, "Alberta": 4_262_635,   # 2021 Census
+             "Manitoba": 1_342_153, "Saskatchewan": 1_132_505, "Nova Scotia": 969_383, "New Brunswick": 775_610,
+             "Newfoundland and Labrador": 510_550, "Prince Edward Island": 154_331, "Northwest Territories": 41_070,
+             "Yukon": 40_232, "Nunavut": 36_858}
+MARITIMES = {"Nova Scotia", "New Brunswick", "Prince Edward Island"}
+LINES = [   # the chosen links as lines to build, each from the network outwards; the largest city still to reach goes next
+    ["Oklahoma City", "Amarillo", "Colorado Springs", "Denver"],
+    ["Denver", "Greeley", "Cheyenne", "Logan", "Ogden", "Salt Lake City"],
+    ["Rochester, MN", "Des Moines", "Omaha"],
+    ["Amarillo", "Albuquerque"],
+    ["Fargo", "Winnipeg"],
+    ["Logan", "Pocatello", "Boise City"],
+    ["Lexington", "Huntington"],
+    ["Edmonton", "Saskatoon"],
+    ["Omaha", "Sioux Falls"],
+    ["Pocatello", "Idaho Falls", "Billings"],
 ]
 MAX_KM, DETOUR = 700, 1.08
 STOPS = [   # (id, station, the two cities on the line that passes)
     ("US37980DE", {"name": "Wilmington, DE", "state": "DE", "pop": 570719, "lat": 39.7366, "lon": -75.5511}, ("Philadelphia", "Baltimore")),
-    ("US48260", {"name": "Weirton", "state": "WV", "pop": 116903, "lat": 40.4039, "lon": -80.5763}, ("Pittsburgh", "Columbus, OH")),
 ]
 
 
@@ -81,13 +99,16 @@ def survey():
 
 
 def check():
-    d = model.load_all48()
-    M = model.Model(p=rosy(), all48=True)
+    d = model.load_all_aboard()
+    M = model.Model(p=rosy(), aboard=True)
     with open(os.path.join(ROOT, "docs", "data", "plan.json"), encoding="utf-8") as f:
         built = {int(i) for i in json.load(f)["plans"]["big"]["links"]}
     on = M.stations_of(built)
-    state = [model.CITY_STATE.get(s, M.st[s]["state"]) if M.st[s]["country"] == "US" else None for s in M.sid]
-    need = [s for s in STATES if s not in {state[i] for i in on} | {x["station"]["state"] for x in d["stops"]}]
+    state = [model.CITY_STATE.get(s, M.st[s]["state"]) if M.st[s]["country"] != "MX" else None for s in M.sid]
+    wanted = STATES + [p for p, n in PROVINCES.items() if n >= WYOMING and p not in MARITIMES]
+    need = [s for s in wanted if s not in {state[i] for i in on} | {x["station"]["state"] for x in d["stops"]}]
+    target = [max((i for i in range(M.n_st) if state[i] == s), key=lambda i: M.st[M.sid[i]]["pop"]) for s in need]
+    target += [i for i in range(M.n_st) if M.st[M.sid[i]]["name"] in ALSO]
     node = {i: 0 if i in on else i + 1 for i in range(M.n_st)}      # the go-big network is one point, 0
     stc = M.p["costs"]["station_musd"]
     arcs = []
@@ -98,24 +119,25 @@ def check():
     A, n = len(arcs), M.n_st + 1
     rows, cols, vals, lo, hi = [], [], [], [], []
     q = 0
-    for k, s in enumerate(need):
+    for k, t in enumerate(target):
         flow = A * (k + 1)
         for z, (u, v, _, _) in enumerate(arcs):
             rows += [q + v, q + u, q + n + z, q + n + z]
             cols += [flow + z, flow + z, z, flow + z]
             vals += [1, -1, 1, -1]
-        lo += [-1] + [0] * (n - 1 + A)
-        hi += [-1] + [1 if state[i] == s and i not in on else 0 for i in range(M.n_st)] + [np.inf] * A
+        ends = [-1] + [int(i == t) for i in range(M.n_st)]
+        lo += ends + [0] * A
+        hi += ends + [np.inf] * A
         q += n + A
-    size = A * (len(need) + 1)
+    size = A * (len(target) + 1)
     r = milp(np.r_[[x[3] for x in arcs], np.zeros(size - A)], integrality=np.r_[np.ones(A), np.zeros(size - A)], bounds=Bounds(0, 1),
              constraints=LinearConstraint(csr_matrix((vals, (rows, cols)), shape=(q, size)), lo, hi))
     assert r.success, r.message
     chosen = {arcs[z][2] for z in range(A) if r.x[z] > 0.5}
     link = {frozenset((M.st[l["a"]]["name"], M.st[l["b"]]["name"])): i for i, l in enumerate(M.links)}
     lines = [link[frozenset(x)] for c in LINES for x in zip(c, c[1:])]
-    assert sorted(lines) == sorted(chosen | {link[frozenset(h)] for h in HOPS}), "LINES is out of date"
-    print(f"missing: {need}; ${r.fun / 1000:.0f}B before savings from experience")
+    assert sorted(lines) == sorted(chosen), "LINES is out of date"
+    print(f"{[M.st[M.sid[i]]['name'] for i in target]}; ${r.fun / 1000:.0f}B before savings from experience")
     for i in sorted(chosen):
         print("  ", M.st[M.links[i]["a"]]["name"], "-", M.st[M.links[i]["b"]]["name"], f"${M.capital[i] / 1000:.1f}B")
 

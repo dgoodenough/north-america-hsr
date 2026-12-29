@@ -1,0 +1,170 @@
+region,line,km,speed,opened,cities
+China,Beijing-Shenyang,684,350,2021,Beijing;Chengde;Chaoyang;Fuxin;Shenyang
+China,Harbin-Dalian,904,350,2012,Harbin;Changchun;Siping;Shenyang;Anshan;Yingkou;Dalian
+China,Beijing-Shanghai,1302,380,2011,Beijing;Tianjin;Cangzhou;Dezhou;Jinan;Tai'an;Xuzhou;Bengbu;Nanjing;Zhenjiang;Changzhou;Wuxi;Suzhou;Shanghai
+China,Bengbu-Hefei,131,380,2012,Bengbu;Hefei
+China,Beijing-Shijiazhuang,281,350,2012,Beijing;Baoding;Shijiazhuang
+China,Shijiazhuang-Wuhan,838,350,2012,Shijiazhuang;Xingtai;Handan;Anyang;Xinxiang;Zhengzhou;Xuchang;Luohe;Zhumadian;Xinyang;Wuhan
+China,Wuhan-Guangzhou,968,350,2010,Wuhan;Xianning;Yueyang;Changsha;Hengyang;Chenzhou;Shaoguan;Guangzhou
+China,Guangzhou-Shenzhen,116,350,2015,Guangzhou;Dongguan;Shenzhen
+China,Hangzhou-Ningbo,152,350,2013,Hangzhou;Shaoxing;Ningbo
+China,Ningbo-Wenzhou,268,250,2009,Ningbo;Taizhou Zhejiang;Wenzhou
+China,Wenzhou-Fuzhou,298,250,2009,Wenzhou;Ningde;Fuzhou
+China,Fuzhou-Xiamen,275,250,2010,Fuzhou;Putian;Quanzhou;Xiamen
+China,Xiamen-Shenzhen,502,250,2013,Xiamen;Zhangzhou;Shantou;Shanwei;Huizhou;Shenzhen
+China,Qingdao-Jinan,364,250,2008,Qingdao;Weifang;Zibo;Jinan
+China,Jinan-Shijiazhuang,319,250,2017,Jinan;Dezhou;Hengshui;Shijiazhuang
+China,Shijiazhuang-Taiyuan,190,250,2009,Shijiazhuang;Yangquan;Taiyuan
+China,Xuzhou-Zhengzhou,357,350,2016,Xuzhou;Shangqiu;Kaifeng;Zhengzhou
+China,Zhengzhou-Xi'an,455,350,2010,Zhengzhou;Luoyang;Sanmenxia;Weinan;Xi'an
+China,Xi'an-Baoji,148,350,2013,Xi'an;Baoji
+China,Baoji-Lanzhou,403,350,2017,Baoji;Tianshui;Lanzhou
+China,Nanjing-Hefei,166,350,2008,Nanjing;Hefei
+China,Hefei-Wuhan,351,350,2009,Hefei;Lu'an;Wuhan
+China,Wuhan-Yichang,293,250,2012,Wuhan;Jingzhou;Yichang
+China,Shanghai-Hangzhou,150,350,2010,Shanghai;Jiaxing;Hangzhou
+China,Hangzhou-Nanchang,582,350,2014,Hangzhou;Jinhua;Quzhou;Shangrao;Nanchang
+China,Nanchang-Changsha,344,350,2014,Nanchang;Xinyu;Pingxiang;Changsha
+China,Changsha-Guiyang,702,350,2015,Changsha;Loudi;Shaoyang;Huaihua;Guiyang
+China,Guiyang-Kunming,473,350,2016,Guiyang;Anshun;Qujing;Kunming
+China,Nanning-Beihai,199,250,2013,Nanning;Qinzhou;Beihai
+China,Taiyuan-Xi'an,585,250,2014,Taiyuan;Linfen;Yuncheng;Xi'an
+China,Jilin-Hunchun,359,250,2015,Jilin;Dunhua;Yanji;Hunchun
+China,Shangqiu-Hefei-Hangzhou,770,350,2020,Shangqiu;Bozhou;Fuyang;Huainan;Hefei;Wuhu;Xuancheng;Huzhou;Hangzhou
+China,Zhengzhou-Wanzhou,770,350,2022,Zhengzhou;Nanyang;Xiangyang;Wanzhou
+China,Meizhou-Shantou,120,250,2019,Meizhou;Chaozhou;Shantou
+China,Lianyungang-Zhenjiang,305,250,2020,Lianyungang;Huai'an;Yangzhou;Zhenjiang
+China,Shanghai-Suzhou-Huzhou,164,350,2024,Shanghai;Suzhou;Huzhou
+China,Hangzhou-Yiwu-Wenzhou,260,350,2024,Hangzhou;Yiwu;Wenzhou
+China,Tianjin-Baoding,158,250,2015,Tianjin;Baoding
+China,Nanning-Guangzhou,576,250,2014,Guangzhou;Wuzhou;Guigang;Nanning
+China,Nanning-Kunming,710,250,2016,Nanning;Baise;Kunming
+China,Hangzhou-Huangshan-Nanchang,576,250,2023,Hangzhou;Huangshan;Jingdezhen;Nanchang
+China,Datong-Taiyuan,274,250,2019,Datong;Taiyuan
+China,Lanzhou-Urumqi,1776,250,2014,Lanzhou;Xining;Zhangye;Jiayuguan;Hami;Urumqi
+China,Harbin-Qiqihar,282,250,2015,Harbin;Daqing;Qiqihar
+China,Mudanjiang-Jiamusi,372,250,2021,Mudanjiang;Jixi;Jiamusi
+China,Shenyang-Dandong,224,250,2015,Shenyang;Benxi;Dandong
+China,Zhangjiakou-Hohhot,287,250,2019,Zhangjiakou;Ulanqab;Hohhot
+China,Beijing-Zhangjiakou,174,350,2019,Beijing;Zhangjiakou
+China,Yinchuan-Xi'an,617,250,2020,Yinchuan;Qingyang;Xi'an
+China,Yinchuan-Lanzhou,430,250,2022,Yinchuan;Zhongwei;Lanzhou
+China,Xi'an-Chengdu,510,250,2017,Xi'an;Hanzhong;Guangyuan;Mianyang;Chengdu
+China,Chengdu-Chongqing,307,350,2015,Chengdu;Neijiang;Chongqing
+China,Chengdu-Guiyang,648,250,2019,Chengdu;Leshan;Yibin;Bijie;Guiyang
+China,Guiyang-Guangzhou,856,250,2014,Guiyang;Guilin;Zhaoqing;Guangzhou
+China,Hefei-Fuzhou,813,350,2015,Hefei;Wuhu;Huangshan;Shangrao;Nanping;Fuzhou
+China,Nanchang-Ganzhou,422,350,2019,Nanchang;Ji'an;Ganzhou
+China,Ganzhou-Shenzhen,434,350,2021,Ganzhou;Heyuan;Huizhou;Shenzhen
+China,Guiyang-Nanning,512,350,2023,Guiyang;Hechi;Nanning
+China,Hainan eastern ring,308,250,2010,Haikou;Sanya
+China,Xuzhou-Yancheng,313,250,2019,Xuzhou;Suqian;Huai'an;Yancheng
+China,Yancheng-Nantong,157,350,2020,Yancheng;Nantong
+China,Zhengzhou-Fuyang,276,350,2019,Zhengzhou;Zhoukou;Fuyang
+China,Nanjing-Hangzhou,249,350,2013,Nanjing;Huzhou;Hangzhou
+China,Nanjing-Anqing,258,250,2015,Nanjing;Wuhu;Tongling;Anqing
+China,Taiyuan-Jiaozuo,429,250,2020,Taiyuan;Changzhi;Jincheng;Jiaozuo
+China,Rizhao-Lankao,494,350,2024,Rizhao;Linyi;Jining;Heze
+China,Zhangjiajie-Huaihua,247,350,2021,Zhangjiajie;Jishou;Huaihua
+Japan,Tokaido Shinkansen,515,285,1964,Tokyo;Shizuoka;Hamamatsu;Nagoya;Kyoto;Osaka
+Japan,San'yo Shinkansen,554,300,1975,Osaka;Himeji;Okayama;Hiroshima;Kitakyushu;Fukuoka
+Japan,Tohoku Shinkansen,675,320,2010,Tokyo;Utsunomiya;Koriyama;Fukushima;Sendai;Morioka;Hachinohe;Aomori
+Japan,Joetsu Shinkansen,270,275,1982,Tokyo;Takasaki;Nagaoka;Niigata
+Japan,Hokuriku Shinkansen,471,260,2024,Takasaki;Nagano;Toyama;Kanazawa;Fukui
+Japan,Kyushu Shinkansen,257,260,2011,Fukuoka;Kumamoto;Kagoshima
+Japan,Hokkaido Shinkansen,149,260,2016,Aomori;Hakodate
+South Korea,Seoul-Busan (Gyeongbu),417,305,2015,Seoul;Cheonan;Cheongju;Daejeon;Daegu;Ulsan;Busan
+South Korea,Osong-Mokpo (Honam),249,305,2015,Cheongju;Iksan;Gwangju;Mokpo
+South Korea,Seoul-Pyeongtaek (Suseo),61,305,2016,Seoul;Pyeongtaek
+South Korea,Wonju-Gangneung,120,250,2017,Wonju;Gangneung
+Taiwan,Taipei-Kaohsiung,351,300,2016,Taipei;Hsinchu;Taichung;Chiayi;Tainan;Kaohsiung
+Spain,Madrid-Seville,472,300,1992,Madrid;Ciudad Real;Cordoba;Seville
+Spain,Madrid-Valencia and Alicante,603,300,2022,Madrid;Albacete;Alicante|Albacete;Valencia
+Spain,Madrid-Barcelona,621,300,2008,Madrid;Zaragoza;Lleida;Tarragona;Barcelona
+Spain,Madrid-Toledo,74,250,2005,Madrid;Toledo
+Spain,Cordoba-Malaga,155,300,2007,Cordoba;Malaga
+Spain,Antequera-Granada,126,300,2019,Malaga;Granada
+Spain,Madrid-Galicia,416,300,2021,Madrid;Zamora;Ourense;Santiago de Compostela
+Spain,Madrid-Asturias,342,300,2023,Madrid;Valladolid;Leon;Oviedo
+Spain,Palencia-Burgos,86,300,2022,Valladolid;Burgos
+Spain,Barcelona-Perpignan,176,300,2013,Barcelona;Girona;Perpignan
+France,Paris-Lyon,409,300,1983,Paris;Lyon
+France,Lyon-Valence,115,300,1992,Lyon;Valence
+France,Valence-Marseille,216,320,2001,Valence;Avignon;Marseille
+France,Paris-Lille-Channel Tunnel,333,300,1993,Paris;Lille;Calais
+France,Paris-Le Mans and Tours,284,300,1989,Paris;Le Mans|Paris;Tours
+France,Tours-Bordeaux,340,320,2017,Tours;Poitiers;Angouleme;Bordeaux
+France,Le Mans-Rennes,214,320,2017,Le Mans;Rennes
+France,Paris-Strasbourg,406,320,2016,Paris;Reims;Metz;Strasbourg
+France,Dijon-Mulhouse (Rhin-Rhone),140,320,2011,Dijon;Besancon;Mulhouse
+Germany,Hanover-Wurzburg,327,250,1991,Hanover;Gottingen;Kassel;Wurzburg
+Germany,Mannheim-Stuttgart,99,250,1991,Mannheim;Stuttgart
+Germany,Hanover-Berlin,258,280,1998,Hanover;Wolfsburg;Berlin
+Germany,Cologne-Frankfurt,180,300,2002,Cologne;Frankfurt
+Germany,Nuremberg-Ingolstadt,78,300,2006,Nuremberg;Ingolstadt
+Germany,Nuremberg-Erfurt,107,300,2017,Nuremberg;Erfurt
+Germany,Erfurt-Leipzig,123,300,2015,Erfurt;Leipzig
+Germany,Stuttgart-Ulm,60,250,2022,Stuttgart;Ulm
+Italy,Turin-Milan,148,300,2006,Turin;Milan
+Italy,Milan-Brescia,40,250,2016,Milan;Brescia
+Italy,Milan-Bologna,215,300,2008,Milan;Parma;Bologna
+Italy,Bologna-Florence,79,300,2009,Bologna;Florence
+Italy,Florence-Rome,254,250,1992,Florence;Rome
+Italy,Rome-Naples,205,300,2009,Rome;Naples
+Italy,Naples-Salerno,29,250,2008,Naples;Salerno
+Belgium,Brussels-Lille,88,300,1997,Brussels;Lille
+Belgium,Brussels-Liege,66,300,2002,Brussels;Liege
+Belgium,Liege-Aachen,42,260,2009,Liege;Aachen
+Netherlands,Antwerp-Rotterdam-Amsterdam,161,300,2009,Antwerp;Rotterdam;Amsterdam
+Great Britain,London-Channel Tunnel,113,300,2007,London;Calais
+Austria,Graz-Klagenfurt (Koralm),127,250,2025,Graz;Klagenfurt
+Turkey,Ankara-Konya,212,250,2011,Ankara;Konya
+Turkey,Ankara-Sivas,394,250,2023,Ankara;Sivas
+Morocco,Tangier-Kenitra,186,320,2018,Tangier;Kenitra
+Saudi Arabia,Mecca-Medina (Haramain),453,300,2018,Mecca;Jeddah;Medina
+Indonesia,Jakarta-Bandung (Whoosh),143,350,2023,Jakarta;Bandung
+,,,,,Marseille;Toulon;Nice
+,,,,,Avignon;Nimes;Montpellier;Perpignan
+,,,,,Bordeaux;Toulouse
+,,,,,Le Mans;Angers;Nantes
+,,,,,Lyon;Grenoble
+,,,,,Lyon;Dijon
+,,,,,Paris;Dijon
+,,,,,Strasbourg;Mulhouse;Basel;Bern
+,,,,,Basel;Zurich
+,,,,,Strasbourg;Karlsruhe;Mannheim;Frankfurt
+,,,,,Karlsruhe;Stuttgart
+,,,,,Karlsruhe;Freiburg;Basel
+,,,,,Frankfurt;Wurzburg;Nuremberg
+,,,,,Frankfurt;Kassel
+,,,,,Hamburg;Hanover
+,,,,,Hamburg;Berlin
+,,,,,Leipzig;Berlin
+,,,,,Aachen;Cologne;Dusseldorf;Essen;Dortmund;Hanover
+,,,,,Ulm;Augsburg;Munich
+,,,,,Ingolstadt;Munich
+,,,,,Brussels;Antwerp
+,,,,,Brescia;Verona;Venice
+,,,,,Milan;Genoa
+,,,,,Bologna;Verona
+,,,,,Vienna;Graz
+,,,,,Vienna;Linz;Salzburg;Munich
+,,,,,Klagenfurt;Venice
+,,,,,Alicante;Murcia
+,,,,,Seville;Cadiz
+,,,,,Santiago de Compostela;A Coruna
+,,,,,Santiago de Compostela;Vigo
+,,,,,Ankara;Eskisehir;Istanbul
+,,,,,Konya;Eskisehir
+,,,,,Kenitra;Rabat;Casablanca
+,,,,,Seoul;Wonju
+,,,,,Pyeongtaek;Cheonan
+,,,,,Yichang;Chongqing
+,,,,,Jiaozuo;Zhengzhou
+,,,,,Nantong;Suzhou;Shanghai
+,,,,,Harbin;Mudanjiang
+,,,,,Jilin;Changchun
+,,,,,Heze;Shangqiu
+,,,,,Guiyang;Chongqing
+,,,,,Wanzhou;Chongqing
+,,,,,Xuzhou;Lianyungang

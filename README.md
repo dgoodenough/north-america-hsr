@@ -66,10 +66,13 @@ least certain of the big cities': with cooler travellers or dearer lines it neve
 | Half, $24B | 50 | 14,767 | 2100 | 993 | 3,212 | 8,293 | $0.88 |
 | **Main plan, $48B** | **57** | **16,713** | **2073** | **1,539** | **5,525** | **16,713** | **$0.77** |
 | Double, $96B | 59 | 16,809 | 2073 | 4,084 | 14,081 | 16,809 | $0.73 |
-@BIGROW
+| **Go big, $96B** | **160** | **43,877** | **2077** | **6,750** | **23,673** | **43,519** | **$1.29** |
 
 Doubling the money builds nearly the same network sooner. After 2073 the main plan finds nothing more worth building.
-@BIGTEXT
+
+**Go big** has Double's money and [everything within reason going rail's way](#go-big-everything-within-reason). It more than
+pays for itself, and carries 1.25 billion riders a year in 2100. Phoenix gets a train in 2041; Minneapolis, Seattle, Vancouver and
+Portland in 2047; Kansas City in 2048. New York–Montreal opens in 2052. Only Denver and Tijuana still miss out.
 
 ## How it works
 

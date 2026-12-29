@@ -118,8 +118,8 @@ This is Texas Transit's model of how travellers choose between car, plane, bus a
   - If no detour works, the link is dropped. 70 links detour, and 51 are dropped (most of them across
     the Great Lakes, Lake Michigan, Chesapeake Bay, Lake Pontchartrain or Puget Sound).
 - **South Florida's protected land:** lines go round the Everglades, Big Cypress, Lake Okeechobee and the parks, using
-  the USGS's boundaries. So Miami's trains run up the Atlantic coast, as Brightline's do. Elsewhere, parks aren't
-  checked yet.
+  the USGS's boundaries. So Miami's trains run up the Atlantic coast, as Brightline's do. This is the one exception:
+  drawing real alignments round parks elsewhere is beyond this study.
 - **Approaches and stations:**
   - Cities of a million or more get 12 km of urban approach ($150–300M/km) plus 10 km of town approach,
     and a $600M station.

@@ -5,9 +5,10 @@
 A link joins two stations up to MAX_KM apart unless a third station lies nearly on the way (going
 through it is at most DETOUR longer than the direct line: then the link is two links through it). Each link's
 route is the straight line or, where that crosses open water, a detour round it (na/terrain.route); a link
-with no such detour is left out. Then, shortest first, any pair left out for a third station still more than
-GAP times its direct distance apart over the links kept is put back: two neighbours can each rule out the
-other's link to a far city (Provo and Salt Lake City to Denver). Writes data/network/links.json.
+with no such detour is left out. South Florida's are drawn by hand round protected land (ROUTES). Then, shortest
+first, any pair left out for a third station still more than GAP times its direct distance apart over the links
+kept is put back: two neighbours can each rule out the other's link to a far city (Provo and Salt Lake City to
+Denver). Writes data/network/links.json. About four minutes on four cores.
 """
 import json
 import os
@@ -26,6 +27,23 @@ from na.geo import km  # noqa: E402
 MAX_KM = 650
 DETOUR = 1.10
 GAP = 1.25
+MIAMI, NAPLES, CAPE_CORAL, NORTH_PORT, LAKELAND, PORT_ST_LUCIE, PALM_BAY = (
+    "US33100", "US34940", "US15980", "US35840", "US29460", "US38940", "US37340")
+# South Florida goes round the Everglades, Big Cypress, Lake Okeechobee and the parks (data/network/florida_protected.json).
+# None: no way round worth having, so Miami's trains go up the Atlantic coast, as Brightline's do
+ROUTES = {
+    (MIAMI, LAKELAND): None, (MIAMI, CAPE_CORAL): None, (MIAMI, NAPLES): None, (PORT_ST_LUCIE, NAPLES): None,
+    (MIAMI, NORTH_PORT): None, (CAPE_CORAL, PALM_BAY): None,
+    (LAKELAND, PALM_BAY): [(28.17, -81.42)],
+    (MIAMI, PORT_ST_LUCIE): [(26.288, -80.232), (26.368, -80.19), (26.76, -80.15), (26.88, -80.13), (26.99, -80.19),
+                             (27.1, -80.25)],
+    (PORT_ST_LUCIE, PALM_BAY): [(27.624, -80.49), (27.816, -80.49)],
+    (LAKELAND, PORT_ST_LUCIE): [(27.808, -81.182), (27.56, -80.894)],
+    (LAKELAND, CAPE_CORAL): [(26.808, -81.75)],
+    (NORTH_PORT, CAPE_CORAL): [(27.144, -82.406), (26.968, -82.014), (26.808, -81.966), (26.672, -81.822)],
+    (CAPE_CORAL, PORT_ST_LUCIE): [(26.832, -81.598), (26.992, -81.494), (27.04, -81.446), (27.112, -81.254),
+                                  (27.112, -81.214), (27.272, -80.894)],
+}
 
 
 def neighbours(st):
@@ -48,9 +66,19 @@ def neighbours(st):
     return pairs, sorted(out)
 
 
+def by_hand(a, b, pa, pb):
+    """A ROUTES link's (waypoints, {class: km}), from a to b."""
+    way = ROUTES[a, b] if (a, b) in ROUTES else ROUTES[b, a] and ROUTES[b, a][::-1]
+    if way is None:
+        return None
+    pts = [pa, *way, pb]
+    legs = [terrain.profile(p, q)[0] for p, q in zip(pts, pts[1:])]
+    return way, {k: sum(leg[k] for leg in legs) for k in terrain.CLASSES}
+
+
 def one(args):
     a, b, pa, pb = args
-    r = terrain.route(pa, pb)
+    r = by_hand(*args) if (a, b) in ROUTES or (b, a) in ROUTES else terrain.route(pa, pb)
     if r is None:
         return None
     way, prof = r

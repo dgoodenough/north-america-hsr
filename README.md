@@ -60,6 +60,7 @@ pip install -r requirements.txt
 python tools/fetch_data.py    # the raw files                            -> data/raw/ (not in git)
 python tools/build_od.py      # today's US travel between NextGen zones  -> data/flows/us_pairs.csv
 python tools/build_zones.py   # zones and stations, three countries      -> data/zones/
+python tools/build_protected.py   # South Florida's protected land       -> data/network/florida_protected.json
 python tools/build_links.py   # candidate links and their terrain        -> data/network/links.json
 python study/calibrate.py     # rail's appeal, from trains running today -> study/calibrate.md
 python tools/build_plan.py    # the plans (about 40 minutes)             -> docs/data/plan.json, study/results.md
@@ -99,7 +100,7 @@ This is Texas Transit's model of how travellers choose between car, plane, bus a
 
 - **Candidate links:** any two stations up to 650 km apart, unless a third station lies nearly on the
   way (going through it adds 10% or less). A pair left more than 25% further apart by that rule gets its
-  link back. That gives 902 links.
+  link back. That gives 897 links.
 - **Terrain sampling:** each link is cut into 5 km segments.
   - Each segment is sampled on its centreline and 2.5 km to each side, using AWS Terrain Tiles
     (zoom 8, about 500 m pixels).
@@ -116,6 +117,9 @@ This is Texas Transit's model of how travellers choose between car, plane, bus a
   - A longer crossing tries one detour point to the side, chosen by cost-weighted length.
   - If no detour works, the link is dropped. 70 links detour, and 51 are dropped (most of them across
     the Great Lakes, Lake Michigan, Chesapeake Bay, Lake Pontchartrain or Puget Sound).
+- **South Florida's protected land:** lines go round the Everglades, Big Cypress, Lake Okeechobee and the parks, using
+  the USGS's boundaries. So Miami's trains run up the Atlantic coast, as Brightline's do. Elsewhere, parks aren't
+  checked yet.
 - **Approaches and stations:**
   - Cities of a million or more get 12 km of urban approach ($150–300M/km) plus 10 km of town approach,
     and a $600M station.
@@ -143,9 +147,21 @@ This is Texas Transit's model of how travellers choose between car, plane, bus a
   - After every 10 turns, places far from any big city get one.
 - **The bar:** a line must return $0.50 for each dollar. A big city's first line needs only $0.25, so that more of them get
   on the network early. That is a policy choice, not a finding.
-- **The budget:** Texas Transit's plan spends $194 a Texan a year on high-speed rail. Across 494M people that is $95.8B,
-  reached over 10 years. While the line whose turn it is waits for money, nothing jumps ahead.
+- **The budget:** half of what Texas Transit's plan spends on high-speed rail, which is $194 a Texan a year. Across 494M
+  people half is $48B, reached over 10 years. Texas's full rate builds nearly the same lines, sooner. While the line whose turn it is waits for money, nothing jumps ahead.
 - **Already being built:** California's Merced–Bakersfield is taken as open from 2033 at no cost to this budget.
+
+### Go big: everything within reason
+
+The fourth button has Double's budget and four things going rail's way. It is a picture of what could be, not a forecast.
+
+- **People take to trains.** Rail's appeal rises from 2030 as people get used to it: by the calibration's margin of
+  error by 2060, and twice that by 2090. A traveller torn evenly between car and train today would pick the train about
+  70% of the time.
+- **People travel more:** a quarter more long trips each by 2100, about 0.3% a year. The main plan holds them at today's.
+- **Canada and the US are on easy terms:** twice today's share of Canadians' long trips go to the US, and a train loses 10
+  minutes at the border, not 30.
+- **Building gets cheaper with practice:** central costs, falling to 25% less.
 
 ## What it leaves out
 
@@ -161,6 +177,8 @@ This is Texas Transit's model of how travellers choose between car, plane, bus a
 | Data | Source |
 |---|---|
 | US trips | [NextGen NHTS 2022](https://nhts.ornl.gov/od/) origin-destination data (FHWA/ORNL) |
+| Florida's protected land | [USGS PAD-US](https://www.usgs.gov/programs/gap-analysis-project/science/pad-us-data-overview) |
+| What pays for US highways | [FHWA Highway Statistics 2022, table HF-10](https://www.fhwa.dot.gov/policyinformation/statistics/2022/hf10.cfm) |
 | US growth | Census Bureau metro estimates 2010–2019 and 2023 National Population Projections |
 | Canadian metro areas | Statistics Canada, 2021 Census, as listed by [Wikipedia](https://en.wikipedia.org/wiki/List_of_census_metropolitan_areas_and_agglomerations_in_Canada) |
 | Mexican metro areas | [Metrópolis de México 2020](https://www.gob.mx/cms/uploads/sedatu/MM2020_06022024.pdf) (SEDATU, CONAPO, INEGI) |

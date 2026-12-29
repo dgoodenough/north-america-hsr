@@ -1,13 +1,15 @@
 """Run the study and write the site's data.
 
     python tools/build_plan.py            # every plan, about 40 minutes on four cores
-    python tools/build_plan.py KEY ...    # only simulate these (one core each: run several at once), then --reuse
+    python tools/build_plan.py KEY ...    # only simulate these (PLAN_WORKERS=1 to run several at once), then --reuse
     python tools/build_plan.py --reuse    # rewrite the outputs from the last runs (data/raw/runs/)
 
 Plans: the main budget, half of Texas Transit's high-speed spend per resident across the three countries, which
 spreads the lines worth building over most of the century; half and twice that; then the main budget again with travellers keener or cooler on trains by the fit's
 error (study/calibrate.md), with lines half as dear again, and at central costs with a continental delivery
 office's learning. A line of the main plan is as sure as the number of these versions that also build it.
+
+Then the go-big case, at the double budget: params.json rosy, everything within reason going rail's way.
 
 For each plan: the network year by year (km, stations, riders at that year's travel), the finished network's
 loads and trains in 2100, and what the whole programme returns: every line's benefits, fares and running costs
@@ -26,9 +28,22 @@ from na import plan  # noqa: E402
 from na.model import CLASSES, Model, load_params  # noqa: E402
 
 RUNS = os.path.join(ROOT, "data", "raw", "runs")
-BUDGETS = [("half", 0.25), ("main", 0.5), ("double", 1.0)]   # shares of Texas Transit's spend a resident
+BUDGETS = [("half", 0.25), ("main", 0.5), ("double", 1.0), ("big", 1.0)]   # shares of Texas Transit's spend a resident
 MAIN = dict(BUDGETS)["main"]
 LOAD_YEAR, LIFE = 2100, 50
+
+
+def rosy():
+    """The go-big case's settings: params.json rosy merged over the rest."""
+    def merge(a, b):
+        for k, v in b.items():
+            if isinstance(v, dict) and isinstance(a.get(k), dict):
+                merge(a[k], v)
+            else:
+                a[k] = v
+    p = load_params()
+    merge(p, {k: v for k, v in p.pop("rosy").items() if not k.startswith("_")})
+    return p
 
 
 def versions():
@@ -53,7 +68,7 @@ def projects_of(key, per_year, p=None, case=None):
         with open(path, encoding="utf-8") as f:
             return Model(p=p, case=case), json.load(f)
     t0 = time.time()
-    M, P = plan.simulate(per_year, p=p, case=case, log=(lambda s: print(s, flush=True)) if key == "main" else (lambda s: None), workers=1 if len(sys.argv) > 1 else 4)
+    M, P = plan.simulate(per_year, p=p, case=case, log=(lambda s: print(s, flush=True)) if key == "main" else (lambda s: None), workers=int(os.environ.get("PLAN_WORKERS", 4)))
     P = [{k: (float(v) if hasattr(v, "dtype") else [int(i) for i in v] if k == "links" else v) for k, v in q.items()} for q in P]
     os.makedirs(RUNS, exist_ok=True)
     with open(path, "w", encoding="utf-8") as f:
@@ -133,7 +148,14 @@ def run():
     budget, rate = plan.per_resident_budget(M)
     plans, sens = {}, {}
     for k, f in sorted(BUDGETS, key=lambda x: x[0] != "main"):
-        plans[k] = describe(*projects_of(k, budget * f))
+        Mk, P = projects_of(k, budget * f, p=rosy() if k == "big" else None)
+        plans[k] = describe(Mk, P)
+        if k == "big":   # its own costs and border checks: what differs from the links' figures below
+            for q in P:
+                share = q["capital"] / float(Mk.capital[q["links"]].sum())
+                for i in q["links"]:
+                    plans[k]["links"][i].update(capital=round(float(Mk.capital[i]) * share / 1000, 2), min=round(float(Mk.mins[i])),
+                                                border=round(float(Mk.border[i])))
     for k, (title, p, case) in versions().items():
         got = describe(*projects_of(k, budget * MAIN, p=p, case=case))
         sens[k] = {"title": title, **got["summary"], "links": sorted(got["links"])}
@@ -217,7 +239,7 @@ def write_results(meta, plans, M):
 
 def simulate_only(key):
     budget, _ = plan.per_resident_budget(Model())
-    _, p, case = versions().get(key, (None, None, None))
+    _, p, case = versions().get(key, (None, rosy() if key == "big" else None, None))
     projects_of(key, budget * dict(BUDGETS).get(key, MAIN), p=p, case=case)
 
 

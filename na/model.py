@@ -32,7 +32,7 @@ from scipy.sparse import csr_matrix
 from scipy.sparse.csgraph import dijkstra
 
 from na.geo import km
-from na.growth import zone_factors
+from na.growth import ramp, zone_factors
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CLASSES = ("flat", "rolling", "mountain", "water")
@@ -406,7 +406,7 @@ class Model:
             grown = np.bincount(a, t * f[b], n) + np.bincount(b, t * f[a], n)
             L = np.where(grown > 0, ends / np.maximum(grown, 1e-12), 1.0)
             a, b = self.dem["a"], self.dem["b"]
-            g = f[a] * f[b] * (L[a] + L[b]) / 2
+            g = f[a] * f[b] * (L[a] + L[b]) / 2 * (1 + ramp(self.p["growth"].get("trips_a_person"), year))
             self._growth[year] = {k: v * g for k, v in self.trips0.items()}
         return self._growth[year]
 
@@ -442,11 +442,12 @@ class Model:
         scale = p["nest_public_scale"]
         rail_pairs = np.zeros(len(ivt))
         trips_y = self.trips_at(year)
+        warmer = ramp(h.get("appeal_growth"), year)   # rail's pull growing with habit (the rosy case only)
         for pu in ("work", "nonwork"):
             bc = self.bc[pu][ok]
             bt = p["cost_coef_per_dollar"][pu] * p["purposes"][pu]["vot_per_hour"] / 60
             vr = bt * (ivt[ok] + p["out_of_vehicle_weight"] * self.ovt[ok]) + bc * self.fare[ok]
-            lo = np.minimum(vr - self.vcar[pu][ok] + self.asc[ok], 50)
+            lo = np.minimum(vr - self.vcar[pu][ok] + self.asc[ok] + warmer, 50)
             sc, sp, so, af = self.s_car[ok], self.s_pub[ok], self.s_old[ok], self.air_frac[ok]
             # today's nest: air and bus (their split among themselves never changes, so they enter as one
             # share) and today's trains, at utilities that reproduce today's shares
@@ -454,6 +455,13 @@ class Model:
             lS0 = np.log(np.maximum(S0, 1e-12))
             w_pub = scale * np.log(np.maximum(sp, 1e-12) / np.maximum(S0, 1e-12)) + lS0
             w_old = scale * np.log(np.maximum(so, 1e-12) / np.maximum(S0, 1e-12)) + lS0
+            car0, air0 = sc, sp * af
+            if warmer:   # today's trains win riders too: only what the new line adds counts as its own
+                w_old = w_old + warmer
+                e_pub, e_old = np.where(sp > 0, np.exp(w_pub / scale), 0.0), np.where(so > 0, np.exp(w_old / scale), 0.0)
+                S0 = (e_pub + e_old) ** scale
+                car0 = sc / (sc + S0)
+                air0 = S0 / (sc + S0) * e_pub / np.maximum(e_pub + e_old, 1e-300) * af
             # the new train against the car, by the fitted constant (keeping at least today's riders); where a
             # train with a timetable runs today, also today's train's utility plus the time the new one saves
             # (a pivot on what riders do now), the two averaged by trust. It replaces today's train
@@ -468,16 +476,15 @@ class Model:
             within = t1 / (t1 + t2)
             rail = nest * within
             car_new, air_new = 1 - nest, nest * (1 - within) * af
-            sa_ = sp * af
             trips = trips_y[pu][ok]
             gain = np.log(sc + np.exp(inc)) - np.log(sc + S0)
             out["gain"] += float((trips * gain / np.abs(bc)).sum())
             rt = trips * rail
             rail_pairs[ok] += rt
             dk = self.dem["km"][ok]
-            out["car_vkm"] += float((trips * (sc - car_new) * dk * p["benefits"]["car_circuity"] / p["benefits"]["car_occupancy"]).sum())
-            out["air_pkm"] += float((trips * (sa_ - air_new) * dk).sum())
-            out["air_trips"] += float((trips * (sa_ - air_new)).sum())
+            out["car_vkm"] += float((trips * (car0 - car_new) * dk * p["benefits"]["car_circuity"] / p["benefits"]["car_occupancy"]).sum())
+            out["air_pkm"] += float((trips * (air0 - air_new) * dk).sum())
+            out["air_trips"] += float((trips * (air0 - air_new)).sum())
         rail_all = rail_pairs * (1 + h["induced_share"])
         out["rail"] = float(rail_all.sum())
         # today's riders' fares are not new money, but the trains they ride today stop costing money too: taken

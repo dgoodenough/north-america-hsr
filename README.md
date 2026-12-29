@@ -37,11 +37,11 @@ many of them travel there, and the ground between. A city's first line has to re
 
 | Line | Returns, main plan | Returns, Go big | What holds it back |
 |---|---|---|---|
-| Las Vegas–Phoenix–Tucson | $0.24 | @LPT | Mountains: about 30% of the way |
-| Chicago–Minneapolis | $0.20 | @CM | 620 km with little on the way |
-| New York–Montreal | $0.15 | @NM | The border |
-| Boston–Montreal | $0.12 | @BM | The border, and New England's mountains |
-| Vancouver–Seattle–Portland | $0.07 | @VP | Few people nearby, and the border |
+| Las Vegas–Phoenix–Tucson | $0.24 | $1.01 | Mountains: about 30% of the way |
+| Chicago–Minneapolis | $0.20 | $0.72 | 620 km with little on the way |
+| New York–Montreal | $0.15 | $1.03 | The border |
+| Boston–Montreal | $0.12 | $0.84 | The border, and New England's mountains |
+| Vancouver–Seattle–Portland | $0.07 | $0.41 | Few people nearby, and the border |
 
 These are for each line on its own, on top of the finished main plan, at 2080's travel.
 

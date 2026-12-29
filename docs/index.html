@@ -89,8 +89,8 @@ tr.p.later td{color:var(--muted)}
   <h1>North America High-Speed Rail</h1>
   <p class="sub">Which high-speed lines the US, Canada and Mexico could build, year by year to 2100, starting from the biggest cities.</p>
   <div class="body">
-  <div class="year"><output id="yo" for="yr">2050</output><button id="play" type="button">Play</button></div>
-  <input id="yr" type="range" min="2027" max="2100" value="2050" aria-label="Year">
+  <div class="year"><output id="yo" for="yr">2075</output><button id="play" type="button">Play</button></div>
+  <input id="yr" type="range" min="2027" max="2100" value="2075" aria-label="Year">
   <dl id="stats"></dl>
   <h2>Money each year</h2>
   <div class="seg" id="budget" role="group" aria-label="Budget"></div>
@@ -130,7 +130,7 @@ const fmt = (x, d = 0) => x.toLocaleString("en-US", {maximumFractionDigits: d, m
 const hm = m => m < 60 ? `${Math.round(m)} min` : `${Math.floor(Math.round(m) / 60)} h ${String(Math.round(m) % 60).padStart(2, "0")} min`;
 const esc = t => String(t).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
 const dist = km => $("miles").checked ? `${fmt(km / 1.609344)} miles` : `${fmt(km)} km`;
-let D, P, budget = "main", year = 2050, sel = null, by = "year";
+let D, P, budget = "main", year = 2075, sel = null, by = "year";
 
 // the address remembers the view, so a link shows someone else the same thing
 const hash = new URLSearchParams(location.hash.slice(1));

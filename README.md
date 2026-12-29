@@ -1,7 +1,7 @@
 # North America High-Speed Rail
 
 **Map:** [dgoodenough.github.io/north-america-hsr](https://dgoodenough.github.io/north-america-hsr/).
-It has a year slider, four budgets, a trip planner, a "when does my city get a train?" lookup, and a view of how
+It has a year slider, four plans, a trip planner, a "when does my city get a train?" lookup, and a view of how
 sure each line is.
 
 Which high-speed lines the United States, Canada and Mexico could build, in what order, and what they would
@@ -12,46 +12,64 @@ The biggest cities take turns, each building its best line out from its own netw
 
 ## What it finds
 
-At Texas Transit's high-speed spending per person, applied to the whole continent ($95.8B a year):
+The main plan spends $48B a year across the three countries, half of Texas Transit's high-speed spending per person:
 
-- **58 lines, 16,668 km, 113 stations, $1.55 trillion.** Most of it is open by 2051; a last group from Hamilton to Detroit opens by 2073.
-- **Each dollar returns $0.73.** Fares cover running costs ($41B a year against $27B in 2100), but the
-  whole programme does not earn back what it costs to build. A quarter of the money goes to lines that do.
-- **340 million riders a year in 2050 and 403 million in 2100.**
+- **57 lines, 16,713 km, 113 stations, $1.56 trillion.** They open steadily from 2038 to 2073.
+- **Fares cover running costs:** $41B a year against $27B in 2100. Counting travellers' time, safety and cleaner air,
+  each dollar spent returns $0.77, and a quarter of the money goes to lines that return more than they cost.
+  - Roads don't pay their own way either. Fuel taxes, vehicle taxes and tolls covered
+    [51% of US highway spending in 2022](https://www.fhwa.dot.gov/policyinformation/statistics/2022/hf10.cfm).
+- **195 million riders a year in 2050 and 403 million in 2100.**
 - **The Northeast comes first on its own merits.** Washington–New York–Boston does the most good of any
-  line and returns $1.15 for each dollar. Toronto–Montreal ($1.10) and Dallas–Houston ($1.05) are next among the big corridors.
-- **36 of the 45 cities of 2 million or more get a line, all by 2050.**
-  - By 2041: the Northeast, Toronto, Montreal, Texas, Atlanta, Nashville, Charlotte, Florida, Los Angeles, San Francisco and Las Vegas.
-  - By 2050: Mexico City, Guadalajara, Monterrey, Puebla, Chicago, Detroit, St. Louis, Pittsburgh, Cleveland, Cincinnati, Columbus and Indianapolis.
-- **Canada and Mexico have about 1,500 km each.** Canada also gets Calgary–Edmonton (2041) and Montreal–Quebec City (2044).
-- **Nine big cities never get one:** Seattle, Vancouver, Portland, Phoenix, Minneapolis, Denver, Kansas City, San Jose and
-  Tijuana. Vancouver–Seattle–Portland returns 6 cents on the dollar even with 2075's population. It would
-  need about three times the travel to reach the lowest bar.
+  line and returns $1.15 for each dollar. Toronto–Montreal ($1.10) and Dallas–Houston ($1.06) are next among the big corridors.
+- **36 of the 45 cities of 2 million or more get a line.**
+  - By 2043: the Northeast, Toronto, Montreal, Texas, Atlanta, Charlotte and Nashville.
+  - By 2048: Los Angeles, Las Vegas, San Diego, San Francisco, Sacramento, Miami, Tampa and Orlando.
+  - By 2062: Mexico City, Guadalajara, Monterrey, Puebla, Toluca, Indianapolis, Pittsburgh, Chicago (2057), St. Louis, Detroit,
+    Cincinnati, Columbus and Cleveland. Doubling the budget brings Chicago forward to 2046.
+- **Canada and Mexico have about 1,500 km each.** Canada also gets Calgary–Edmonton (2048) and Montreal–Quebec City (2055).
+
+### The cities that miss out
+
+Nine big cities get no line in the main plan: Seattle, Vancouver, Portland, Phoenix, Minneapolis, Denver, Kansas City, San Jose and
+Tijuana. It isn't mainly their size: Phoenix is as big as Boston. What counts is how many people live within about 500 km, how
+many of them travel there, and the ground between. A city's first line has to return $0.25 for each dollar, and later ones $0.50.
+
+| Line | Returns, main plan | Returns, Go big | What holds it back |
+|---|---|---|---|
+| Las Vegas–Phoenix–Tucson | $0.24 | @LPT | Mountains: about 30% of the way |
+| Chicago–Minneapolis | $0.20 | @CM | 620 km with little on the way |
+| New York–Montreal | $0.15 | @NM | The border |
+| Boston–Montreal | $0.12 | @BM | The border, and New England's mountains |
+| Vancouver–Seattle–Portland | $0.07 | @VP | Few people nearby, and the border |
+
+These are for each line on its own, on top of the finished main plan, at 2080's travel.
 
 ### How sure is it?
 
-**7,811 km of the plan is built in all five versions of the model:** the Northeast, Atlanta–Washington, the Texas
-triangle, California, Toronto–Montreal–Quebec City, Mexico City–Guadalajara and most of the Southeast's links. Chicago's lines are the
+**8,203 km of the plan is built in all five versions of the model:** the Northeast, Atlanta–Washington, the Texas
+triangle, California, Florida, Toronto–Montreal–Quebec City and Mexico City–Guadalajara. Chicago's lines are the
 least certain of the big cities': with cooler travellers or dearer lines it never gets one.
 
 | Version | Lines | km | Cost | Return per $1 |
 |---|---|---|---|---|
-| Main plan | 58 | 16,668 | $1,554B | $0.73 |
-| Travellers keener on trains | 74 | 21,938 | $2,080B | $0.89 |
-| Travellers cooler on trains | 31 | 10,154 | $979B | $0.65 |
-| Lines cost half as much again | 28 | 9,758 | $1,441B | $0.59 |
-| Central costs, falling with experience | 79 | 27,055 | $1,511B | $0.95 |
+| Main plan | 57 | 16,713 | $1,557B | $0.77 |
+| Travellers keener on trains | 74 | 22,221 | $2,094B | $0.94 |
+| Travellers cooler on trains | 31 | 10,112 | $976B | $0.67 |
+| Lines cost half as much again | 31 | 10,816 | $1,562B | $0.59 |
+| Central costs, falling with experience | 83 | 27,359 | $1,524B | $0.99 |
 
 ### Other budgets
 
 | Budget a year | Lines | km | Last opens | km open in 2040 | 2050 | 2075 | Return per $1 |
 |---|---|---|---|---|---|---|---|
-| $24B (a quarter) | 53 | 14,931 | 2100 | 993 | 3,212 | 8,257 | $0.88 |
-| $48B (half) | 58 | 16,668 | 2073 | 1,539 | 5,489 | 16,668 | $0.77 |
-| **$96B (main plan)** | **58** | **16,668** | **2073** | **4,084** | **14,352** | **16,668** | **$0.73** |
-| $192B (double) | 61 | 16,822 | 2073 | 9,422 | 16,458 | 16,822 | $0.71 |
+| Half, $24B | 50 | 14,767 | 2100 | 993 | 3,212 | 8,293 | $0.88 |
+| **Main plan, $48B** | **57** | **16,713** | **2073** | **1,539** | **5,525** | **16,713** | **$0.77** |
+| Double, $96B | 59 | 16,809 | 2073 | 4,084 | 14,081 | 16,809 | $0.73 |
+@BIGROW
 
-More money mostly builds the same network sooner. At the main rate the money outlasts the lines worth building by about 2050.
+Doubling the money builds nearly the same network sooner. After 2073 the main plan finds nothing more worth building.
+@BIGTEXT
 
 ## How it works
 
@@ -63,7 +81,7 @@ python tools/build_zones.py   # zones and stations, three countries      -> data
 python tools/build_protected.py   # South Florida's protected land       -> data/network/florida_protected.json
 python tools/build_links.py   # candidate links and their terrain        -> data/network/links.json
 python study/calibrate.py     # rail's appeal, from trains running today -> study/calibrate.md
-python tools/build_plan.py    # the plans (about 40 minutes)             -> docs/data/plan.json, study/results.md
+python tools/build_plan.py    # the plans (about an hour and a half)     -> docs/data/plan.json, study/results.md
 python -m unittest discover tests
 ```
 

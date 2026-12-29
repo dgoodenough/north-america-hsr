@@ -1,6 +1,6 @@
 """Run the study and write the site's data.
 
-    python tools/build_plan.py            # every plan, about 40 minutes on four cores
+    python tools/build_plan.py            # every plan, about an hour and a half on four cores
     python tools/build_plan.py KEY ...    # only simulate these (PLAN_WORKERS=1 to run several at once), then --reuse
     python tools/build_plan.py --reuse    # rewrite the outputs from the last runs (data/raw/runs/)
 
